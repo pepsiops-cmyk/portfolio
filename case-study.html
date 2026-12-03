@@ -4,133 +4,121 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chatbot creation form — Nhan Le</title>
+<meta name="description" content="Case study: made a long chatbot setup form show creators what to fill in, and why. Tested with 500+ users.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-  :root {
-    --bg: #faf9f7;
-    --text: #1a1a1a;
-    --muted: #6b6b6b;
-    --line: #e4e1dc;
-    --accent: #2f5bea;
-    --card: #ffffff;
-    --read: 720px;
-    --wide: 1080px;
+  /* ---------- Layer 1: the 60-second version ---------- */
+  .header { padding: 72px 0 36px; }
+  .header .sub { font-size: 20px; line-height: 1.55; color: var(--text-2); margin-top: 22px; max-width: 760px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 28px; font-size: 14px; color: var(--text-2); }
+  .meta b { color: var(--text); font-weight: 600; margin-right: 6px; }
+
+  .proto { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+  .proto-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--line); }
+  .proto-bar .hint { font-size: 14px; color: var(--text-2); flex: 1 1 260px; }
+  .proto-bar .right { display: flex; gap: 10px; align-items: center; }
+  .proto-frame { position: relative; height: 720px; background: #0e0f12; }
+  .proto-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .proto-frame iframe[hidden] { display: none; }
+  .proto-note { font-size: 13px; color: var(--text-3); margin-top: 12px; }
+
+  .tldr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .tldr > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
+  .tldr .k { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin-bottom: 10px; }
+  .tldr p { font-size: 16px; line-height: 1.55; }
+  .tldr .num { font-family: var(--display); font-size: 48px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--accent); margin-bottom: 10px; }
+
+  /* ---------- Layer 2: the deep dive ---------- */
+  .deep { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding-top: 96px; }
+  .toc { position: sticky; top: 92px; align-self: start; font-size: 14px; }
+  .toc .eyebrow { margin-bottom: 12px; }
+  .toc a { display: block; padding: 7px 0 7px 14px; border-left: 2px solid var(--line); color: var(--text-3); text-decoration: none; }
+  .toc a:hover { color: var(--text); }
+  .toc a.on { color: var(--text); border-left-color: var(--accent); }
+  .deep main { max-width: 760px; }
+  .deep section { padding-bottom: 88px; scroll-margin-top: 84px; }
+  .deep section p, .deep section li { color: #d4d7dd; }
+  .deep ul { padding-left: 20px; margin-top: 12px; }
+  .deep li + li { margin-top: 6px; }
+  .deep h3 { margin: 36px 0 10px; }
+
+  .shot { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); margin-top: 24px; background: #0e0f12; }
+  .caption { font-size: 14px; color: var(--text-3); margin-top: 10px; }
+
+  .call { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; margin-top: 24px; }
+  .call h3 { margin: 0 0 10px; }
+  .call .tag { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .call dl { display: grid; gap: 14px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .call dt { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+  .call dd { font-size: 15px; color: var(--text-2); margin-top: 2px; }
+  .call .shot { margin-top: 20px; }
+
+  .flow { display: grid; gap: 10px; margin-top: 18px; }
+  .flow-row { display: grid; grid-template-columns: 70px 1fr; gap: 12px; align-items: center; }
+  .flow-row .lab { font-size: 13px; color: var(--text-3); }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill { font-size: 13px; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); }
+  .pill.bad { border-color: #6b3532; color: #f6b3ae; }
+  .pill.good { border-color: #2f6146; color: var(--good); }
+  .arr { color: var(--text-3); font-size: 13px; }
+
+  /* ---------- Design system section ---------- */
+  .ds { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; margin-top: 24px; }
+  .ds + .ds { margin-top: 16px; }
+  .ds h3 { margin: 0 0 6px; font-size: 18px; }
+  .ds .why { font-size: 15px; color: var(--text-2); margin-bottom: 20px; }
+  .ds-label { font-size: 12px; color: var(--text-3); margin-top: 8px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
+  .sw i { display: block; height: 48px; border-radius: 10px; border: 1px solid var(--line); }
+  .sw b { display: block; font-size: 13px; font-weight: 600; margin-top: 8px; }
+  .sw span { font-size: 12px; color: var(--text-3); font-family: ui-monospace, monospace; }
+  .type-row { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .type-row span { color: var(--text-3); font-size: 12px; margin-left: 6px; }
+
+  /* Product parts, copied from the prototype so they render here */
+  .p { --p-line: #444851; --p-fill: #26282e; --p-acc: #8b7cff; font-family: Inter, sans-serif; }
+  .states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ghost { display: flex; align-items: center; gap: 12px; border: 1.5px dashed var(--p-line); border-radius: 10px; padding: 12px; background: #17181c; min-height: 76px; }
+  .ghost .g { flex: 1; min-width: 0; opacity: .5; }
+  .ghost.hover { border-color: var(--p-acc); }
+  .ghost.on { border-style: solid; border-color: #5a5f6a; }
+  .ghost.on .g { opacity: 1; }
+  .ghost .t { font-size: 13px; font-weight: 500; }
+  .ghost .chips { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .ghost .chips span { font-size: 11px; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--p-line); }
+  .ghost .act { font-size: 12px; font-weight: 500; border: 1px solid var(--p-line); border-radius: 8px; padding: 5px 9px; white-space: nowrap; }
+  .ghost .x { color: var(--text-3); font-size: 18px; }
+  .levels { display: grid; gap: 12px; }
+  .lvl { display: grid; grid-template-columns: 1fr 160px; gap: 16px; align-items: center; }
+  .lvl .track { height: 4px; background: var(--p-fill); border-radius: 2px; overflow: hidden; }
+  .lvl .track i { display: block; height: 100%; background: linear-gradient(90deg, #5a4bd1, var(--p-acc) 55%, #c4bbff); }
+  .lvl .name { font-size: 13px; color: var(--text-2); }
+  .lvl .name b { color: var(--text); font-weight: 600; }
+  .rules { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+  .rules li + li { margin-top: 4px; }
+
+  .next-card { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; transition: border-color .2s, transform .2s; }
+  .next-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .next-card .t { font-family: var(--display); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .next-card .go { color: var(--accent); font-weight: 600; font-size: 15px; margin-top: 12px; display: inline-block; }
+  .disclaimer { font-size: 13px; color: var(--text-3); margin-top: 32px; }
+
+  @media (max-width: 960px) {
+    .deep { grid-template-columns: 1fr; gap: 0; padding-top: 72px; }
+    .toc { display: none; }
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    font-size: 18px;
+  @media (max-width: 760px) {
+    .header { padding: 48px 0 28px; }
+    .tldr, .states { grid-template-columns: 1fr; }
+    .proto { border-radius: 16px; }
+    .proto-frame { height: 640px; }
+    .lvl { grid-template-columns: 1fr; gap: 6px; }
+    .flow-row { grid-template-columns: 1fr; gap: 6px; }
   }
-  a { color: inherit; }
-  .read { max-width: var(--read); margin: 0 auto; padding: 0 24px; }
-  .wide { max-width: var(--wide); margin: 0 auto; padding: 0 24px; }
-  h1 { font-size: clamp(34px, 4.5vw, 52px); line-height: 1.12; letter-spacing: -0.02em; }
-  h2 { font-size: 30px; letter-spacing: -0.015em; line-height: 1.25; margin-bottom: 16px; }
-  .eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
-  p + p { margin-top: 16px; }
-  section { padding: 64px 0; }
-  ul.list { padding-left: 20px; }
-  ul.list li + li { margin-top: 8px; }
-
-  nav { position: sticky; top: 0; background: rgba(250,249,247,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
-  nav .wide { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-  nav a { text-decoration: none; font-size: 15px; }
-  nav .back { color: var(--muted); }
-
-  .header { padding: 80px 0 40px; }
-  .header .sub { font-size: 21px; color: var(--muted); margin-top: 18px; }
-
-  .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 0; margin-top: 40px; }
-  .meta .k { font-size: 13px; color: var(--muted); }
-  .meta .v { font-size: 16px; font-weight: 600; }
-
-  .img { background: #ecebe8; border-radius: 14px; min-height: 420px; display: flex; align-items: center; justify-content: center; color: #9a9a9a; font-size: 14px; text-align: center; padding: 24px; margin: 32px 0; }
-  .img.small { min-height: 280px; }
-  .caption { font-size: 14px; color: var(--muted); margin-top: -20px; margin-bottom: 32px; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .pair .img { margin: 0; }
-  .pair .label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
-
-  .tldr { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .tldr .k { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
-  .tldr p { font-size: 16px; }
-
-  blockquote { border-left: 3px solid var(--accent); padding: 4px 0 4px 20px; margin: 24px 0; font-size: 20px; line-height: 1.5; }
-  blockquote cite { display: block; font-size: 14px; color: var(--muted); font-style: normal; margin-top: 8px; }
-
-  .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0; }
-  .options.two { grid-template-columns: repeat(2, 1fr); }
-  .sub-h { font-size: 20px; letter-spacing: -0.01em; margin: 36px 0 10px; }
-  .flow-title { font-size: 14px; font-weight: 700; margin: 8px 0 -4px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-  .bar { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 8px; width: 160px; }
-  .bar i { display: block; height: 100%; background: #2fb36b; }
-  .opt { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; font-size: 15px; }
-  .opt .img { min-height: 140px; margin: 0 0 14px; }
-  .opt h3 { font-size: 16px; margin-bottom: 6px; }
-  .opt.picked { border: 2px solid var(--accent); }
-  .opt .verdict { font-size: 13px; font-weight: 700; margin-top: 10px; }
-  .opt.picked .verdict { color: var(--accent); }
-
-  .callout { background: var(--text); color: var(--bg); border-radius: 16px; padding: 36px; }
-  .callout .eyebrow { color: #a9a9a9; }
-  .callout h2 { color: var(--bg); }
-
-  .call { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 40px 0; border-top: 1px solid var(--line); }
-  .call:first-child { border-top: none; padding-top: 16px; }
-  .call h3 { font-size: 26px; letter-spacing: -0.015em; line-height: 1.25; margin-bottom: 14px; }
-  .call-text p { font-size: 17px; }
-  .call-notes { margin-top: 24px; display: grid; gap: 16px; }
-  .call-notes div { border-left: 2px solid var(--line); padding-left: 14px; }
-  .call-notes dt { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--muted); }
-  .call-notes dd { font-size: 15px; line-height: 1.6; margin-top: 2px; }
-  .call-img .shot { margin: 0; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.08); }
-
-  .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; }
-  .results .num { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
-  .results .label { font-size: 15px; color: var(--muted); }
-
-  .flow { display: grid; gap: 14px; margin: 8px 0 36px; width: min(1032px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); }
-  .flow-row { display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-  .flow-label { font-weight: 700; font-size: 15px; }
-  .flow-label span { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
-  .flow-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .pill { font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--bg); line-height: 1.3; }
-  .pill small { display: block; font-size: 12px; color: var(--muted); }
-  .pill.bad { border-color: #e2a3a3; background: #fdf1f1; }
-  .pill.good { border-color: #9fd3b4; background: #effaf3; }
-  .arr { color: var(--muted); font-size: 14px; }
-  .disclaimer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
-
-  .shot { display: block; width: 100%; height: auto; border-radius: 14px; margin: 32px 0; background: #0e0f12; }
-  .pair .shot { margin: 0; }
-  .bars { display: grid; gap: 10px; margin: 32px 0; }
-  .bars .shot { margin: 0; }
-  .proto { margin: 32px 0 12px; }
-  .proto iframe { display: block; width: 100%; height: 780px; border: 0; border-radius: 14px; background: #0e0f12; }
-  .proto-hint { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
-
-  .next { border-top: 1px solid var(--line); padding: 56px 0 80px; }
-  .next a { text-decoration: none; display: block; }
-  .next .t { font-size: 28px; font-weight: 700; letter-spacing: -0.015em; }
-  .next .t:hover { color: var(--accent); }
-
-
-  /* Proof strip */
-  .taps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
-  .tap { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px; }
-  .tap .num { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-  .tap .num span { font-size: 18px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
-  .tap .what { font-size: 16px; font-weight: 600; margin-top: 10px; line-height: 1.4; }
-  .tap .how { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
-  @media (max-width: 800px) {
-    .taps { grid-template-columns: 1fr; }
-    .meta { grid-template-columns: 1fr 1fr; }
-    .tldr, .options, .options.two, .results, .pair { grid-template-columns: 1fr; }
-    .flow-row { grid-template-columns: 1fr; }
-    .call { grid-template-columns: 1fr; gap: 24px; }
-  }
+  @media (prefers-reduced-motion: reduce) { .next-card:hover { transform: none; } }
 </style>
 <!-- Microsoft Clarity: visit tracking. ?ref=<job> in the resume link tags the visit. -->
 <script type="text/javascript">
@@ -151,235 +139,249 @@
 </head>
 <body>
 
-<nav>
+<nav class="top">
   <div class="wide">
-    <a href="index.html" class="back">← All work</a>
-    <a href="index.html"><b>Nhan Le</b></a>
+    <a href="index.html#work">← All work</a>
+    <a href="index.html" class="logo">Nhan Le</a>
   </div>
 </nav>
 
-<!-- ================= HEADER ================= -->
+<!-- ================= LAYER 1: THE 60-SECOND VERSION ================= -->
 <header class="header">
-  <div class="read">
-    <div class="eyebrow">AI chat platform · Chatbot creation form</div>
+  <div class="wide">
+    <div class="eyebrow">AI chat platform · Chatbot creation form · 4 min read</div>
     <h1>Made a long setup form show users what to fill in, and why</h1>
     <p class="sub">The brief was vague: make the chatbot form easier to read. I found the real problem: the fields that make a bot good were hidden, and add-ons didn't explain themselves. Ghost previews and a quality bar fixed both.</p>
-
     <div class="meta">
-      <div><div class="k">Role</div><div class="v">Sole Product Designer</div></div>
-      <div><div class="k">Team</div><div class="v">PM, leadership</div></div>
-      <div><div class="k">Brief</div><div class="v">Open-ended, from the PM</div></div>
-      <div><div class="k">Status</div><div class="v">Tested with 500+ users · I left before launch</div></div>
+      <div><b>Role</b>Sole Product Designer</div>
+      <div><b>Team</b>PM, leadership</div>
+      <div><b>Brief</b>Open-ended, from the PM</div>
+      <div><b>Status</b>Tested with 500+ users · I left before launch</div>
     </div>
   </div>
 </header>
 
-<div class="wide">
-  <img class="shot" src="img/hero.png" alt="The redesigned form: the Advanced section open with a quality bar under its header, an attached lorebook, and faded previews of a rule set and a voice.">
-</div>
-
-<!-- ================= PROOF ================= -->
-<section style="padding-top: 24px">
+<section aria-label="Interactive prototype">
   <div class="wide">
-    <div class="eyebrow">In numbers</div>
-    <div class="taps">
-      <div class="tap"><div class="num">1<span>week</span></div><div class="what">From a vague brief to a tested design</div><div class="how">I found the real problem while designing one new button.</div></div>
-      <div class="tap"><div class="num">500+</div><div class="what">Community members tested it</div><div class="how">Through AI-moderated interviews, after the redesign.</div></div>
-      <div class="tap"><div class="num">~60%</div><div class="what">Said the new form was easier to use</div><div class="how">From the same AI-moderated interviews.</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TL;DR ================= -->
-<section style="padding-top: 0">
-  <div class="wide">
-    <div class="tldr">
-      <div><div class="k">Problem</div><p>The fields that make a chatbot good were hidden behind a button most creators missed, and the add-ons were blank "Attach" buttons nobody understood. Creators could publish with just the basics.</p></div>
-      <div><div class="k">My calls</div><p>Show, don't describe: ghost previews explain each add-on. Then give creators a reason to fill in more: a quality bar based on how much of the bot's text budget they've used.</p></div>
-      <div><div class="k">Result</div><p>Tested with 500+ community members through AI-moderated interviews: about 60% said the new form was easier to use. Users said that before, they didn't know what to pick, and the redesign made it easier to understand. One week from a vague brief to a tested design, with no new backend needed. I left before it shipped.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 1. CONTEXT ================= -->
-<section>
-  <div class="read">
-    <div class="eyebrow">01 · Context</div>
-    <h2>Better-filled bots get more chats</h2>
-    <p>The product is a consumer chat platform where users talk to AI chatbots that other users create. Every chatbot starts in the creation form, and every finished bot competes for attention in the public catalog.</p>
-    <p>Each chatbot has a fixed token budget, roughly the amount of text it can hold about itself. The basics, like the greeting message and personality, were always on screen. But the parts that make a bot genuinely good were extra:</p>
-    <ul class="list" style="margin-top:12px">
-      <li><b>Scenario</b> and <b>example dialogue</b>: more context on who the bot is and how it talks.</li>
-      <li><b>Add-ons</b>: <b>lorebooks</b> (background facts), <b>rule sets</b> (rules for how it behaves) and <b>voices</b> (how it sounds).</li>
-    </ul>
-    <p style="margin-top:16px">The more of that context a creator fills in, the better the bot performs in conversation, and the more engagement it gets in the catalog. A new add-on type was about to launch as a beta feature, adding one more thing to a form that was already getting long.</p>
-  </div>
-</section>
-
-<!-- ================= 2. PROBLEM ================= -->
-<section>
-  <div class="read">
-    <div class="eyebrow">02 · Problem</div>
-    <h2>The form hid what makes a bot good</h2>
-    <p>The brief from my PM was open-ended: now that rule sets are coming, make the form a little easier to read. Nobody knew yet what that meant or what the actual problem was.</p>
-    <p>While designing the new rule set button, I noticed two things.</p>
-
-    <h3 class="sub-h">1. The good parts were easy to miss</h3>
-    <p>Scenario, example dialogue and all the add-ons sat behind a single outline button. It looked secondary and was easy to miss, so a creator could fill in the greeting and personality and publish without ever seeing the fields that would make their bot better.</p>
-    <img class="shot" src="img/before-collapsed.png" alt="The old form: greeting, personality, visibility and tags on screen, then a small outline button labelled Advanced.">
-    <p class="caption">"Advanced" looks like every other button on the page, and everything that makes a bot better sits behind it.</p>
-
-    <h3 class="sub-h">2. Even when found, add-ons didn't explain themselves</h3>
-    <p>The new rule set button would look exactly like the lorebook and voice buttons next to it: a blank button that said "Attach." The only explanation was on a separate documentation page. So a new creator's path was: see the button, wonder what it is, click it, pick something, see "attached," and still not know what it does.</p>
-    <img class="shot" src="img/before-addons.png" alt="The old add-on section: Attach Lorebook, Attach Rule Set, and Create or Attach voice buttons, each with a one-line hint.">
-    <p class="caption">Three add-ons, the same blank buttons, and no hint of what any of them does.</p>
-  </div>
-</section>
-
-<!-- ================= 3. THE CALLS ================= -->
-<section>
-  <div class="read">
-    <div class="eyebrow">03 · The calls</div>
-    <h2>Two decisions, one goal: get creators to fill in more</h2>
-  </div>
-
-  <div class="wide">
-    <div class="call">
-      <div class="call-text">
-        <div class="eyebrow">Call 1</div>
-        <h3>Show the add-on, don't describe it</h3>
-        <p>I replaced each "Attach" button with a ghost preview: a faded example of the add-on, shown where it would sit once attached. People recognize a picture of the result faster than they read a description of it.</p>
-        <dl class="call-notes">
-          <div><dt>Rejected</dt><dd>A "What's this?" link or tooltip pointing to the docs. It still makes creators stop and read, and it doesn't show the result.</dd></div>
-          <div><dt>Tradeoff</dt><dd>Previews take up more space in a form that was already long. Worth it because they replace reading with recognizing, and testers said the form got easier to scan, not harder.</dd></div>
-        </dl>
-      </div>
-      <div class="call-img"><img class="shot" src="img/after-ghosts.png" alt="Ghost previews for a lorebook, a rule set and a voice."></div>
-    </div>
-
-    <div class="call">
-      <div class="call-text">
-        <div class="eyebrow">Call 2</div>
-        <h3>Give creators a reason to open the Advanced section</h3>
-        <p>I turned the faint outline button into a clearly labelled Advanced section, with a quality bar that fills up as the creator uses more of the token budget. Scenario, example dialogue and attached add-ons all count toward it.</p>
-        <dl class="call-notes">
-          <div><dt>Why tokens</dt><dd>There was no AI or backend to review what creators wrote. Token count was the one signal available right in the form, so the bar needed no new backend work.</dd></div>
-          <div><dt>Tradeoff</dt><dd>Token count measures how much a creator wrote, not how good it is. Worth it because within a fixed token limit, more context almost always makes a better bot, and a simple signal now beats a perfect one that needs a review system first.</dd></div>
-        </dl>
-      </div>
-      <div class="call-img"><img class="shot" src="img/after-card.png" alt="The Advanced section collapsed into a labelled card with the quality bar along its bottom edge."></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 4. FINAL DESIGN ================= -->
-<section>
-  <div class="read">
-    <div class="eyebrow">04 · Final design</div>
-    <h2>Creators can see what a good bot needs</h2>
-  </div>
-  <div class="wide">
-    <div class="pair">
-      <div><div class="label">Before</div><img class="shot" src="img/before-pair.png" alt="Old form with the Advanced section open: plain Attach buttons."></div>
-      <div><div class="label">After</div><img class="shot" src="img/after-pair.png" alt="New form with the Advanced section open: ghost previews and the quality bar."></div>
-    </div>
-    <img class="shot" src="img/after-ghosts.png" alt="Ghost previews: a lorebook with its entry keywords, a rule set with trust and affection meters, and a voice with a waveform.">
-    <p class="caption">Each preview answers "what is this?" before the click, not after. The lorebook shows the kind of entries it holds; the rule set shows the meters it adds.</p>
-    <div class="bars">
-      <img class="shot" src="img/bar-thin.png" alt="Quality bar under half full, labelled Thin.">
-      <img class="shot" src="img/bar-good.png" alt="Quality bar at 70%, labelled Good.">
-      <img class="shot" src="img/bar-rich.png" alt="Quality bar near 90%, labelled Rich.">
-      <img class="shot" src="img/bar-complete.png" alt="Quality bar full, labelled Complete.">
-    </div>
-    <p class="caption">The bar answers "is my bot good enough?" The basics get a creator to Good; only the Advanced section gets them to Rich and Complete.</p>
-
     <div class="proto">
-      <div class="label" style="font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-bottom:8px">Try it</div>
-      <p class="proto-hint">Open the Advanced section, attach an add-on or write a scenario, and watch the bar fill.</p>
-      <iframe src="form-after.html#try" title="Interactive prototype of the redesigned chatbot form" loading="lazy"></iframe>
+      <div class="proto-bar">
+        <p class="hint js-hint">After: open the Advanced section, attach an add-on or write a scenario, and watch the bar fill.</p>
+        <div class="right">
+          <div class="seg" role="group" aria-label="Show version">
+            <button type="button" data-v="before" aria-pressed="false">Before</button>
+            <button type="button" data-v="after" aria-pressed="true">After</button>
+          </div>
+          <a class="btn js-full" href="form-after.html" target="_blank" rel="noopener">Full screen ↗</a>
+        </div>
+      </div>
+      <div class="proto-frame">
+        <iframe data-v="after" src="form-after.html#try" title="Prototype: the redesigned chatbot form (after)"></iframe>
+        <iframe data-v="before" data-src="form-before.html#try" title="Prototype: the original chatbot form (before)" hidden></iframe>
+      </div>
+    </div>
+    <p class="proto-note">Working prototype, built with AI and recreated for this portfolio with sample content.</p>
+
+    <div class="tldr">
+      <div><div class="k">Problem</div><p>The fields that make a chatbot good were hidden behind a button most creators missed. Add-ons were blank "Attach" buttons nobody understood.</p></div>
+      <div><div class="k">My call</div><p>Show, don't describe: ghost previews explain each add-on. A quality bar gives creators a reason to fill in more.</p></div>
+      <div><div class="k">Result</div><div class="num">~60%</div><p>of 500+ community members said the new form was easier to use. One week from a vague brief to a tested design.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ================= 5. OUTCOME ================= -->
-<section>
-  <div class="read">
-    <div class="eyebrow">05 · Outcome</div>
-    <h2>Creators understood the form before they had to figure it out</h2>
+<!-- ================= LAYER 2: THE DEEP DIVE ================= -->
+<div class="wide">
+  <div class="deep">
+    <aside class="toc" aria-label="On this page">
+      <div class="eyebrow">Deep dive</div>
+      <a href="#context">Context</a>
+      <a href="#problem">Problem</a>
+      <a href="#calls">The calls</a>
+      <a href="#system">Design system</a>
+      <a href="#outcome">Outcome</a>
+      <a href="#next">What I'd do next</a>
+    </aside>
+
+    <main>
+      <section id="context" class="reveal">
+        <div class="eyebrow">01 · Context</div>
+        <h2>Better-filled bots get more chats</h2>
+        <p>On this consumer platform, users chat with AI chatbots that other users create. Every chatbot starts in the creation form, and every finished bot competes for attention in the public catalog.</p>
+        <p>Each bot has a fixed token budget: the amount of text it can hold about itself. The greeting and personality were always on screen. The parts that make a bot good were extra: a scenario, example dialogue, and add-ons (lorebooks, rule sets and voices). A new add-on, rule sets, was about to launch.</p>
+      </section>
+
+      <section id="problem" class="reveal">
+        <div class="eyebrow">02 · Problem</div>
+        <h2>The form hid what makes a bot good</h2>
+        <p>The brief from my PM: now that rule sets are coming, make the form a little easier to read. While designing the new rule set button, I found two problems.</p>
+
+        <h3>1. The good parts were easy to miss</h3>
+        <p>Scenario, example dialogue and all add-ons sat behind one small outline button. A creator could publish with only the greeting and personality, and never see the fields that make a bot better.</p>
+        <img class="shot" src="img/before-collapsed.png" alt="The old form: greeting, personality, visibility and tags on screen, then a small outline button labelled Advanced." loading="lazy">
+        <p class="caption">"Advanced" looks like every other button, and everything that makes a bot better sits behind it.</p>
+
+        <h3>2. Add-ons didn't explain themselves</h3>
+        <p>Every add-on was a blank "Attach" button. The only explanation was on a separate docs page. A new creator had to click, pick something, see "attached", and still not know what it did.</p>
+        <img class="shot" src="img/before-addons.png" alt="The old add-on section: Attach Lorebook, Attach Rule Set, and Create or Attach voice buttons, each with a one-line hint." loading="lazy">
+      </section>
+
+      <section id="calls" class="reveal">
+        <div class="eyebrow">03 · The calls</div>
+        <h2>Two decisions, one goal: get creators to fill in more</h2>
+
+        <div class="call">
+          <div class="tag">Call 1</div>
+          <h3>Show the add-on, don't describe it</h3>
+          <p>I replaced each "Attach" button with a ghost preview: a faded example of the add-on, shown where it sits once attached. People recognize a picture of the result faster than they read a description.</p>
+          <dl>
+            <div><dt>Rejected</dt><dd>A "What's this?" link to the docs. It still makes creators stop and read, and it doesn't show the result.</dd></div>
+            <div><dt>Tradeoff</dt><dd>Previews take more space in a long form. Worth it: testers said the form got easier to scan, not harder.</dd></div>
+          </dl>
+        </div>
+
+        <div class="call">
+          <div class="tag">Call 2</div>
+          <h3>Give creators a reason to open Advanced</h3>
+          <p>I turned the faint button into a labelled Advanced section with a quality bar. The bar fills as the creator uses more of the token budget.</p>
+          <dl>
+            <div><dt>Why tokens</dt><dd>There was no AI or backend to review what creators wrote. Token count was the one signal already in the form, so the bar needed no new backend work.</dd></div>
+            <div><dt>Tradeoff</dt><dd>Token count measures how much, not how good. Worth it: within a fixed limit, more context almost always makes a better bot.</dd></div>
+          </dl>
+        </div>
+        <p class="caption" style="margin-top:16px">Try both calls in the prototype at the top of the page.</p>
+      </section>
+
+      <section id="system" class="reveal">
+        <div class="eyebrow">04 · Design system</div>
+        <h2>One pattern for every add-on</h2>
+        <p>Below, the new parts are written up as a small design system, so the next add-on type needs no new design. On the team, I set the design system standard across all designs, and defined reusable, WCAG-compliant UI patterns.</p>
+
+        <div class="ds p">
+          <h3>Ghost preview</h3>
+          <p class="why">One component, three states. Lorebooks, rule sets and voices all use it; only the preview inside changes.</p>
+          <div class="states">
+            <div>
+              <div class="ghost"><div class="g"><div class="t">The Outer Belt</div><div class="chips"><span>Kestrel Station</span><span>Drift Pirates</span></div></div><span class="act">+ Attach</span></div>
+              <div class="ds-label">Empty: faded example, dashed border</div>
+            </div>
+            <div>
+              <div class="ghost hover"><div class="g"><div class="t">The Outer Belt</div><div class="chips"><span>Kestrel Station</span><span>Drift Pirates</span></div></div><span class="act">+ Attach</span></div>
+              <div class="ds-label">Hover: accent border, whole card clicks</div>
+            </div>
+            <div>
+              <div class="ghost on"><div class="g"><div class="t">The Outer Belt</div><div class="chips"><span>Kestrel Station</span><span>Drift Pirates</span></div></div><span class="x" aria-hidden="true">×</span></div>
+              <div class="ds-label">Attached: solid border, full color, remove</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds p">
+          <h3>Quality bar</h3>
+          <p class="why">Five levels. The basics reach Good; only the Advanced section reaches Rich and Complete.</p>
+          <div class="levels">
+            <div class="lvl"><div class="track"><i style="width:35%"></i></div><div class="name"><b>Thin</b> · under 50%</div></div>
+            <div class="lvl"><div class="track"><i style="width:55%"></i></div><div class="name"><b>Basic</b> · 50%</div></div>
+            <div class="lvl"><div class="track"><i style="width:72%"></i></div><div class="name"><b>Good</b> · 70%, basics only</div></div>
+            <div class="lvl"><div class="track"><i style="width:88%"></i></div><div class="name"><b>Rich</b> · 85%</div></div>
+            <div class="lvl"><div class="track"><i style="width:100%"></i></div><div class="name"><b>Complete</b> · 100%</div></div>
+          </div>
+        </div>
+
+        <div class="ds p">
+          <h3>Tokens</h3>
+          <p class="why">The form's colors, type and radius. Every text grey passes WCAG AA on the card color.</p>
+          <div class="swatches">
+            <div class="sw"><i style="background:#0e0f12"></i><b>Page</b><span>#0e0f12</span></div>
+            <div class="sw"><i style="background:#17181c"></i><b>Card</b><span>#17181c</span></div>
+            <div class="sw"><i style="background:#444851"></i><b>Line</b><span>#444851</span></div>
+            <div class="sw"><i style="background:#eceef1"></i><b>Text</b><span>#eceef1</span></div>
+            <div class="sw"><i style="background:#a9adb6"></i><b>Text 2</b><span>#a9adb6</span></div>
+            <div class="sw"><i style="background:#8b7cff"></i><b>Accent</b><span>#8b7cff</span></div>
+          </div>
+          <div class="type-row">
+            <div style="font-size:24px;font-weight:700">Title<span>24 / 700</span></div>
+            <div style="font-size:16px;font-weight:500">Label<span>16 / 500</span></div>
+            <div style="font-size:14px">Button<span>14 / 500</span></div>
+            <div style="font-size:12px;color:var(--text-2)">Help text<span>12 / 400</span></div>
+            <div style="font-size:14px">Radius<span>8 · 10 · 16</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="outcome" class="reveal">
+        <div class="eyebrow">05 · Outcome</div>
+        <h2>Creators understood the form before they had to figure it out</h2>
+        <div class="flow">
+          <div class="flow-row"><div class="lab">Before</div><div class="steps"><span class="pill">See "Attach"</span><span class="arr">→</span><span class="pill">Wonder</span><span class="arr">→</span><span class="pill">Click</span><span class="arr">→</span><span class="pill">Pick one</span><span class="arr">→</span><span class="pill bad">Still unsure</span></div></div>
+          <div class="flow-row"><div class="lab">After</div><div class="steps"><span class="pill good">See the preview: understood</span></div></div>
+        </div>
+        <p style="margin-top:24px">We tested the redesign with 500+ community members through AI-moderated interviews. About 60% said the new form was easier to use. Users said that before, they didn't know what to pick, and the redesign made it easier to understand.</p>
+        <p>I left the company before the redesign shipped, so there is no launch data. The testing is the evidence.</p>
+      </section>
+
+      <section id="next" class="reveal">
+        <div class="eyebrow">06 · What I'd do next</div>
+        <h2>Check that fuller bots really get more chats</h2>
+        <p>I'd compare catalog engagement for bots with a full bar against bots with a low one. If fuller bots win, the bar could weigh fields differently: example dialogue likely matters more per token than a long backstory.</p>
+        <p>In hindsight, I'd test the old form with new creators first, to have their confusion on record.</p>
+        <p class="disclaimer">The company name, internal numbers and some feature names are left out or changed for confidentiality. Visuals and prototypes are recreated for this portfolio; no original files were used.</p>
+      </section>
+
+      <a class="next-card reveal" href="discover.html">
+        <div class="eyebrow">Next case study</div>
+        <div class="t">Designed a way to browse for people who don't know what they want yet</div>
+        <span class="go">Read case study →</span>
+      </a>
+    </main>
   </div>
-  <div class="read">
-    <div class="flow-title">Understanding an add-on</div>
-    <div class="flow">
-      <div class="flow-row">
-        <div class="flow-label">Before<span>5 steps</span></div>
-        <div class="flow-steps">
-          <div class="pill">See "Attach"</div><div class="arr">→</div>
-          <div class="pill">Wonder what it is</div><div class="arr">→</div>
-          <div class="pill">Click</div><div class="arr">→</div>
-          <div class="pill">Pick one</div><div class="arr">→</div>
-          <div class="pill bad">See "Attached"<small>still unsure</small></div>
-        </div>
-      </div>
-      <div class="flow-row">
-        <div class="flow-label">After<span>1 step</span></div>
-        <div class="flow-steps">
-          <div class="pill good">See the preview<small>understood</small></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="flow-title">Knowing if your bot is good</div>
-    <div class="flow">
-      <div class="flow-row">
-        <div class="flow-label">Before</div>
-        <div class="flow-steps">
-          <div class="pill">Fill in greeting + personality</div><div class="arr">→</div>
-          <div class="pill bad">Publish<small>extra fields never seen</small></div>
-        </div>
-      </div>
-      <div class="flow-row">
-        <div class="flow-label">After</div>
-        <div class="flow-steps">
-          <div class="pill">Fill in basics</div><div class="arr">→</div>
-          <div class="pill">See the bar is low</div><div class="arr">→</div>
-          <div class="pill">Open Advanced</div><div class="arr">→</div>
-          <div class="pill good">Publish a fuller bot<small>bar filled</small></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="results">
-      <div><div class="num">500+</div><div class="label">community members tested it through AI-moderated interviews</div></div>
-      <div><div class="num">1 week</div><div class="label">from a vague brief to a tested design</div></div>
-      <div><div class="num">~60%</div><div class="label">of testers said the new form was easier to use</div></div>
-    </div>
-    <p style="margin-top:28px">Users said that before, they didn't know what to pick, and that the redesign made it easier to understand. Testers said the form was easier to scan, they were less likely to miss the add-ons, and they understood what each one did before attaching it.</p>
-    <p>I left the company before the redesign shipped, so there's no launch data. The testing is the evidence that it worked.</p>
-  </div>
-</section>
-
-<!-- ================= 6. REFLECTION ================= -->
-<section>
-  <div class="read">
-    <div class="eyebrow">06 · What I'd do next</div>
-    <h2>Check that fuller bots really get more chats</h2>
-    <p>Next I'd compare catalog engagement for bots with a full quality bar against bots with a low one, to confirm that more context really leads to more chats. If it does, the bar could weigh fields differently. Example dialogue likely matters more per token than a long backstory.</p>
-    <p>In hindsight, I'd have tested the old form with new creators first, so I'd have their confusion on record to compare against.</p>
-  </div>
-</section>
-
-<!-- ================= DISCLAIMER ================= -->
-<div class="read">
-  <p class="disclaimer">The company name, internal numbers and some feature names have been left out or changed to respect confidentiality. Visuals are recreated for this portfolio; no original files were used.</p>
 </div>
 
-<!-- ================= NEXT ================= -->
-<div class="next">
-  <div class="read">
-    <div class="eyebrow">Next case study</div>
-    <a href="discover.html"><div class="t">Designed a way to browse for people who don't know what they want yet →</div></a>
-  </div>
-</div>
+<footer class="site"><div class="wide">© 2026 Nhan Le</div></footer>
 
+<script>
+(function () {
+  // Before / After switch: keeps each prototype's state, loads "before" on first use
+  var frames = document.querySelectorAll('.proto-frame iframe');
+  var hint = document.querySelector('.js-hint'), full = document.querySelector('.js-full');
+  var hints = {
+    after: 'After: open the Advanced section, attach an add-on or write a scenario, and watch the bar fill.',
+    before: 'Before: find the Advanced button, then try to tell what each "Attach" button does.'
+  };
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-v');
+      document.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      frames.forEach(function (f) {
+        var show = f.getAttribute('data-v') === v;
+        if (show && !f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+        f.hidden = !show;
+      });
+      hint.textContent = hints[v];
+      full.href = v === 'after' ? 'form-after.html' : 'form-before.html';
+    });
+  });
+
+  // Reveal on scroll, and mark the current section in the side menu
+  var links = {};
+  document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var rev = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && links[e.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('on'); });
+          links[e.target.id].classList.add('on');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.deep section[id]').forEach(function (s) { spy.observe(s); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
 </body>
 </html>
