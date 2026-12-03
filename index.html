@@ -4,96 +4,96 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nhan Le — Product Designer</title>
+<meta name="description" content="Nhan Le, product designer with 5+ years. Clickable AI prototypes, tested with real users, UX owned end to end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-  :root {
-    --bg: #faf9f7;
-    --text: #1a1a1a;
-    --muted: #6b6b6b;
-    --line: #e4e1dc;
-    --accent: #2f5bea;
-    --card: #ffffff;
-    --max: 1080px;
+  section[id] { scroll-margin-top: 72px; }
+
+  /* Hero */
+  .hero { padding: 88px 0 40px; }
+  .hero h1 { max-width: 980px; }
+  .hero .sub { font-size: 20px; line-height: 1.55; color: var(--text-2); margin-top: 22px; max-width: 700px; }
+  .hero .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 30px; }
+  .btn.primary { background: var(--text); color: var(--page); border-color: var(--text); }
+  .btn.primary:hover { background: #fff; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2); }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 4px rgba(127,214,162,.15); }
+
+  /* Work: full-bleed cards with the copy on top */
+  .work { padding: 8px 0 96px; }
+  .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { position: relative; display: block; overflow: hidden; border-radius: 24px; background: #0e0f12; border: 1px solid var(--line); text-decoration: none; isolation: isolate; aspect-ratio: 4 / 3.4; }
+  .card.big { grid-column: 1 / -1; aspect-ratio: auto; height: 560px; }
+  .card .media { position: absolute; inset: 0; z-index: -2; }
+  .card .media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: transform .6s ease; }
+  .card .media iframe { position: absolute; top: 0; left: 50%; width: 1100px; height: 100%; transform: translateX(-50%); border: 0; pointer-events: none; }
+  .card::after { content: ""; position: absolute; inset: 0; z-index: -1; transition: opacity .3s;
+    background: linear-gradient(to top, rgba(8,9,12,.97) 0%, rgba(8,9,12,.9) 30%, rgba(8,9,12,.4) 58%, rgba(8,9,12,0) 78%); }
+  .card .copy { position: absolute; left: 0; right: 0; bottom: 0; padding: 32px; }
+  /* Big card: prototype sits right, copy sits left on a side fade */
+  .card.big .media iframe { left: auto; right: -80px; transform: none; width: 820px; }
+  .card.big::after { background:
+      linear-gradient(to right, rgba(8,9,12,.98) 0%, rgba(8,9,12,.94) 38%, rgba(8,9,12,.35) 62%, rgba(8,9,12,0) 78%),
+      linear-gradient(to top, rgba(8,9,12,.6) 0%, rgba(8,9,12,0) 40%); }
+  .card.big .copy { right: auto; max-width: 540px; padding: 48px; }
+  .card.big .live { left: 48px; top: 40px; }
+  .card .kicker { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+  .card h3 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.025em; margin-top: 10px; max-width: 640px; color: #fff; }
+  .card.big h3 { font-size: clamp(26px, 3.2vw, 40px); max-width: 760px; }
+  .card .result { font-size: 15px; color: var(--text); margin-top: 12px; max-width: 620px; }
+  .card .result b { color: var(--accent); font-weight: 600; }
+  .card .go { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 15px; color: var(--accent); opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; }
+  .card:hover .go, .card:focus-visible .go { opacity: 1; transform: none; }
+  .card:hover .media img { transform: scale(1.03); }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .card .live { position: absolute; top: 20px; left: 20px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: rgba(11,12,15,.75); border: 1px solid var(--line); color: var(--text-2); backdrop-filter: blur(8px); }
+
+  /* What I bring: one line + proof each */
+  .bring { padding: 96px 0; border-top: 1px solid var(--line); }
+  .bring-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .bring-grid > div { border-top: 2px solid var(--text); padding-top: 18px; }
+  .bring-grid h3 { font-size: 19px; }
+  .bring-grid p { font-size: 15px; color: var(--text-2); margin-top: 10px; }
+
+  /* About */
+  .about { padding: 96px 0; border-top: 1px solid var(--line); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; }
+  .about p, .about li { color: #d4d7dd; }
+  .about ul { margin: 12px 0 14px 20px; }
+  .about li + li { margin-top: 4px; }
+  .about .lead { font-family: var(--display); font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 600; color: var(--text); }
+
+  /* Contact */
+  .contact { padding: 112px 0; border-top: 1px solid var(--line); }
+  .contact h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; }
+  .contact p { color: var(--text-2); margin-top: 16px; max-width: 600px; }
+  .contact .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+  @media (max-width: 900px) {
+    .bring-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 20px; }
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  section[id] { scroll-margin-top: 64px; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    font-size: 17px;
+  @media (max-width: 700px) {
+    .hero { padding: 56px 0 28px; }
+    .hero .sub { font-size: 18px; }
+    .bento { grid-template-columns: 1fr; gap: 16px; }
+    .card, .card.big { aspect-ratio: 4 / 5; height: auto; border-radius: 18px; }
+    .card .copy, .card.big .copy { padding: 22px; max-width: none; }
+    .card.big .media iframe { right: auto; left: 0; width: 100%; }
+    .card.big .live { left: 20px; top: 20px; }
+    .card.big::after { background: linear-gradient(to top, rgba(8,9,12,.98) 0%, rgba(8,9,12,.95) 50%, rgba(8,9,12,.5) 70%, rgba(8,9,12,0) 88%); }
+    .card .go { opacity: 1; transform: none; }
+    .bring-grid { grid-template-columns: 1fr; }
+    nav.top .links { gap: 16px; }
   }
-  a { color: inherit; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
-  h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; max-width: 860px; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; margin-bottom: 28px; }
-  h3 { font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; }
-  p { max-width: 640px; }
-
-  nav { position: sticky; top: 0; background: rgba(250,249,247,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-  nav .logo { font-weight: 700; text-decoration: none; }
-  nav ul { display: flex; gap: 28px; list-style: none; font-size: 15px; }
-  nav a { text-decoration: none; color: var(--muted); }
-  nav a:hover { color: var(--text); }
-
-  .hero { padding: 96px 0 72px; }
-  .hero .sub { font-size: 20px; color: var(--muted); margin-top: 20px; }
-  .hero .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; font-size: 14px; color: var(--muted); }
-  .hero .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2fb36b; }
-
-  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .proof .num { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
-  .proof .label { color: var(--muted); font-size: 15px; }
-
-  .work { display: grid; gap: 40px; }
-  .offer { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 40px; row-gap: 40px; }
-  .offer > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; border-top: 2px solid var(--text); padding-top: 20px; }
-  .offer h3 { font-size: 20px; line-height: 1.3; margin-bottom: 12px; }
-  .offer .label { color: var(--muted); font-size: 15px; line-height: 1.6; }
-  .offer .proofline { align-self: start; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--text); font-size: 14px; }
-  .card .proofline { font-size: 13px; color: var(--text); margin: 8px 0 0; }
-  .card { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
-  .card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
-  .card .thumb { background: #ecebe8; min-height: 300px; display: flex; align-items: center; justify-content: center; color: #9a9a9a; font-size: 14px; text-align: center; padding: 20px; }
-  .card .thumb.has-img { padding: 0; background: #0e0f12; position: relative; overflow: hidden; }
-  .card .thumb.has-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .3s ease; }
-  .card:hover .thumb.has-img img { transform: scale(1.02); }
-  .card .body { padding: 32px 32px 32px 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-  .card .company { font-size: 14px; color: var(--muted); }
-  .card .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .card .tags span { font-size: 13px; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; color: var(--muted); }
-  .card .cta { color: var(--accent); font-weight: 600; font-size: 15px; }
-
-  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .step { border-top: 2px solid var(--text); padding-top: 14px; }
-  .step .n { font-size: 13px; color: var(--muted); }
-  .step h3 { font-size: 18px; margin: 4px 0 8px; }
-  .step p { font-size: 15px; color: var(--muted); }
-
-  .about { max-width: 720px; }
-    .about p + p { margin-top: 16px; }
-
-  .contact { border-bottom: none; }
-  .contact h3 { font-size: 36px; letter-spacing: -0.02em; }
-  .contact p { color: var(--muted); margin-top: 12px; }
-  .links { display: flex; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 12px 22px; border-radius: 99px; border: 1px solid var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
-  .btn.primary { background: var(--text); color: var(--bg); }
-  footer { padding: 32px 0; color: var(--muted); font-size: 14px; }
-
-  @media (max-width: 800px) {
-    nav ul { gap: 16px; }
-    .proof, .steps { grid-template-columns: 1fr; }
-    .offer { grid-template-columns: 1fr; row-gap: 40px; }
-    .offer > div { grid-template-rows: auto; grid-row: auto; }
-    .card, .about { grid-template-columns: 1fr; }
-    .card .body { padding: 0 24px 28px; }
-    .card .thumb { min-height: 200px; }
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover .media img { transform: none; }
+    .card .go { transition: none; }
   }
+  nav.top .links { display: flex; gap: 28px; }
 </style>
 <!-- Microsoft Clarity: visit tracking. ?ref=<job> in the resume link tags the visit. -->
 <script type="text/javascript">
@@ -114,165 +114,140 @@
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
+<nav class="top">
+  <div class="wide">
     <a href="index.html" class="logo">Nhan Le</a>
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
   </div>
 </nav>
 
 <!-- ================= HERO ================= -->
 <header class="hero">
-  <div class="wrap">
+  <div class="wide">
     <h1>I find the UX problems costing you users, and fix them.</h1>
     <p class="sub">Product designer with 5+ years. I build clickable AI prototypes, test them with real users, and own UX end to end. Most recently the sole designer of a consumer AI chat app (2024–2026), with 6 features shipped.</p>
-    <div class="links">
+    <div class="row">
       <a class="btn primary" href="#work">See the work</a>
       <a class="btn" href="mailto:nhanle.ux@gmail.com">Email me</a>
+      <span class="status">Available now · Remote, hybrid or on-site in the Greater Toronto Area</span>
     </div>
-    <div class="status">Available now · Product Designer roles · Remote, hybrid or on-site in the Greater Toronto Area</div>
   </div>
 </header>
 
-<!-- ================= WHAT YOU GET ================= -->
-<section>
-  <div class="wrap">
-    <h2>What I bring</h2>
-    <div class="offer">
-      <div>
-        <h3>Working prototypes, not static specs</h3>
-        <p class="label">I build clickable prototypes with AI (Claude Design) instead of wireframe rounds. The team decides by using the flow, not by reading about it.</p>
-        <p class="label proofline"><b>Proof:</b> design review cycles across product and engineering went from about 1.5 weeks to a few days.</p>
-      </div>
-      <div>
-        <h3>Tested with real users before it's built</h3>
-        <p class="label">I put designs in front of real users before engineering builds them, with AI-moderated interviews (Honne), so one designer can test at scale.</p>
-        <p class="label proofline"><b>Proof:</b> a setup form tested with 500+ community members. About 60% said the new form was easier to use.</p>
-      </div>
-      <div>
-        <h3>End-to-end ownership on a small team</h3>
-        <p class="label">Give me a brief, or point to an area. I find the real problem and take it to a build-ready design, working with a PM and engineers.</p>
-        <p class="label proofline"><b>Proof:</b> sole designer of a whole product. 6 features shipped, from brief to launch.</p>
-      </div>
-      <div>
-        <h3>Edge cases solved in design</h3>
-        <p class="label">I specify every state (empty, loading, error, disabled) in reusable, WCAG-compliant patterns before handoff, so engineers don't find the gaps mid-build.</p>
-        <p class="label proofline"><b>Proof:</b> engineers stopped coming back with the same edge-case questions.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SELECTED WORK ================= -->
-<section id="work">
-  <div class="wrap">
-    <h2>Selected work</h2>
-
-    <div class="work">
-      <a href="case-study.html" class="card">
-        <div class="thumb has-img"><img src="img/hero.png" alt="The redesigned chatbot form: Advanced section with a quality bar and ghost previews of add-ons."></div>
-        <div class="body">
-          <div class="company">AI chat platform · Chatbot creation form</div>
+<!-- ================= WORK ================= -->
+<section id="work" class="work" aria-label="Selected work">
+  <div class="wide">
+    <div class="bento">
+      <a class="card big" href="case-study.html">
+        <div class="media" aria-hidden="true">
+          <iframe src="form-after.html#try" tabindex="-1" title="" loading="eager"></iframe>
+        </div>
+        <span class="live" aria-hidden="true">Live prototype</span>
+        <div class="copy">
+          <div class="kicker">Chatbot creation form · 4 min read</div>
           <h3>Made a long setup form show users what to fill in, and why</h3>
-          <p>The brief was vague. I found the real problem: key fields were hidden and add-ons didn't explain themselves. Ghost previews and a quality bar fixed both.</p>
-          <p class="proofline"><b>Tested with 500+ users · About 60% said it was easier to use · 1 week from brief to tested design</b></p>
-          <div class="tags"><span>Setup Flows</span><span>Complex Forms</span><span>Progressive Disclosure</span><span>User Testing</span></div>
-          <span class="cta">Read case study →</span>
+          <p class="result">Tested with <b>500+ users</b> · <b>About 60%</b> said it was easier to use · 1 week from brief to tested design</p>
+          <span class="go">Read case study →</span>
         </div>
       </a>
 
-      <a href="discover.html" class="card">
-        <div class="thumb has-img"><img src="img/discover-hero.png" alt="The Discover page: a feature banner, then rows of bots by genre and topic." style="object-position: 50% 0%"></div>
-        <div class="body">
-          <div class="company">AI chat platform · Discover page</div>
+      <a class="card" href="discover.html">
+        <div class="media" aria-hidden="true"><img src="img/discover-hero.png" alt=""></div>
+        <div class="copy">
+          <div class="kicker">Discover page · 6 min read</div>
           <h3>Designed a way to browse for people who don't know what they want yet</h3>
-          <p>New users left the homepage without a click. One trending list made the site look like one kind of bot. Rows by genre and topic, with groups and lorebooks next to chatbots, let people sample before they commit.</p>
-          <p class="proofline"><b>Shipped · No major changes needed after beta testing · 5,000+ lorebooks and groups made by users</b></p>
-          <div class="tags"><span>Information Architecture</span><span>New-User Experience</span><span>Shipped</span></div>
-          <span class="cta">Read case study →</span>
+          <p class="result"><b>Shipped</b> · No major changes needed after beta testing</p>
+          <span class="go">Read case study →</span>
         </div>
       </a>
 
-      <a href="tracker.html" class="card">
-        <div class="thumb has-img"><img src="img/tracker-hero.png" alt="Lifting tracker: start screen, logging screen with last time's numbers filled in, and the workout review." style="object-position: 50% 40%"></div>
-        <div class="body">
-          <div class="company">Self-initiated project · Lifting tracker app</div>
-          <h3>A lifting log where a repeat set is one tap, and progress shows right away</h3>
-          <p>Each set starts filled in from last time, so a repeat set is one tap. The review shows what went up, what stayed the same, and what went down.</p>
-          <p class="proofline"><b>1 tap for a repeat set, 2 for a step up (vs 5 with tap-and-type) · Working prototype · not yet user-tested</b></p>
-          <div class="tags"><span>Mobile</span><span>Logging UX</span><span>Interaction Design</span><span>Working Prototype</span></div>
-          <span class="cta">Read case study →</span>
+      <a class="card" href="tracker.html">
+        <div class="media" aria-hidden="true"><img src="img/tracker-hero.png" alt="" style="object-position:50% 30%"></div>
+        <div class="copy">
+          <div class="kicker">Lifting tracker · Self-initiated · 6 min read</div>
+          <h3>A lifting log where a repeat set is one tap</h3>
+          <p class="result"><b>1 tap</b> for a repeat set, <b>2</b> for a step up (vs 5 with tap-and-type) · Working prototype</p>
+          <span class="go">Read case study →</span>
         </div>
       </a>
-
-      <!-- OPTIONAL THIRD CARD — only add if it's as strong as the first two
-      <a href="case-study.html" class="card">
-        <div class="thumb">Hero image</div>
-        <div class="body">
-          <div class="company">Company · Feature</div>
-          <h3>Outcome-led title</h3>
-          <p>Problem → what you did → result.</p>
-          <div class="tags"><span>Role</span><span>Platform</span><span>Scope</span></div>
-          <span class="cta">Read case study →</span>
-        </div>
-      </a>
-      -->
     </div>
   </div>
 </section>
 
-<!-- ================= HOW I WORK ================= -->
-<section>
-  <div class="wrap">
-    <h2>How I work</h2>
-    <div class="steps">
-      <div class="step"><div class="n">01</div><h3>Frame</h3><p>What is the user trying to do, and what are they assuming?</p></div>
-      <div class="step"><div class="n">02</div><h3>Map</h3><p>Lay out the current flow to see exactly where it breaks.</p></div>
-      <div class="step"><div class="n">03</div><h3>Target</h3><p>Pick the one break worth fixing first.</p></div>
-      <div class="step"><div class="n">04</div><h3>Prototype</h3><p>Build a clickable prototype with AI, test it with real users, drop what doesn't work.</p></div>
-      <div class="step"><div class="n">05</div><h3>Finalize</h3><p>Specify every state and edge case, so engineers build it without surprises.</p></div>
+<!-- ================= WHAT I BRING ================= -->
+<section class="bring" aria-labelledby="bring-h">
+  <div class="wide">
+    <div class="eyebrow" id="bring-h">What I bring</div>
+    <div class="bring-grid">
+      <div class="reveal">
+        <h3>Working prototypes, not static specs</h3>
+        <p>Design review cycles went from about 1.5 weeks to a few days.</p>
+      </div>
+      <div class="reveal">
+        <h3>Tested with real users before it's built</h3>
+        <p>A setup form tested with 500+ community members; about 60% said it was easier to use.</p>
+      </div>
+      <div class="reveal">
+        <h3>End-to-end ownership</h3>
+        <p>Sole designer of a whole product. 6 features shipped, from brief to launch.</p>
+      </div>
+      <div class="reveal">
+        <h3>Reusable, accessible patterns</h3>
+        <p>Defined reusable, WCAG-compliant UI patterns, so engineers stopped asking the same edge-case questions.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ================= ABOUT ================= -->
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <h2>About</h2>
-      <p>Whether it's a feature on the roadmap or friction nobody has flagged yet, the starting point is the same: what the user is actually trying to do. Their intent, the assumptions they bring, the moments they hesitate. The design comes from removing the friction and pain points in their way.</p>
-      <p>2024–2026: sole designer on a consumer AI chat platform, owning UX end to end alongside a PM and leadership. 6 features shipped.</p>
-      <p>2021–2024: three years at an influencer marketing platform, designing tools for creators and brands. That work included:</p>
-      <ul style="margin: 16px 0 16px 20px; line-height: 1.6;">
-        <li>4 tools for creators and brands, across web and native iOS and Android</li>
-        <li>A performance analytics dashboard (reach, impressions, engagement)</li>
-        <li>The platform's Figma design system and component library, shared by all 4 tools</li>
-      </ul>
-      <p>AI is part of my daily work: Claude Design for clickable prototypes, and Honne for AI-moderated user interviews. More ideas get tested with real users before engineering builds anything.</p>
+<section id="about" class="about">
+  <div class="wide">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow">About</div>
+        <p class="lead">I start from what the user is actually trying to do: their intent, the assumptions they bring, the moments they hesitate.</p>
+      </div>
+      <div>
+        <p>Whether it's a feature on the roadmap or friction nobody has flagged yet, the design comes from removing the friction and pain points in their way.</p>
+        <p>2024–2026: sole designer on a consumer AI chat platform, owning UX end to end alongside a PM and leadership. 6 features shipped.</p>
+        <p>2021–2024: three years at an influencer marketing platform, designing tools for creators and brands. That work included:</p>
+        <ul>
+          <li>4 tools for creators and brands, across web and native iOS and Android</li>
+          <li>A performance analytics dashboard (reach, impressions, engagement)</li>
+          <li>The platform's Figma design system and component library, shared by all 4 tools</li>
+        </ul>
+        <p>AI is part of my daily work: Claude Design for clickable prototypes, and Honne for AI-moderated user interviews. More ideas get tested with real users before engineering builds anything.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ================= CONTACT ================= -->
 <section id="contact" class="contact">
-  <div class="wrap">
-    <h3>Hiring a product designer? Let's talk.</h3>
+  <div class="wide">
+    <h2>Hiring a product designer?<br>Let's talk.</h2>
     <p>Available now. Want to see how I'd approach your product first? I'm happy to do a design challenge of up to a day.</p>
-    <div class="links">
+    <div class="row">
       <a class="btn primary" href="mailto:nhanle.ux@gmail.com">nhanle.ux@gmail.com</a>
       <a class="btn" href="https://www.linkedin.com/in/thenhanle/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">© 2026 Nhan Le · Oakville, Ontario</div>
-</footer>
+<footer class="site"><div class="wide">© 2026 Nhan Le · Oakville, Ontario</div></footer>
 
-<script src="art.js"></script>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
