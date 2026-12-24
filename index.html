@@ -1,100 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nhan Le — Product Designer</title>
-<style>
-  :root {
-    --bg: #faf9f7;
-    --text: #1a1a1a;
-    --muted: #6b6b6b;
-    --line: #e4e1dc;
-    --accent: #2f5bea;
-    --card: #ffffff;
-    --max: 1080px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  section[id] { scroll-margin-top: 64px; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    font-size: 17px;
-  }
-  a { color: inherit; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
-  h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; max-width: 860px; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; margin-bottom: 28px; }
-  h3 { font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; }
-  p { max-width: 640px; }
-
-  nav { position: sticky; top: 0; background: rgba(250,249,247,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-  nav .logo { font-weight: 700; text-decoration: none; }
-  nav ul { display: flex; gap: 28px; list-style: none; font-size: 15px; }
-  nav a { text-decoration: none; color: var(--muted); }
-  nav a:hover { color: var(--text); }
-
-  .hero { padding: 96px 0 72px; }
-  .hero .sub { font-size: 20px; color: var(--muted); margin-top: 20px; }
-  .hero .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; font-size: 14px; color: var(--muted); }
-  .hero .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2fb36b; }
-
-  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .proof .num { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
-  .proof .label { color: var(--muted); font-size: 15px; }
-
-  .work { display: grid; gap: 40px; }
-  .offer { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 40px; row-gap: 40px; }
-  .offer > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; border-top: 2px solid var(--text); padding-top: 20px; }
-  .offer h3 { font-size: 20px; line-height: 1.3; margin-bottom: 12px; }
-  .offer .label { color: var(--muted); font-size: 15px; line-height: 1.6; }
-  .offer .proofline { align-self: start; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--text); font-size: 14px; }
-  .card .proofline { font-size: 13px; color: var(--text); margin: 8px 0 0; }
-  .card { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
-  .card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
-  .card .thumb { background: #ecebe8; min-height: 300px; display: flex; align-items: center; justify-content: center; color: #9a9a9a; font-size: 14px; text-align: center; padding: 20px; }
-  .card .thumb.has-img { padding: 0; background: #0e0f12; position: relative; overflow: hidden; }
-  .card .thumb.has-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .3s ease; }
-  .card:hover .thumb.has-img img { transform: scale(1.02); }
-  .card .body { padding: 32px 32px 32px 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-  .card .company { font-size: 14px; color: var(--muted); }
-  .card .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .card .tags span { font-size: 13px; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; color: var(--muted); }
-  .card .cta { color: var(--accent); font-weight: 600; font-size: 15px; }
-
-  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .step { border-top: 2px solid var(--text); padding-top: 14px; }
-  .step .n { font-size: 13px; color: var(--muted); }
-  .step h3 { font-size: 18px; margin: 4px 0 8px; }
-  .step p { font-size: 15px; color: var(--muted); }
-
-  .about { max-width: 720px; }
-    .about p + p { margin-top: 16px; }
-
-  .contact { border-bottom: none; }
-  .contact h3 { font-size: 36px; letter-spacing: -0.02em; }
-  .contact p { color: var(--muted); margin-top: 12px; }
-  .links { display: flex; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 12px 22px; border-radius: 99px; border: 1px solid var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
-  .btn.primary { background: var(--text); color: var(--bg); }
-  footer { padding: 32px 0; color: var(--muted); font-size: 14px; }
-
-  @media (max-width: 800px) {
-    nav ul { gap: 16px; }
-    .proof, .steps { grid-template-columns: 1fr; }
-    .offer { grid-template-columns: 1fr; row-gap: 40px; }
-    .offer > div { grid-template-rows: auto; grid-row: auto; }
-    .card, .about { grid-template-columns: 1fr; }
-    .card .body { padding: 0 24px 28px; }
-    .card .thumb { min-height: 200px; }
-  }
-</style>
+<meta name="description" content="Product designer in Toronto, 5+ years in consumer SaaS. Fewer taps, clearer forms, faster decisions.">
+<meta property="og:title" content="Nhan Le — Product Designer">
+<meta property="og:description" content="Product designer in Toronto, 5+ years in consumer SaaS. Fewer taps, clearer forms, faster decisions.">
+<meta property="og:url" content="https://nhanleux.com/">
+<meta name="theme-color" content="#0B0B0D">
+<style>html{background:#0B0B0D;color-scheme:dark}</style>
 <!-- Microsoft Clarity: visit tracking. ?ref=<job> in the resume link tags the visit. -->
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
@@ -111,168 +26,1542 @@
     if (ref) { window.clarity("set", "ref", ref); }
   })();
 </script>
+<script src="support.js"></script>
 </head>
 <body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;display=swap">
+<style>
+body{margin:0}
+.root{--cur-bg:rgba(255,255,255,0.28);--cur-bd:rgba(255,255,255,0.9);--bg:#0B0B0D;--dot:#1F1F23;--box:#2A2A2F;--box-muted:#B4B4BB;--surface:#161618;--surface-2:#202024;--surface-3:#2A2A2F;--border:#2A2A2F;--text:#F4F4F5;--muted:#8E8E96;--primary:#F4F4F5;--on-primary:#0B0B0D;--accent:#F4F4F5;--primary-hover:#D4D4D8;--success:#34C77B;--warning:#F5C451;--danger:#FF5A5F;--accent-t:#F4F4F5;--success-t:#34C77B;--warning-t:#F5C451;--danger-t:#FF5A5F;--shadow:0 1px 0 rgba(255,255,255,0.04) inset,0 12px 32px rgba(0,0,0,0.5)}
+.root.light{--cur-bg:rgba(255,255,255,0.6);--cur-bd:rgba(17,17,19,0.28);--bg:#F9F7F2;--dot:#E5E1D7;--box:#E6E0D3;--box-muted:#57575E;--surface:#FFFFFF;--surface-2:#ECE9E1;--surface-3:#E8E8E5;--border:#E2DDD2;--text:#111113;--muted:#6B6B73;--primary:#111113;--on-primary:#FFFFFF;--accent:#111113;--primary-hover:#3A3A40;--accent-t:#111113;--success-t:#0F7A45;--warning-t:#8A5F00;--danger-t:#B42318;--shadow:0 0 0 1px rgba(40,32,20,0.05),0 1px 3px rgba(40,32,20,0.07),0 10px 30px rgba(40,32,20,0.09)}
+.root{background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:20px 20px;color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.root a{color:var(--text)}.root a:hover{color:var(--accent-t)}
+:where(.root) button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.root :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.root.snow{background-image:none}
+.dots{position:fixed;left:0;top:0;pointer-events:none;z-index:0}
+main.wrap{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.navlinks{display:flex;flex-wrap:wrap;gap:8px;font-size:15px;align-items:center}
+.navlinks a,.brand{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.logo{width:36px;height:36px;border-radius:12px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:600;letter-spacing:-0.02em}
+.root a.brand:hover .logo{background:var(--primary-hover);color:var(--on-primary)}
+.tag.ba{align-self:flex-start;margin:0;height:24px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;font-size:13px;font-weight:600}
+.tag.ba{gap:6px;padding:0 10px 0 4px}
+.ba-i{width:16px;height:16px;border-radius:999px;display:grid;place-items:center;color:#fff;flex:none}
+.ba-after{color:var(--success-t);background:rgb(52 199 123 / 0.14)}
+.ba-after .ba-i{background:var(--success)}
+.ba-before{color:var(--danger-t);background:rgb(255 90 95 / 0.14)}
+.ba-before .ba-i{background:var(--danger)}
+.root.light .ba-after .ba-i{background:#16A34A}
+.root.light .ba-before .ba-i{background:#DC2626}
+.ba-arrow{display:flex;justify-content:center;color:var(--muted);margin:-12px 0}
+.cta{height:48px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box}
+.root a.cta-main{background:var(--primary);color:var(--on-primary)}
+.root a.cta-main:hover{background:var(--primary-hover);color:var(--on-primary)}
+.root a.cta-alt{border:1.5px solid var(--border);color:var(--text)}
+.root a.cta-alt:hover{border-color:var(--text);color:var(--text)}
+.pop{position:relative;top:-2px;display:inline-flex;justify-content:center;align-items:center;flex:none;width:0;margin-right:0;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:17px;line-height:1;font-weight:400;white-space:nowrap;pointer-events:none;opacity:0;transform:scale(0.3);transition:width 240ms cubic-bezier(0.2,0,0,1),margin-right 240ms cubic-bezier(0.2,0,0,1),transform 320ms cubic-bezier(0.34,1.56,0.64,1),opacity 120ms ease-out}
+.pop span{display:block}
+.cta:focus-visible .pop{width:22px;margin-right:7px;opacity:1;transform:none}
+.cta:focus-visible .pop-wave span{animation:pop-wave 1400ms ease-in-out 160ms infinite}
+.cta:focus-visible .pop-eyes span{animation:pop-eyes 1800ms ease-in-out 260ms infinite}
+@media (hover:hover){.cta:hover .pop{width:22px;margin-right:7px;opacity:1;transform:none}.cta:hover .pop-wave span{animation:pop-wave 1400ms ease-in-out 160ms infinite}.cta:hover .pop-eyes span{animation:pop-eyes 1800ms ease-in-out 260ms infinite}}
+.pop-wave span{transform-origin:70% 85%}
+@keyframes pop-wave{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(18deg)}20%,40%{transform:rotate(-12deg)}}
+@keyframes pop-eyes{0%,8%{transform:translateX(0)}16%,44%{transform:translateX(-2px)}49.9%{transform:translateX(0)}50%{transform:translateX(0) scaleX(-1)}58%,90%{transform:translateX(2px) scaleX(-1)}99.9%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.pop{transition:none;transform:none}.cta .pop span{animation:none !important}}
+.root.light .cursor .dot{box-shadow:0 2px 8px rgba(0,0,0,0.12)}
+.root{overflow-x:hidden}
+.hero{position:relative;isolation:isolate}
+.hero > *:not(.mono){position:relative;z-index:1}
+.mono{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:0;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:min(46vw,620px);line-height:0.8;white-space:nowrap;text-align:center;letter-spacing:-0.04em;color:var(--text);opacity:0.06;pointer-events:none;user-select:none}
+.theme-btn{position:absolute !important;top:24px;right:0;width:44px;padding:0}
+.socials{display:flex;gap:24px}
+.soc{min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;color:var(--muted) !important;text-decoration:none}
+.soc:hover{color:var(--text) !important}
+.btn-cta{background:var(--primary);color:var(--on-primary) !important;border:0 !important;font-weight:600}
+.btn2{height:44px;padding:0 18px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border) !important;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box}
+.proj{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);align-items:stretch;gap:40px 64px;padding:56px 0;border-top:1px solid var(--border)}
+.proj.first{border-top:0;padding-top:8px}
+.left{min-width:0}
+.right{min-width:0;display:flex;flex-direction:column;gap:32px}
+.slot-ph{max-width:560px;width:100%;height:320px;box-sizing:border-box;border:1.5px dashed var(--muted);border-radius:16px;opacity:0.6;display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--muted)}
+@media (max-width:1000px){.proj{column-gap:40px}}
+.sticky{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;display:flex;flex-direction:column;gap:20px;scrollbar-width:none;-ms-overflow-style:none}
+.sticky::-webkit-scrollbar{display:none}
+.kicker{margin:0;font-size:13px;font-weight:500;color:var(--muted)}
+.ptitle{margin:0;font-size:32px;line-height:1.15;font-weight:300;letter-spacing:-0.02em}
+.sec{display:flex;flex-direction:column;gap:4px}
+.sec h3{margin:0;font-size:13px;font-weight:500;color:var(--muted)}
+.copy{margin:0;font-size:15px;line-height:1.6;font-weight:300}
+.copy b{font-weight:600}
+.prin{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.prin li{display:flex;gap:12px;padding:12px;background:var(--box);border-radius:12px}
+.prin svg{flex:none;margin-top:1px;color:var(--box-muted)}
+.prin b{display:block;font-size:14px;line-height:1.35;font-weight:600}
+.prin span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--box-muted)}
+.story{display:inline-flex;align-items:center;gap:8px;min-height:44px;align-self:flex-start;font-size:15px;font-weight:600;text-decoration:none}
+.tile{display:flex;flex-direction:column;gap:8px;margin:0;min-width:0}
+.tag{margin:0 0 0 4px;font-size:13px;font-weight:500;color:var(--muted)}
+.vis{max-width:560px;width:100%}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px 16px;align-items:start}
+.card{--surface:#17181C;--surface-2:#202227;--surface-3:#2E3036;--border:#34363D;--muted:#A9ADB6;position:relative;background:#0D0E10;border:0;border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;min-width:0;box-sizing:border-box;color:var(--text);user-select:none}
+.root.light .card{--surface:#FFFFFF;--surface-2:#F2F2F0;--surface-3:#E0E0DC;--border:#D4D4CF;--muted:#6B6B73;--accent-t:#111113;--success-t:#0F7A45;--warning-t:#8A5F00;--danger-t:#B42318;background:#FFFFFF}
+.ci{pointer-events:none;display:flex;flex-direction:column;gap:12px;flex:1;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:4px 8px 0}
+.title{margin:0;font-size:18px;font-weight:600;letter-spacing:-0.01em}
+.meta{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.mini{font-size:12px;font-weight:500;color:var(--muted);margin:0}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-success{color:var(--success-t);background:rgb(52 199 123 / 0.14)}
+.p-warning{color:var(--warning-t);background:rgb(245 196 81 / 0.16)}
+.p-danger{color:var(--danger-t);background:rgb(255 90 95 / 0.14)}
+.p-accent{color:var(--accent-t);background:var(--surface-3)}
+.p-neutral{color:var(--muted);background:var(--surface-2)}
+.btn{height:32px;padding:0 14px;border-radius:999px;background:var(--primary);color:var(--on-primary) !important;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;box-sizing:border-box}
+.sbtn{height:32px;padding:0 14px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box}
+.field{height:44px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;padding:0 12px;font-size:15px;box-sizing:border-box}
+.row{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:16px;font-size:15px;font-weight:500;width:100%;box-sizing:border-box}
+.chk{flex:0 0 auto;width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;transition:background 220ms cubic-bezier(0.2,0,0,1)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
+.skel{background:var(--surface-2);border-radius:8px}
+.bar{transition:width 360ms cubic-bezier(0.2,0,0,1)}
+.cursor{position:absolute;left:0;top:0;width:28px;height:28px;pointer-events:none;z-index:5;opacity:0;transition:transform 560ms cubic-bezier(0.2,0,0,1),opacity 220ms cubic-bezier(0.2,0,0,1)}
+.cursor .dot{position:absolute;inset:0;border-radius:999px;background:var(--cur-bg);border:2px solid var(--cur-bd);box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,0.3);transition:transform 120ms cubic-bezier(0.2,0,0,1)}
+.cursor.down .dot{transform:scale(0.78)}
+.cursor .ring{position:absolute;inset:0;border-radius:999px;border:2px solid var(--cur-bd);box-sizing:border-box;opacity:0}
+.cursor.down .ring{animation:tap-ring 520ms cubic-bezier(0.2,0,0,1)}
+@keyframes tap-ring{from{transform:scale(0.8);opacity:0.8}to{transform:scale(1.9);opacity:0}}
+.pf{--p-card:#0D0E10;--p-text:#ECEEF1;--p-text2:#A9ADB6;--p-text3:#8A8E97;--p-line:#444851;--p-fill:#26282E;--p-adv:#0D0E10;--p-att:#5A5F6A;--p-acc:#8B7CFF;--p-pip:#C4BBFF;--p-link:#4C8DFF;position:relative;background:var(--p-card);border:0;border-radius:16px;color:var(--p-text);font-size:13px;overflow:hidden;box-shadow:var(--shadow);user-select:none}
+.root.light .pf{--p-card:#FFFFFF;--p-text:#111113;--p-text2:#505057;--p-text3:#5E5E65;--p-line:#ADADA6;--p-fill:#E3E3DF;--p-adv:#FFFFFF;--p-att:#8E8E96;--p-acc:#5B4BD1;--p-pip:#8B7CFF;--p-link:#1D4ED8}
+.wf{--w-card:#0D0E10;--w-soft:#1A1D1F;--w-fill:#2E3036;--w-line:#5A5F6A;--w-text:#F2F3F0;--w-mut:#A9ADB6;--w-err:#FF8A8E;position:relative;background:var(--w-card);color:var(--w-text);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;user-select:none;font-size:12px;line-height:1.4;min-width:0}
+.root.light .wf{--w-card:#FFFFFF;--w-soft:#F2F2F0;--w-fill:#E3E3DF;--w-line:#C4C4BD;--w-text:#111113;--w-mut:#5E5E65;--w-err:#B42318}
+.wf-in{pointer-events:none;display:flex;flex-direction:column;gap:12px;padding:16px}
+.wf-row{display:grid;gap:24px 16px;align-items:start}
+.wf-two{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.wf-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wf-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.wf-nav svg{flex:none}
+.wf-links{display:flex;gap:16px;font-weight:500;color:var(--w-mut)}
+.wf-pic{position:relative;border-radius:12px;background-color:var(--w-fill);background-image:linear-gradient(to top right,transparent calc(50% - 0.6px),var(--w-line) calc(50% - 0.6px),var(--w-line) calc(50% + 0.6px),transparent calc(50% + 0.6px)),linear-gradient(to bottom right,transparent calc(50% - 0.6px),var(--w-line) calc(50% - 0.6px),var(--w-line) calc(50% + 0.6px),transparent calc(50% + 0.6px))}
+.wf-pic span{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);box-sizing:border-box;padding:4px 10px;border-radius:8px;background:var(--w-card);font-size:12px;font-weight:600}
+.wf-bleed{margin:0 -16px;border-radius:0}
+.wf-h{margin:0;font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-0.01em}
+.wf-h2{margin:0;font-size:14px;line-height:1.3;font-weight:600}
+.wf-p{margin:0;color:var(--w-mut)}
+.wf-lines{display:flex;flex-direction:column;gap:7px}
+.wf-lines i{display:block;height:7px;border-radius:4px;background:var(--w-fill)}
+.wf-lines i:last-child{width:62%}
+.wf-btn{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border-radius:12px;background:var(--w-text);color:var(--w-card);font-size:13px;font-weight:600;line-height:1.3;text-align:center;box-sizing:border-box}
+.wf-btn{pointer-events:auto;cursor:default;transition:transform 120ms ease-out,background-color 120ms ease-out}
+@media (hover:hover){.wf-btn:hover{background:color-mix(in srgb,var(--w-text) 84%,var(--w-card))}}
+.wf-btn:active{transform:scale(0.97)}
+@media (prefers-reduced-motion:reduce){.wf-btn{transition:none}.wf-btn:active{transform:none}}
+.wf-find{width:100%;max-width:280px;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--w-line);color:var(--w-mut);box-sizing:border-box}
+.wf-opts{display:flex;flex-direction:column;gap:6px}
+.wf-opts span{display:flex;align-items:center;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--w-line);box-sizing:border-box}
+.wf-opts .on{border:2px solid var(--w-text);padding:0 11px;font-weight:600}
+.wf-facts{display:flex;flex-wrap:wrap;gap:6px}
+.wf-facts span{max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 10px;border-radius:999px;background:var(--w-soft);font-weight:500}
+.wf-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.wf-steps li{display:flex;gap:8px}
+.wf-steps b{flex:none;width:14px;font-weight:600}
+.wf-field{display:flex;align-items:center;height:40px;border-radius:10px;border:2px solid var(--w-err);box-sizing:border-box}
+.wf-err{margin:0;color:var(--w-err);font-weight:600}
+.wf-prog{display:flex;gap:4px}
+.wf-prog i{flex:1;height:4px;border-radius:2px;background:var(--w-fill)}
+.wf-prog i.on{background:var(--w-text)}
+.wf-strips{container-type:inline-size;pointer-events:auto}
+.wf-strips > div{display:flex;height:480px}
+.wf-strips .wf-pic,.wf-bands .wf-pic{border-radius:0}
+.wf-strips .wf-pic:nth-child(even),.wf-bands .wf-pic:nth-child(even){background-color:var(--w-soft)}
+.wf-strips .wf-pic{flex:1 1 0;min-width:0;contain:layout paint;transition:flex-grow 360ms cubic-bezier(0.2,0,0,1)}
+.wf-strips .wf-pic span{width:max-content;max-width:calc(100cqw / 8.2 - 18px)}
+@container (max-width:520px){.wf-strips .wf-pic span{padding:4px 6px}}
+@media (prefers-reduced-motion:reduce){.wf-strips .wf-pic{transition:none}}
+.wf-bands .wf-pic{height:128px}
+.wf-bands .wf-pic span{left:16px}
+.right > .mood-wide ~ *{display:none}
+.wf-row:has(> .mood-phone){display:none}
+@media (min-width:561px){.mood-phone{min-width:275px}}
+.wf-full{position:relative;pointer-events:none}
+.wf-over{position:absolute;left:0;right:0;top:0;z-index:1;display:flex;flex-direction:column;gap:12px;padding:16px}
+.wf-over .wf-links{color:var(--w-text)}
+.wf-mid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:1;display:flex;justify-content:center;padding:0 16px}
+.wf-mid .wf-find{background:var(--w-card)}
+.wf-strips .wf-pic{overflow:hidden}
+.wf-strips .wf-pic + .wf-pic{margin-left:-1px}
+.wf:has(> .wf-stage){background:#14110E}
+.wf-strips .wf-pic img{position:absolute;left:50%;top:0;height:100%;width:auto;min-width:100%;max-width:none;object-fit:cover;display:block;transform:translateX(-50%);will-change:transform}
+.wf-strips .wf-pic:first-child img{transform:translateX(-50%) scale(1.04)}
+.mood-wide .wf-over{color:#FFFFFF;bottom:0;background:linear-gradient(to bottom,rgba(0,0,0,0.62),rgba(0,0,0,0.42) 14%,rgba(0,0,0,0.56) 30%,rgba(0,0,0,0.56) 44%,rgba(0,0,0,0) 68%)}
+.wf-title{position:absolute;left:16px;right:16px;bottom:calc(100% + 16px);display:flex;flex-direction:column;gap:6px;text-align:center;color:#FFFFFF}
+.wf-cap{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-start;z-index:1}
+.wf-strips .wf-cap span{position:static}
+.wf-hint{opacity:0;transition:opacity 200ms ease}
+.wf-hint p{margin:0;min-height:0;overflow:hidden;width:calc(100cqw * 2.2 / 8.2 - 24px);color:#FFFFFF;font-size:13px;line-height:1.35;font-weight:500}
+.wf-hint p::before{content:"";display:block;height:8px}
+.wf-strips .wf-pic::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(to top,rgba(0,0,0,0.8),rgba(0,0,0,0.6) 35%,rgba(0,0,0,0));opacity:0;transition:opacity 200ms ease}
+.wf-strips .wf-pic[data-hot] .wf-hint{opacity:1}.wf-strips .wf-pic[data-hot]::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.wf-hint,.wf-strips .wf-pic::after{transition:none}}
+.wf{--mag:"Cormorant Garamond",Georgia,serif}
+.mood-wide .wf-strips > div{height:100%}
+.wf-stage{display:grid;overflow:hidden}
+.wf-stage > .wf-strips,.wf-stage > .mg-open{grid-area:1/1;min-width:0}
+.mg-hit{position:absolute;inset:0;z-index:2;width:100%;border:0;padding:0;background:none;cursor:pointer}
+.mg-hit:focus-visible{outline:2px solid #FFFFFF;outline-offset:-6px}
+.mg-go{display:table;margin-top:10px;padding-bottom:2px;border-bottom:1px solid #FFFFFF;color:#FFFFFF;font-size:12px;line-height:1.3;font-weight:600;white-space:nowrap}
+.mg-open{position:relative;z-index:2;visibility:hidden;transition:visibility 0s 480ms}
+.mg-top{position:relative;height:208px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;padding:0 28px 22px;color:#FFFFFF;opacity:0;transition:opacity 160ms ease-out}
+.mg-top .mg-head{padding:0}
+.mg-back{position:absolute;left:28px;top:60px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:#FFFFFF;font:500 13px/1.4 inherit;font-family:inherit;cursor:pointer}
+.mg-back:hover{text-decoration:underline;text-underline-offset:4px}
+.mg-back:focus-visible{outline:2px solid #FFFFFF;outline-offset:4px}
+.mg-sheet{color:#FFFFFF;padding-top:0;opacity:0;transform:translateY(48px);transition:transform 300ms cubic-bezier(0.2,0,0,1),opacity 160ms ease-out}
+.mg-feel{font-size:14px;line-height:1.4;font-weight:500}
+.mg-meta{color:rgba(255,255,255,0.86)}
+.mg-idea .mg-feel{padding-top:4px}
+.mg-idea .mg-meta{padding-top:4px}
+.mg-plan{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:#FFFFFF;font-family:inherit;font-size:13px;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;cursor:pointer}
+.mg-plan::after{content:"";position:absolute;inset:0;z-index:3}
+.mg-plan:focus-visible{outline:0}
+.mg-plan:focus-visible::after{outline:2px solid #FFFFFF;outline-offset:-6px}
+@media (hover:hover){.mg-idea:hover .mg-plan{text-decoration-thickness:2px}.mg-idea:hover .mg-img{filter:saturate(1) brightness(1.06);transform:scale(1.04)}}
+.mg-open .mg-img{transition:filter 160ms ease-out,transform 600ms cubic-bezier(0.2,0,0,1)}
+@media (prefers-reduced-motion:reduce){.mg-open .mg-img{transition:none}.mg-idea:hover .mg-img{transform:none}}
+.mg-open .mg-ask{border-top:0;padding-top:4px}
+.mg-open .wf-btn{border:0;background:#FFFFFF;color:#111113;cursor:pointer}
+@media (hover:hover){.mg-open .wf-btn:hover{background:#E8E6E1}}
+.mg-open .wf-btn:focus-visible{outline:2px solid #FFFFFF;outline-offset:4px}
+.wf-stage > .mg-quote{grid-area:1/1;min-width:0;position:relative;z-index:3;display:flex;align-items:center;justify-content:center;padding:112px 28px 40px;color:#FFFFFF;visibility:hidden;opacity:0;transition:opacity 200ms ease-out,visibility 0s 200ms}
+.mg-qbox{width:100%;max-width:460px}
+.mg-qask{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;min-width:0}
+.mg-qbox.trip{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center;max-width:none}
+.mg-qbox.trip .mg-qask{align-items:flex-start;text-align:left}
+.mg-qbox.trip .mag-h{font-size:clamp(30px,6cqw,46px)}
+.mg-qtrip{height:430px;padding:20px;min-width:0}
+.mg-qtrip .mg-feel,.mg-qtrip .mg-meta{padding-top:6px}
+.mg-qbox .mag-h{font-size:clamp(34px,7.4cqw,54px)}
+.mg-when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;padding:6px 0}
+.mg-when button{min-height:52px;padding:8px 12px;border:1px solid rgba(255,255,255,0.75);background:rgba(12,10,8,0.5);color:#FFFFFF;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background-color 120ms ease-out,transform 120ms ease-out}
+.mg-when button:active{transform:scale(0.97)}
+@media (hover:hover){.mg-when button:hover{background:rgba(12,10,8,0.72)}}
+.mg-when button.on{background:rgba(255,255,255,0.24);box-shadow:inset 0 0 0 1px #FFFFFF;border-color:#FFFFFF;font-weight:600}
+.mg-send{align-self:stretch;min-height:52px;border:0;border-radius:0;background:#FFFFFF;color:#111113;font-family:inherit;font-size:14px;cursor:pointer;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity 240ms ease-out,transform 320ms cubic-bezier(0.2,0,0,1),background-color 120ms ease-out,visibility 0s}
+.mg-send.on{visibility:visible;opacity:1;transform:none}
+.mg-send.on:active{transform:scale(0.98)}
+@media (hover:hover){.mg-send:hover{background:#E8E6E1}}
+.mg-send:focus-visible{outline:2px solid #FFFFFF;outline-offset:4px}
+.mg-back.gone{visibility:hidden}
+.mg-end > *{animation:mg-rise 480ms cubic-bezier(0.2,0,0,1) backwards}
+.mg-end > :nth-child(2){animation-delay:80ms}.mg-end > :nth-child(3){animation-delay:200ms}.mg-end > :nth-child(4){animation-delay:340ms}
+.mg-end .mag-h:focus{outline:0}
+@keyframes mg-rise{from{opacity:0;transform:translateY(14px)}}
+.mg-next{list-style:none;counter-reset:n;margin:0;padding:0;width:100%;text-align:left}
+.mg-next li{counter-increment:n;display:flex;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid rgba(255,255,255,0.32);font-size:14px;line-height:1.45;font-weight:500}
+.mg-next li:last-child{border-bottom:1px solid rgba(255,255,255,0.32)}
+.mg-next li::before{content:counter(n);flex:none;width:14px;font-family:var(--mag);font-size:20px;line-height:1}
+@media (prefers-reduced-motion:reduce){.mg-send{transition:none}.mg-send.on:active{transform:none}.mg-end > *{animation:none}}
+.mg-when button:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+.wf-stage.on.q .mg-quote{visibility:visible;opacity:1;pointer-events:auto;transition:opacity 280ms ease-out 140ms,visibility 0s}
+.wf-stage.on.q .mg-open{visibility:hidden;opacity:0;transition:opacity 160ms ease-out,visibility 0s 160ms}
+.wf-stage .wf-over{transition:background-color 280ms ease-out}
+.wf-stage.on .wf-over{background-color:rgba(12,10,8,0.46)}
+.wf-stage .wf-mid{transition:opacity 200ms ease-out 200ms}
+.wf-stage .wf-cap{transform:translateY(var(--hh,60px));will-change:transform;transition:transform 420ms cubic-bezier(0.2,0,0,1),opacity 160ms ease-out 240ms}
+.wf-stage .wf-pic[data-hot] .wf-cap{transform:none}
+@media (prefers-reduced-motion:reduce){.wf-stage .wf-cap{transition:none}}
+.wf-stage.on .wf-mid,.wf-stage.on .wf-cap{opacity:0;transition-delay:0s}
+.wf-stage.on .wf-cap{transform:translateY(var(--hh,60px))}
+.wf-stage.on .wf-strips{pointer-events:none}
+.wf-stage.on .mg-hit{visibility:hidden}
+.wf-stage.on .wf-strips .wf-pic{flex-grow:0;transition-duration:480ms}
+.wf-stage.on.m1 .wf-strips .wf-pic:nth-child(1),.wf-stage.on.m2 .wf-strips .wf-pic:nth-child(2),.wf-stage.on.m3 .wf-strips .wf-pic:nth-child(3),.wf-stage.on.m4 .wf-strips .wf-pic:nth-child(4),.wf-stage.on.m5 .wf-strips .wf-pic:nth-child(5),.wf-stage.on.m6 .wf-strips .wf-pic:nth-child(6),.wf-stage.on.m7 .wf-strips .wf-pic:nth-child(7){flex-grow:1}
+.wf-stage.m1 .mg-s:not(.s1),.wf-stage.m2 .mg-s:not(.s2),.wf-stage.m3 .mg-s:not(.s3),.wf-stage.m4 .mg-s:not(.s4),.wf-stage.m5 .mg-s:not(.s5),.wf-stage.m6 .mg-s:not(.s6),.wf-stage.m7 .mg-s:not(.s7){display:none}
+.wf-stage.on .mg-open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.wf-stage.on .mg-top{opacity:1;transition:opacity 280ms ease-out 380ms}
+.wf-stage.on .mg-sheet{opacity:1;transform:none;transition:transform 480ms cubic-bezier(0.2,0,0,1) 380ms,opacity 280ms ease-out 380ms}
+@media (prefers-reduced-motion:reduce){.wf-stage .wf-mid,.wf-stage .wf-cap,.wf-stage .mg-open,.wf-stage .mg-top,.wf-stage .mg-sheet,.wf-stage.on .mg-top,.wf-stage.on .mg-sheet,.wf-stage .mg-quote,.wf-stage.on.q .mg-quote,.wf-stage.on.q .mg-open{transition:none}.mg-when button:active{transform:none}}
+.mood-wide .wf-strips .wf-pic img{filter:saturate(0.82) contrast(1.04)}
+.mood-wide .wf-over{padding:24px 28px;background:linear-gradient(to bottom,rgba(12,10,8,0.55),rgba(12,10,8,0.28) 16%,rgba(12,10,8,0.46) 32%,rgba(12,10,8,0.48) 48%,rgba(12,10,8,0) 72%)}
+.mood-wide .wf-strips .wf-pic:nth-child(6) img{filter:saturate(0.8) brightness(0.62)}
+.mag-brand{font-family:var(--mag);font-size:26px;line-height:1;font-weight:500}
+.wf-links{gap:28px;font-size:13px;font-weight:500}
+.mood-wide .wf-title{gap:14px;bottom:calc(100% + 28px)}
+.mag-h{margin:0;font-family:var(--mag);font-size:clamp(38px,9cqw,66px);line-height:1;font-weight:500;letter-spacing:-0.015em;text-wrap:balance}
+.mag-h em{font-style:italic}
+.mag-p{margin:0;font-size:14px;line-height:1.5;font-weight:500}
+.mood-wide .wf-full,.mg{container-type:inline-size}
+.mg{font-size:13px;line-height:1.5}
+.mg p,.mg dl,.mg dd{margin:0}
+.mg-pad{display:flex;flex-direction:column;gap:20px;padding:24px 28px 28px}
+.mg-head{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;padding:20px 0 8px}
+.mg-head .mag-h{font-size:clamp(34px,7.4cqw,54px)}
+.mg-img{display:block;width:100%;object-fit:cover;filter:saturate(0.82) contrast(1.04)}
+.mg-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mg-idea,.mg-qtrip{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;box-sizing:border-box;background:#14110E}
+.mg-three{margin:0 -28px}
+.mg-idea{height:376px;padding:18px 14px 8px}
+.mg-idea + .mg-idea{margin-left:-1px}
+.mg-idea > *,.mg-qtrip > *{z-index:2}
+.mg-idea .mg-img,.mg-qtrip .mg-img{position:absolute;inset:0;z-index:0;width:100%;height:100%}
+.mg-idea::before,.mg-qtrip::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(12,10,8,0.88),rgba(12,10,8,0.72) 32%,rgba(12,10,8,0.3) 56%,rgba(12,10,8,0) 76%)}
+.mg-idea .mg-feel{min-height:2.8em;box-sizing:content-box}
+@container (max-width:560px){.mg-three{grid-template-columns:minmax(0,1fr)}.mg-top{height:240px}.mg-idea,.mg-idea:first-child{height:176px;padding:14px 28px 2px}.mg-idea + .mg-idea{margin:-1px 0 0}.mg-idea .mg-feel{min-height:0}.mg-idea::before,.mg-qtrip::before{background:linear-gradient(to top,rgba(12,10,8,0.7),rgba(12,10,8,0) 90%),linear-gradient(to right,rgba(12,10,8,0.72),rgba(12,10,8,0.4) 55%,rgba(12,10,8,0))}}
+@container (max-width:560px){.mg-qbox.trip{grid-template-columns:minmax(0,1fr);gap:28px}.mg-qtrip{height:230px}}
+.mg-t{font-family:var(--mag);font-size:23px;line-height:1.15;font-weight:500}
+.mg-idea:first-child{padding-left:28px}
+.mg-idea .mg-t{padding-top:0;font-size:22px}
+.mg-ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--w-line);padding-top:20px}
+.mg-hero{position:relative;color:#FFFFFF;overflow:hidden}
+.mg-hero .mg-img{transform:scale(1.06)}
+.mg-shade{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:24px 28px;background:linear-gradient(to bottom,rgba(12,10,8,0.55),rgba(12,10,8,0.08) 34%,rgba(12,10,8,0.12) 48%,rgba(12,10,8,0.72))}
+.mg-shade .wf-links{color:#FFFFFF}
+.mg-shade > div:last-child{display:flex;flex-direction:column;gap:8px}
+.mg-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.mg-wide{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:44px;padding-top:32px}
+.mg-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.mg-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mg-story{font-family:var(--mag);font-size:22px;line-height:1.3;font-weight:500}
+.mg-wide .mg-story{font-size:27px;line-height:1.25}
+.mg-facts div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:10px 0;border-top:1px solid var(--w-line)}
+.mg-facts div:last-child{border-bottom:1px solid var(--w-line)}
+.mg-facts dt{color:var(--w-mut)}
+.mg-facts dd{font-weight:500}
+.mg-q{font-family:var(--mag);font-size:29px;line-height:1.1;font-weight:500}
+.mg-f{display:flex;flex-direction:column;gap:6px}
+@container (max-width:340px){.mg .wf-links{gap:12px}.mg .mag-brand{font-size:22px}.mg-shade,.mg-pad{padding-left:16px;padding-right:16px}.mg-three{margin:0 -16px}}
+.mg-line{border-top:1px solid var(--w-line);padding-top:16px}
+.mg .wf-btn{border-radius:0;min-height:44px;padding:8px 24px}
+.mg .wf-opts span{border-radius:0;height:auto;min-height:44px}
+.mg .wf-field{border-radius:0;height:44px;padding:0 12px}
+.mg .wf-field.ok{border:1px solid var(--w-line)}
+.mg .wf-prog i{height:2px;border-radius:0}
+.mg .wf-steps{gap:14px}
+.mg .wf-steps b{width:18px;font-variant-numeric:lining-nums;font-family:var(--mag);font-size:20px;line-height:1;font-weight:500}
+.mood-wide .wf-mid .wf-find{max-width:300px;height:44px;border-radius:0;border:1px solid rgba(255,255,255,0.75);background:rgba(12,10,8,0.5);color:#FFFFFF}
+.mood-wide .wf-cap{left:12px;bottom:20px}
+@container (max-width:560px){.mood-wide .wf-cap{left:9px}}
+.mood-wide .wf-cap span{padding:0;background:none;border-radius:0;color:#FFFFFF;font-family:var(--mag);font-size:clamp(13px,2.9cqw,21px);line-height:1.1;font-weight:600;max-width:calc(100cqw / 8.2 - 18px)}
+.mood-wide .wf-strips .wf-pic::after{opacity:1;background:linear-gradient(to top,rgba(12,10,8,0.74),rgba(12,10,8,0.4) 34%,rgba(12,10,8,0))}
+.mood-wide .wf-over .wf-links{color:#FFFFFF}
+@media (max-width:1000px){.wf-three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.wf-two,.wf-three{grid-template-columns:minmax(0,1fr)}}
+.fs-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fs-btn{position:relative;flex:none;display:flex;margin-right:4px;border:0;padding:0;background:none;color:var(--muted,var(--text));cursor:pointer;transition:transform 160ms cubic-bezier(0.2,0,0,1)}
+.fs-btn::after{content:"";position:absolute;inset:-13px}
+@media (hover:hover){.fs-btn:hover{color:var(--text);transform:scale(1.15)}}
+.fs-dim{position:fixed;inset:0;z-index:999;background:rgba(17,17,19,0.6);animation:fs-in 460ms ease-out}
+.fs-dim.out{opacity:0;transition:opacity 340ms ease-out}
+@keyframes fs-in{from{opacity:0}}
+.fs-exit{display:none}
+main.wrap:has(.wf.full){z-index:3}
+.wf.full{position:fixed;left:5%;z-index:1000;width:90%;height:var(--fh);overflow-x:hidden;overflow-y:auto}
+.wf.full.moving{overflow:hidden}
+.wf.full .fs-exit{position:absolute;right:20px;top:14px;z-index:6;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:rgba(12,10,8,0.5);color:#FFFFFF;cursor:pointer;animation:fs-in 200ms ease-out 260ms backwards}
+.wf.full .fs-exit:hover{background:rgba(12,10,8,0.8)}
+.wf.full .fs-exit:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+.wf.full .wf-stage{min-height:var(--fh)}
+.wf.full .wf-over .wf-nav{padding-right:62px}
+@media (prefers-reduced-motion:reduce){.fs-dim,.wf.full .fs-exit{animation:none}.fs-dim.out,.fs-btn{transition:none}}
+.wf.full .mag-h{font-size:clamp(38px,6cqw,88px)}
+.wf.full .mg-qbox{max-width:620px}
+.wf.full .mg-qbox.trip{max-width:1080px;gap:clamp(36px,5cqw,72px)}
+.wf.full .mg-qbox.trip .mag-h{font-size:clamp(34px,4.4cqw,60px)}
+.wf.full .mg-qtrip{height:clamp(330px,calc(var(--fh) - 240px),620px);padding:28px}
+.wf.full .mg-qtrip .mg-t{font-size:30px}
+.wf.full .mg-qbox:not(.trip) .mag-h,.wf.full .mg-head .mag-h{font-size:clamp(34px,4.6cqw,68px)}
+.wf.full .mag-p{font-size:15px}
+.wf.full .wf-cap{left:clamp(9px,1.4cqw,24px);bottom:28px}
+.wf.full .wf-cap span{font-size:clamp(13px,2cqw,32px)}
+.wf.full .mg-open{display:flex;flex-direction:column}
+.wf.full .mg-top{height:clamp(210px,calc(var(--fh) * 0.26),280px);flex:none}
+.wf.full .mg-sheet{width:100%;box-sizing:border-box}
+.wf.full .mg-idea{height:clamp(300px,calc(var(--fh) - 370px),640px);padding:26px 26px 14px}
+.wf.full .mg-idea .mg-feel{min-height:0}
+.wf.full .mg-idea .mg-t{font-size:27px}
+.wf.full .mg-feel{font-size:15px}
+@media (max-width:620px){.wf.full .wf-over .wf-links{display:none}}
+.right .pf,.right .tk{transition:transform 320ms cubic-bezier(0.2,0,0,1)}
+@media (hover:hover){.right .pf:hover,.right .tk:hover{transform:scale(1.025)}}
+@media (prefers-reduced-motion:reduce){.right .pf,.right .tk{transition:none}.right .pf:hover,.right .tk:hover{transform:none}}
+.pf-in{pointer-events:none}
+.pf.pf-old::after{content:'';position:absolute;inset:0;border-radius:16px;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%2334373D' stroke-width='3' stroke-dasharray='14 10'/%3E%3C/svg%3E")}
+.root.light .pf.pf-old::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%23CFCFC9' stroke-width='3' stroke-dasharray='14 10'/%3E%3C/svg%3E")}
+.pf-old .pf-in{opacity:0.55}
+.pf-body{display:flex;flex-direction:column;gap:14px;padding:16px}
+.pfl{display:flex;flex-direction:column;gap:6px}
+.pl{margin:0;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500}
+.pi{display:inline-flex;color:var(--p-text3)}
+.ph{margin:0;font-size:11px;line-height:14px;color:var(--p-text2)}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--p-line);font-size:13px;font-weight:500;white-space:nowrap;box-sizing:border-box;flex:none}
+.adv{background:var(--p-adv)}
+.adv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.adv-head .t{display:block;font-size:15px;font-weight:500}
+.adv-head .d{display:block;font-size:11px;color:var(--p-text2);margin-top:2px}
+.adv-right{display:flex;align-items:center;gap:8px;flex:none}
+.ql{font-size:11px;color:var(--p-text2);white-space:nowrap}
+.ql b{font-weight:500;color:var(--p-text)}
+.chev{color:var(--p-text2)}
+.qt{height:4px;background:var(--p-fill)}
+.qf{height:100%;background:linear-gradient(90deg,#5A4BD1,#8B7CFF 55%,#C4BBFF);transition:width 300ms ease}
+.adv-body{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px}
+.ghost{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;border:1.5px dashed var(--p-line);border-radius:10px;padding:10px 10px 10px 12px;min-height:58px;transition:border-color 150ms ease}
+.ghost.on{border-style:solid;border-color:var(--p-att)}
+.gb{flex:1;min-width:0;display:flex;gap:12px;align-items:center;opacity:0.6;transition:opacity 200ms ease}
+.ghost.on .gb{opacity:1}
+.gt{margin:0 0 5px;font-size:13px;font-weight:500}
+.gcs{display:flex;gap:5px;flex-wrap:wrap}
+.gc{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--p-line)}
+.meters{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.meter{display:grid;grid-template-columns:62px minmax(0,1fr) 36px;align-items:center;gap:8px;font-size:12px}
+.mb{height:7px;border-radius:999px;background:var(--p-fill);overflow:hidden}
+.pips{display:flex;gap:3px}
+.pips i{flex:1;height:7px;border-radius:2px;background:var(--p-fill)}
+.pips i.on{background:var(--p-pip)}
+.mv{color:var(--p-text2);display:flex;align-items:center;justify-content:flex-end;gap:3px;font-variant-numeric:tabular-nums}
+.play{width:32px;height:32px;border-radius:50%;background:var(--p-fill);display:grid;place-items:center;flex:none}
+.wave{flex:1;display:flex;align-items:center;justify-content:space-between;gap:2px;height:26px;overflow:hidden;min-width:0}
+.wave i{width:2px;flex:none;border-radius:2px;background:var(--p-text3);opacity:0.6}
+@property --cnt{syntax:'<integer>';inherits:false;initial-value:0}
+.gc-in{animation:pf-chip 320ms cubic-bezier(0.2,0,0,1) backwards}
+.gc-in:nth-child(2){animation-delay:140ms}.gc-in:nth-child(3){animation-delay:280ms}.gc-in:nth-child(4){animation-delay:420ms}
+.bar-in{display:block;height:100%;width:81%;border-radius:inherit;background:var(--p-acc);animation:pf-bar 900ms cubic-bezier(0.2,0,0,1) backwards}
+.cnt{counter-reset:cnt var(--cnt)}
+.cnt::before{content:counter(cnt)}
+.cnt-81{--cnt:81;animation:pf-cnt 900ms cubic-bezier(0.2,0,0,1) backwards}
+.cnt-7{--cnt:7;animation:pf-cnt 770ms steps(7,end) backwards}
+.pips-in i.on{animation:pf-pip 180ms ease-out backwards}
+.pips-in i:nth-child(1){animation-delay:110ms}.pips-in i:nth-child(2){animation-delay:220ms}.pips-in i:nth-child(3){animation-delay:330ms}.pips-in i:nth-child(4){animation-delay:440ms}.pips-in i:nth-child(5){animation-delay:550ms}.pips-in i:nth-child(6){animation-delay:660ms}.pips-in i:nth-child(7){animation-delay:770ms}
+.ghost.on .wave i{animation:pf-wave 260ms cubic-bezier(0.2,0,0,1) backwards}
+@keyframes pf-chip{from{opacity:0;transform:translateY(4px)}}
+@keyframes pf-bar{from{width:0}}
+@keyframes pf-cnt{from{--cnt:0}}
+@keyframes pf-pip{from{background:var(--p-fill)}}
+@keyframes pf-wave{from{opacity:0;transform:scaleY(0.1)}}
+@media (prefers-reduced-motion:reduce){.gc-in,.bar-in,.cnt-81,.cnt-7,.pips-in i.on,.ghost.on .wave i{animation:none}}
+.rm{flex:none;width:28px;height:28px;display:grid;place-items:center;color:var(--p-text3)}
+.oldcard{display:flex;gap:10px;align-items:center;border:1px solid var(--p-fill);border-radius:10px;padding:8px}
+.oldrule{display:flex;gap:10px;align-items:center}
+.ocover{flex:none;border-radius:6px;background:linear-gradient(160deg,#6A5BD6 0%,#2D6F8F 55%,#1D2B3A 100%)}
+.ot{margin:0;font-size:13px;font-weight:600}
+.om{margin:2px 0 0;font-size:11px;color:var(--p-text2);display:flex;align-items:center;gap:6px}
+.oh{color:var(--p-link)}
+.od{margin:2px 0 0;font-size:12px;line-height:1.45;color:var(--p-text2)}
+.orow{display:flex;gap:8px}
+.tk-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 16px;align-items:start}
+.tk{--t-card:#0D0E10;--t-fill:#1A1D1F;--t-fill2:#24282A;--t-line:#2A2E33;--t-stp:#3A3F45;--t-text:#F2F3F0;--t-mut:#9BA1A6;--t-lime:#C8F03C;--t-up:#C8F03C;--t-down:#FFA15C;position:relative;background:var(--t-card);border-radius:16px;box-shadow:var(--shadow);color:var(--t-text);font-size:13px;overflow:hidden;user-select:none}
+.root.light .tk{--t-card:#FFFFFF;--t-fill:#F2F2F0;--t-fill2:#E9E9E5;--t-line:#E0E0DC;--t-stp:#C9C9C3;--t-text:#111113;--t-mut:#6B6B73;--t-up:#4D6B00;--t-down:#B54708}
+.tk-in{pointer-events:none;display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px}
+.tk-mut{color:var(--t-mut)}
+.tk-up{color:var(--t-up);font-weight:700}
+.tk-down{color:var(--t-down);font-weight:700}
+.tk-top{display:flex;align-items:center;justify-content:space-between}
+.tk-circ{width:30px;height:30px;border-radius:999px;background:var(--t-fill);display:grid;place-items:center;flex:none}
+.tk-pill{height:30px;padding:0 12px;border-radius:999px;background:var(--t-fill);display:inline-flex;align-items:center;font-size:12px;font-weight:600}
+.tk-ex{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--t-line)}
+.tk-ico{width:30px;height:30px;border-radius:8px;background:rgba(200,240,60,0.12);color:var(--t-lime);display:grid;place-items:center;flex:none}
+.root.light .tk-ico{background:rgba(77,107,0,0.1);color:var(--t-up)}
+.tk-exn{display:block;font-size:14px;font-weight:600}
+.tk-exs{display:block;font-size:11px;color:var(--t-mut);margin-top:2px;font-variant-numeric:tabular-nums}
+.tk-exs b{margin-left:6px}
+.tk-block{display:flex;flex-direction:column;border-bottom:1px solid var(--t-line);padding-bottom:6px}
+.tk-g5{display:grid;grid-template-columns:22px 1fr 1fr 1fr 32px;column-gap:4px;align-items:center}
+.tk-colh{font-size:10px;font-weight:600;letter-spacing:0.08em;color:var(--t-mut);padding:2px 0 4px}
+.tk-row{height:40px;font-variant-numeric:tabular-nums}
+.tk-last{font-size:13px;color:var(--t-mut)}
+.tk-v{text-align:center;font-size:14px;font-weight:700}
+.tk-sel{background:var(--t-fill);margin:0 -16px;padding:0 16px}
+.tk-c{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;transition:background 220ms cubic-bezier(0.2,0,0,1)}
+.tk-c.on{background:var(--t-lime);color:#0F1113}
+.tk-c.cur{background:var(--t-fill2);color:var(--t-text)}
+.tk-c.off{background:var(--t-fill2);color:transparent}
+.tk-stp{padding:0 0 8px}
+.tk-rw{transition:background 280ms cubic-bezier(0.2,0,0,1)}
+.tk-stpw{display:grid;grid-template-rows:0fr;opacity:0;overflow:hidden;transition:grid-template-rows 360ms cubic-bezier(0.2,0,0,1),opacity 240ms cubic-bezier(0.2,0,0,1)}
+.tk-stpw.open{grid-template-rows:1fr;opacity:1}
+.tk-stpw > .tk-stp{min-height:0;overflow:hidden}
+.tk-pm{display:flex;justify-content:center;gap:4px}
+.tk-pm i{width:28px;height:28px;border-radius:8px;border:1px solid var(--t-stp);color:var(--t-mut);font-size:15px;font-style:normal;display:grid;place-items:center;box-sizing:border-box}
+.tk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tk-stats div{background:var(--t-fill);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.tk-stats b{font-size:16px}
+.tk-stats span{font-size:10px;color:var(--t-mut)}
+.tk-rv{background:var(--t-fill);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.tk-rvt{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:600}
+.tk-rvt span:last-child{font-size:11px}
+.tk-sets{display:flex;gap:5px}
+.tk-sets i{font-style:normal;font-size:11px;padding:4px 7px;border-radius:6px;background:var(--t-fill2);font-variant-numeric:tabular-nums}
+.tk-sets i.tk-bad{box-shadow:inset 0 0 0 1px var(--t-down)}
+@media (max-width:760px){.wrap{padding:0 20px}.sticky{position:static;max-height:none;overflow:visible}.proj{grid-template-columns:minmax(0,1fr);gap:32px;padding:40px 0}.adv-head .d{display:none}.hero{padding:56px 0 48px !important}.hero h1{font-size:32px !important}}
+@media (prefers-reduced-motion:reduce){.bar,.chk,.tk-c,.tk-rw,.tk-stpw,.qf,.ghost,.gb,.cursor{transition:none}}
+</style>
+</helmet>
+<div class="root {{theme}}" ref="{{ setRoot }}">
+<canvas class="dots" ref="{{ setDots }}" aria-hidden="true"></canvas>
 
-<nav>
-  <div class="wrap">
-    <a href="index.html" class="logo">Nhan Le</a>
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
+<nav aria-label="Main" style="border-bottom: 1px solid var(--border); background: var(--bg); position: relative; z-index: 2">
+<div class="wrap" style="padding-top: 10px; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<a class="brand" href="#top" style="gap: 12px; font-size: 15px; font-weight: 600"><span class="logo" aria-hidden="true">NL</span>Nhan Le</a>
+<div class="socials">
+<a class="soc" href="https://linkedin.com/in/thenhanle">LinkedIn</a>
+<a class="soc" href="mailto:nhant.le@hotmail.com">Email</a>
+</div>
+</div>
 </nav>
 
-<!-- ================= HERO ================= -->
-<header class="hero">
-  <div class="wrap">
-    <h1>I find the UX problems costing you users, and fix them.</h1>
-    <p class="sub">Product designer with 5+ years. I build clickable AI prototypes, test them with real users, and own UX end to end. Most recently the sole designer of a consumer AI chat app (2024–2026), with 6 features shipped.</p>
-    <div class="links">
-      <a class="btn primary" href="#work">See the work</a>
-      <a class="btn" href="mailto:nhanle.ux@gmail.com">Email me</a>
-    </div>
-    <div class="status">Available now · Product Designer roles · Remote, hybrid or on-site in the Greater Toronto Area</div>
-  </div>
-</header>
+<main id="top" class="wrap">
 
-<!-- ================= WHAT YOU GET ================= -->
-<section>
-  <div class="wrap">
-    <h2>What I bring</h2>
-    <div class="offer">
-      <div>
-        <h3>Working prototypes, not static specs</h3>
-        <p class="label">I build clickable prototypes with AI (Claude Design) instead of wireframe rounds. The team decides by using the flow, not by reading about it.</p>
-        <p class="label proofline"><b>Proof:</b> design review cycles across product and engineering went from about 1.5 weeks to a few days.</p>
-      </div>
-      <div>
-        <h3>Tested with real users before it's built</h3>
-        <p class="label">I put designs in front of real users before engineering builds them, with AI-moderated interviews (Honne), so one designer can test at scale.</p>
-        <p class="label proofline"><b>Proof:</b> a setup form tested with 500+ community members. About 60% said the new form was easier to use.</p>
-      </div>
-      <div>
-        <h3>End-to-end ownership on a small team</h3>
-        <p class="label">Give me a brief, or point to an area. I find the real problem and take it to a build-ready design, working with a PM and engineers.</p>
-        <p class="label proofline"><b>Proof:</b> sole designer of a whole product. 6 features shipped, from brief to launch.</p>
-      </div>
-      <div>
-        <h3>Edge cases solved in design</h3>
-        <p class="label">I specify every state (empty, loading, error, disabled) in reusable, WCAG-compliant patterns before handoff, so engineers don't find the gaps mid-build.</p>
-        <p class="label proofline"><b>Proof:</b> engineers stopped coming back with the same edge-case questions.</p>
-      </div>
-    </div>
-  </div>
+<section class="hero" style="padding: 144px 0 128px; display: flex; flex-direction: column; gap: 16px">
+<span class="mono" aria-hidden="true">NL</span>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.15; font-weight: 300; letter-spacing: -0.03em; max-width: 860px">Fewer taps, clearer forms, faster decisions.</h1>
+<p style="margin: 0; font-size: 16px; color: var(--muted)">Product Designer · 5+ years · consumer SaaS · Toronto</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px">
+<a class="cta cta-main" href="mailto:nhant.le@hotmail.com"><span class="pop pop-wave" aria-hidden="true"><span>👋</span></span>Say hello</a>
+</div>
 </section>
 
-<!-- ================= SELECTED WORK ================= -->
-<section id="work">
-  <div class="wrap">
-    <h2>Selected work</h2>
+<article class="proj first" aria-labelledby="p12">
+<div class="left">
+<div class="sticky" tabindex="0" role="region" aria-labelledby="p12">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p class="kicker">Concept · Travel site</p>
+<h2 id="p12" class="ptitle">Start with a feeling, not a destination</h2>
+</div>
+<div class="sec"><h3>Problem</h3><p class="copy">Someone is planning a special trip but doesn’t know where to go yet. It costs too much to guess, and many travel sites ask for a place and dates first.</p></div>
+<div class="sec"><h3>Approach</h3><p class="copy">Pick a mood, and its photo stays behind three trips, each with a line on how it would feel. Plan one like it, or describe your own. A travel expert takes it from there.</p></div>
+</div>
+</div>
+<div class="right">
+<div class="tile mood-wide">
+<div class="fs-row"><h3 class="tag">Mood to trip ideas, desktop. Try it: click a mood</h3><button type="button" class="fs-btn" aria-label="Make the prototype bigger" title="Make it bigger" onClick="{{ goFull }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4H20v5.5M20 4l-6.5 6.5M9.5 20H4v-5.5M4 20l6.5-6.5"></path></svg></button></div>
+<sc-if value="{{ isFull }}" hint-placeholder-val="{{ false }}"><div class="{{ dimCls }}" onClick="{{ exitFull }}"></div></sc-if>
+<div class="wf {{ fullCls }}" style="{{ fullPos }}" data-full role="group" aria-label="Clickable prototype: pick a mood, see three trips"><button type="button" class="fs-exit" aria-label="Back to normal size" title="Back to normal size" onClick="{{ exitFull }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10H14V4.5M14 10l6.5-6.5M4.5 14H10v5.5M10 14l-6.5 6.5"></path></svg></button><div class="wf-full wf-stage {{ moodCls }}" data-card="mood">
+<div class="wf-strips"><div><div class="wf-pic "><img src="img/travel/warm.jpg" alt=""><sc-if value="{{ bigPics }}" hint-placeholder-val="{{ false }}"><img src="img/travel/warmX.jpg" alt=""></sc-if><div class="wf-cap"><span data-demo="mood-go">Slow and warm</span><div class="wf-hint"><p>Sea views, late breakfasts, no rush<b class="mg-go" aria-hidden="true">See trips</b></p></div></div><button type="button" class="mg-hit" aria-label="Slow and warm: see three trips" onClick="{{ openMood.m1 }}"></button></div><div class="wf-pic "><img src="img/travel/gold.jpg" alt=""><sc-if value="{{ bigPics }}" hint-placeholder-val="{{ false }}"><img src="img/travel/goldX.jpg" alt=""></sc-if><div class="wf-cap"><span>Still and golden</span><div class="wf-hint"><p>Endless dunes, clear stars, no signal<b class="mg-go" aria-hidden="true">See trips</b></p></div></div><button type="button" class="mg-hit" aria-label="Still and golden: see three trips" onClick="{{ openMood.m2 }}"></button></div><div class="wf-pic "><img src="img/travel/wild.jpg" alt=""><sc-if value="{{ bigPics }}" hint-placeholder-val="{{ false }}"><img src="img/travel/wildX.jpg" alt=""></sc-if><div class="wf-cap"><span>Wild and far away</span><div class="wf-hint"><p>Big skies, long walks, nobody around<b class="mg-go" aria-hidden="true">See trips</b></p></div></div><button type="button" class="mg-hit" aria-label="Wild and far away: see three trips" onClick="{{ openMood.m3 }}"></button></div><div class="wf-pic "><img src="img/travel/food.jpg" alt=""><sc-if value="{{ bigPics }}" hint-placeholder-val="{{ false }}"><img src="img/travel/foodX.jpg" alt=""></sc-if><div class="wf-cap"><span>Food and long dinners</span><div class="wf-hint"><p>Shared tables, local wine, staying late<b class="mg-go" aria-hidden="true">See trips</b></p></div></div><button type="button" class="mg-hit" aria-label="Food and long dinners: see three trips" onClick="{{ openMood.m4 }}"></button></div><div class="wf-pic "><img src="img/travel/cold.jpg" alt=""><sc-if value="{{ bigPics }}" hint-placeholder-val="{{ false }}"><img src="img/travel/coldX.jpg" alt=""></sc-if><div class="wf-cap"><span>Quiet and cold</span><div class="wf-hint"><p>Snow outside, a fire, a good book<b class="mg-go" aria-hidden="true">See trips</b></p></div></div><button type="button" class="mg-hit" aria-label="Quiet and cold: see three trips" onClick="{{ openMood.m5 }}"></button></div><div class="wf-pic "><img src="img/travel/night.jpg" alt=""><sc-if value="{{ bigPics }}" hint-placeholder-val="{{ false }}"><img src="img/travel/nightX.jpg" alt=""></sc-if><div class="wf-cap"><span>Loud and bright</span><div class="wf-hint"><p>Night markets, lanterns, music till late<b class="mg-go" aria-hidden="true">See trips</b></p></div></div><button type="button" class="mg-hit" aria-label="Loud and bright: see three trips" onClick="{{ openMood.m6 }}"></button></div><div class="wf-pic "><img src="img/travel/old.jpg" alt=""><sc-if value="{{ bigPics }}" hint-placeholder-val="{{ false }}"><img src="img/travel/oldX.jpg" alt=""></sc-if><div class="wf-cap"><span>Old cities and stories</span><div class="wf-hint"><p>Side streets, old stories, good shoes<b class="mg-go" aria-hidden="true">See trips</b></p></div></div><button type="button" class="mg-hit" aria-label="Old cities and stories: see three trips" onClick="{{ openMood.m7 }}"></button></div></div></div>
+<div class="wf-over">
+<div class="wf-nav"><span class="mag-brand">Merrowe</span><span class="wf-links"><span>Moods</span><span>Trips</span><span>Stories</span></span></div>
+</div>
+<div class="wf-mid"><div class="wf-title"><p class="mag-h">How do you want to <em>feel?</em></p><p class="mag-p">Pick one. A travel expert plans the trip around it.</p></div><div class="wf-find"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>Already know where? Search a place</div></div>
+<div class="mg mg-open">
+<div class="mg-top"><button type="button" class="mg-back" onClick="{{ moodBack }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All moods</button>
+<div class="mg-head"><p class="mag-h mg-s s1">Slow and warm</p><p class="mag-h mg-s s2">Still and golden</p><p class="mag-h mg-s s3">Wild and far away</p><p class="mag-h mg-s s4">Food and long dinners</p><p class="mag-h mg-s s5">Quiet and cold</p><p class="mag-h mg-s s6">Loud and bright</p><p class="mag-h mg-s s7">Old cities and stories</p><p class="mag-p">Three places to start. Change anything you like. Prices are per person.</p></div></div>
+<div class="mg-pad mg-sheet"><div class="mg-three mg-s s1"><div class="mg-idea"><img class="mg-img" src="img/travel/mill.jpg" alt="" style="object-position: 50% 40%"><p class="mg-t">Santorini, slowly</p><p class="mg-feel">Long lunches, no plans, the sea below.</p><p class="mg-meta">Santorini, Greece<br>8 days · From $8,200</p><button type="button" class="mg-plan" aria-label="Plan one like this: Santorini, slowly" onClick="{{ planTrip.t1 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/pier2.jpg" alt="" style="object-position: 42% 30%"><p class="mg-t">Lunch on the water</p><p class="mg-feel">Coffee with your feet near the water.</p><p class="mg-meta">Kaş, Turkey<br>9 days · From $7,400</p><button type="button" class="mg-plan" aria-label="Plan one like this: Lunch on the water" onClick="{{ planTrip.t2 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/terrace.jpg" alt="" style="object-position: 50% 60%"><p class="mg-t">Islands in no hurry</p><p class="mg-feel">An empty terrace and a good book.</p><p class="mg-meta">Aeolian Islands, Italy<br>8 days · From $7,900</p><button type="button" class="mg-plan" aria-label="Plan one like this: Islands in no hurry" onClick="{{ planTrip.t3 }}">Plan one like this</button></div></div>
+<div class="mg-three mg-s s2"><div class="mg-idea"><img class="mg-img" src="img/travel/gold1.jpg" alt="" style="object-position: 50% 55%"><p class="mg-t">Under desert stars</p><p class="mg-feel">Tea at dusk, then a sky full of stars.</p><p class="mg-meta">Merzouga, Morocco<br>9 days · From $8,600</p><button type="button" class="mg-plan" aria-label="Plan one like this: Under desert stars" onClick="{{ planTrip.t1 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/gold2.jpg" alt="" style="object-position: 62% 60%"><p class="mg-t">Into the Sahara</p><p class="mg-feel">Walk until all you hear is sand.</p><p class="mg-meta">Sahara Desert, Morocco<br>8 days · From $7,800</p><button type="button" class="mg-plan" aria-label="Plan one like this: Into the Sahara" onClick="{{ planTrip.t2 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/gold3.jpg" alt="" style="object-position: 50% 40%"><p class="mg-t">A village made of clay</p><p class="mg-feel">Old clay walls, still warm after sunset.</p><p class="mg-meta">Aït Benhaddou, Morocco<br>10 days · From $8,900</p><button type="button" class="mg-plan" aria-label="Plan one like this: A village made of clay" onClick="{{ planTrip.t3 }}">Plan one like this</button></div></div>
+<div class="mg-three mg-s s3"><div class="mg-idea"><img class="mg-img" src="img/travel/wild1.jpg" alt="" style="object-position: 50% 40%"><p class="mg-t">The edge of Patagonia</p><p class="mg-feel">Cold air, big peaks, nobody else.</p><p class="mg-meta">Torres del Paine, Chile<br>12 days · From $13,800</p><button type="button" class="mg-plan" aria-label="Plan one like this: The edge of Patagonia" onClick="{{ planTrip.t1 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/wild2.jpg" alt="" style="object-position: 50% 40%"><p class="mg-t">Waterfalls and wind</p><p class="mg-feel">Stand close enough to feel the spray.</p><p class="mg-meta">South Coast, Iceland<br>8 days · From $9,700</p><button type="button" class="mg-plan" aria-label="Plan one like this: Waterfalls and wind" onClick="{{ planTrip.t2 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/wild3.jpg" alt="" style="object-position: 50% 70%"><p class="mg-t">A Dolomites hideaway</p><p class="mg-feel">One cabin, one valley, all yours.</p><p class="mg-meta">Sappada, Italy<br>8 days · From $8,400</p><button type="button" class="mg-plan" aria-label="Plan one like this: A Dolomites hideaway" onClick="{{ planTrip.t3 }}">Plan one like this</button></div></div>
+<div class="mg-three mg-s s4"><div class="mg-idea"><img class="mg-img" src="img/travel/food1.jpg" alt="" style="object-position: 50% 100%"><p class="mg-t">Tuscany by back roads</p><p class="mg-feel">Drive slowly. Stop for every lunch.</p><p class="mg-meta">Tuscany, Italy<br>9 days · From $9,200</p><button type="button" class="mg-plan" aria-label="Plan one like this: Tuscany by back roads" onClick="{{ planTrip.t1 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/food2.jpg" alt="" style="object-position: 50% 50%"><p class="mg-t">Rome after eight</p><p class="mg-feel">A table outside and no reason to leave.</p><p class="mg-meta">Rome, Italy<br>6 days · From $7,100</p><button type="button" class="mg-plan" aria-label="Plan one like this: Rome after eight" onClick="{{ planTrip.t2 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/food3.jpg" alt="" style="object-position: 50% 60%"><p class="mg-t">A table in Provence</p><p class="mg-feel">Share plates until the candles burn low.</p><p class="mg-meta">Provence, France<br>8 days · From $9,600</p><button type="button" class="mg-plan" aria-label="Plan one like this: A table in Provence" onClick="{{ planTrip.t3 }}">Plan one like this</button></div></div>
+<div class="mg-three mg-s s5"><div class="mg-idea"><img class="mg-img" src="img/travel/cold1.jpg" alt="" style="object-position: 50% 75%"><p class="mg-t">Chasing green skies</p><p class="mg-feel">Step outside and the sky moves.</p><p class="mg-meta">Iceland<br>7 days · From $9,900</p><button type="button" class="mg-plan" aria-label="Plan one like this: Chasing green skies" onClick="{{ planTrip.t1 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/cold2.jpg" alt="" style="object-position: 50% 65%"><p class="mg-t">Snowed in, happily</p><p class="mg-feel">Watch the village light up below.</p><p class="mg-meta">The Alps, Switzerland<br>8 days · From $11,200</p><button type="button" class="mg-plan" aria-label="Plan one like this: Snowed in, happily" onClick="{{ planTrip.t2 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/cold3.jpg" alt="" style="object-position: 50% 55%"><p class="mg-t">Lapland by sled</p><p class="mg-feel">A sled, a blanket, total quiet.</p><p class="mg-meta">Lapland, Finland<br>7 days · From $10,400</p><button type="button" class="mg-plan" aria-label="Plan one like this: Lapland by sled" onClick="{{ planTrip.t3 }}">Plan one like this</button></div></div>
+<div class="mg-three mg-s s6"><div class="mg-idea"><img class="mg-img" src="img/travel/night1.jpg" alt="" style="object-position: 50% 50%"><p class="mg-t">Tokyo after dark</p><p class="mg-feel">Duck into an alley, stay for hours.</p><p class="mg-meta">Shinjuku, Tokyo, Japan<br>9 days · From $11,600</p><button type="button" class="mg-plan" aria-label="Plan one like this: Tokyo after dark" onClick="{{ planTrip.t1 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/night2.jpg" alt="" style="object-position: 50% 45%"><p class="mg-t">Hungry in Osaka</p><p class="mg-feel">Eat standing up, then do it again.</p><p class="mg-meta">Osaka, Japan<br>8 days · From $10,200</p><button type="button" class="mg-plan" aria-label="Plan one like this: Hungry in Osaka" onClick="{{ planTrip.t2 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/night3.jpg" alt="" style="object-position: 50% 60%"><p class="mg-t">Lantern nights</p><p class="mg-feel">Lanterns on the water, music on the bank.</p><p class="mg-meta">Hoi An, Vietnam<br>11 days · From $8,800</p><button type="button" class="mg-plan" aria-label="Plan one like this: Lantern nights" onClick="{{ planTrip.t3 }}">Plan one like this</button></div></div>
+<div class="mg-three mg-s s7"><div class="mg-idea"><img class="mg-img" src="img/travel/old1.jpg" alt="" style="object-position: 50% 45%"><p class="mg-t">Prague on foot</p><p class="mg-feel">Get lost. Every corner has a story.</p><p class="mg-meta">Prague, Czechia<br>6 days · From $7,000</p><button type="button" class="mg-plan" aria-label="Plan one like this: Prague on foot" onClick="{{ planTrip.t1 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/old2.jpg" alt="" style="object-position: 50% 55%"><p class="mg-t">Rome’s quiet side</p><p class="mg-feel">Cobblestones, coffee, a street to yourself.</p><p class="mg-meta">Trastevere, Rome, Italy<br>7 days · From $7,600</p><button type="button" class="mg-plan" aria-label="Plan one like this: Rome’s quiet side" onClick="{{ planTrip.t2 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/old3.jpg" alt="" style="object-position: 50% 60%"><p class="mg-t">Lisbon by tram</p><p class="mg-feel">Ride to the top, walk all the way down.</p><p class="mg-meta">Lisbon, Portugal<br>7 days · From $7,300</p><button type="button" class="mg-plan" aria-label="Plan one like this: Lisbon by tram" onClick="{{ planTrip.t3 }}">Plan one like this</button></div></div>
+<div class="mg-ask"><div><p class="mg-t">None of these quite right?</p><p class="mg-meta">Tell us what you’re picturing.</p></div><button type="button" class="wf-btn" onClick="{{ planTrip.t0 }}">Request a quote</button></div></div>
+</div>
+<div class="mg mg-quote">
+<button type="button" class="{{ qBackCls }}" onClick="{{ quoteBack }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Back to trips</button>
+<div class="{{ qCls }}">
+<sc-if value="{{ hasTrip }}" hint-placeholder-val="{{ false }}"><div class="mg-qtrip"><img class="mg-img" src="{{ qTrip.src }}" alt="" style="{{ qTrip.pos }}"><div><p class="mg-t">{{ qTrip.name }}</p><p class="mg-feel">{{ qTrip.feel }}</p><p class="mg-meta">{{ qTrip.places }}<br>{{ qTrip.facts }} per person</p></div></div></sc-if>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}"><div class="mg-qask"><p class="mag-p">{{ quoteFor }}</p><p class="mag-h">When are you thinking of <em>going?</em></p>
+<div class="mg-when"><sc-for list="{{ whens }}" as="w" hint-placeholder-count="4"><button type="button" class="{{ w.cls }}" aria-pressed="{{ w.on }}" onClick="{{ w.pick }}">{{ w.label }}</button></sc-for></div>
+<button type="button" class="{{ sendCls }}" onClick="{{ sendQuote }}">Request my quote</button>
+<p class="mag-p">A travel expert plans it with you after this. Nothing is booked yet.</p></div></sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div class="mg-qask mg-end"><p class="mag-p">{{ sentFor }}</p><p class="mag-h" tabindex="-1">Your trip starts <em>here.</em></p>
+<ol class="mg-next"><li>We call you to hear what you have in mind.</li><li>You meet your travel expert, who knows the place.</li><li>They plan it around you. Change anything.</li></ol>
+<button type="button" class="wf-btn mg-send on" onClick="{{ moodBack }}">Try another feeling</button></div></sc-if></div>
+</div>
+<div class="cursor {{ cur.mood.cls }}" style="{{ cur.mood.pos }}" aria-hidden="true"><span class="dot"></span><span class="ring"></span></div>
+</div></div>
+</div>
+</div>
+</article>
 
-    <div class="work">
-      <a href="case-study.html" class="card">
-        <div class="thumb has-img"><img src="img/hero.png" alt="The redesigned chatbot form: Advanced section with a quality bar and ghost previews of add-ons."></div>
-        <div class="body">
-          <div class="company">AI chat platform · Chatbot creation form</div>
-          <h3>Made a long setup form show users what to fill in, and why</h3>
-          <p>The brief was vague. I found the real problem: key fields were hidden and add-ons didn't explain themselves. Ghost previews and a quality bar fixed both.</p>
-          <p class="proofline"><b>Tested with 500+ users · About 60% said it was easier to use · 1 week from brief to tested design</b></p>
-          <div class="tags"><span>Setup Flows</span><span>Complex Forms</span><span>Progressive Disclosure</span><span>User Testing</span></div>
-          <span class="cta">Read case study →</span>
-        </div>
-      </a>
+<article class="proj" aria-labelledby="p1">
+<div class="left">
+<div class="sticky" tabindex="0" role="region" aria-labelledby="p1">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p class="kicker">AI chat platform · Chatbot creation form</p>
+<h2 id="p1" class="ptitle">Boosting motivation to fill out optional fields</h2>
+</div>
+<div class="sec"><h3>Problem</h3><p class="copy">The fields that make a chatbot good were hidden behind a button most creators missed, and the add-ons were blank “Attach” buttons nobody understood.</p></div>
+<div class="sec"><h3>Approach</h3>
+<ul class="prin">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 10h18"></path></svg><div><b>Keep the good part in view</b><span>Advanced is an open section, not a button to find.</span></div></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg><div><b>Show, don’t explain</b><span>A faded preview shows what each add-on does before you attach it.</span></div></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-5M10 20v-9M16 20V7M22 20V3"></path></svg><div><b>Make every step count</b><span>The Detail bar climbs with each add-on.</span></div></li>
+</ul></div>
+<div class="sec"><h3>Result</h3><p class="copy"><b>About 60%</b> of 500+ testers said the new form was easier to use. One week from a vague brief to a tested design.</p></div>
+</div>
+</div>
+<div class="right">
+<div data-slot="before">
+<div class="tile">
+<div class="pf pf-old" data-card="before" role="img" aria-label="The old Advanced section: blank Attach Lorebook, Attach Rule Set and voice buttons that do not say what each add-on does.">
+<div class="pf-in pf-body" aria-hidden="true">
+<span class="pbtn" style="align-self: flex-start; font-size: 14px">Advanced<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"></path></svg></span>
+<div class="pfl">
+<p class="pl">Lorebook<span class="pi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg></span></p>
+<sc-if value="{{ b0.off }}" hint-placeholder-val="{{ true }}"><span class="pbtn" data-demo="b-0" style="align-self: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"></path></svg>Attach Lorebook</span></sc-if>
+<sc-if value="{{ b0.on }}" hint-placeholder-val="{{ false }}">
+<div class="oldcard">
+<span class="ocover" style="width: 44px; height: 56px"></span>
+<div style="min-width: 0">
+<p class="ot">The Outer Belt</p>
+<p class="om"><span class="oh">@rheavoss</span><span style="display: inline-flex; align-items: center; gap: 3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg>5</span></p>
+<p class="od">The Outer Belt</p>
+</div>
+</div>
+<div class="orow"><span class="pbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"></path></svg>Replace Lorebook</span><span class="pbtn" style="width: 30px; padding: 0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"></path></svg></span></div>
+</sc-if>
+<p class="ph">Attach a lorebook for context</p>
+</div>
+<div class="pfl">
+<p class="pl">Rule Set<span class="pi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg></span></p>
+<sc-if value="{{ b1.off }}" hint-placeholder-val="{{ true }}"><span class="pbtn" data-demo="b-1" style="align-self: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"></path></svg>Attach Rule Set</span></sc-if>
+<sc-if value="{{ b1.on }}" hint-placeholder-val="{{ false }}">
+<div class="oldrule">
+<span class="ocover" style="width: 88px; height: 80px; border-radius: 8px"></span>
+<div style="min-width: 0">
+<p class="ot">Station Standing</p>
+<p class="om"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"></path></svg>2 meters</p>
+<p class="od">Tracks trust and affection as users chat, and shapes how Rhea responds.</p>
+</div>
+</div>
+<div class="orow"><span class="pbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"></path></svg>Replace Rule Set</span><span class="pbtn" style="width: 30px; padding: 0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"></path></svg></span></div>
+</sc-if>
+<p class="ph">Attach a rule set to your chatbot</p>
+</div>
+<div class="pfl">
+<p class="pl">Voice</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="pbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"></path></svg>Create</span>
+<span class="pbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>Attach voice</span>
+</div>
+<p class="ph">Attach a voice to your chatbot</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="ba-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></div>
+<div class="tile">
+<div class="pf" data-card="after" role="img" aria-label="The new Advanced section. A cursor attaches a lorebook, a rule set and a voice; each faded preview turns solid and the Detail bar fills from Good to Rich.">
+<div class="cursor {{ cur.after.cls }}" style="{{ cur.after.pos }}"><span class="dot"></span><span class="ring"></span></div>
+<div class="pf-in" aria-hidden="true">
+<div class="adv">
+<div class="adv-head">
+<span><span class="t">Advanced</span><span class="d">Lorebook, rule set, voice, scenario and example dialogue</span></span>
+<span class="adv-right">
+<span class="ql">Detail: <b>{{ qLabel }}</b></span>
+<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"></path></svg>
+</span>
+</div>
+<div class="qt"><div class="qf" style="width: {{ qPct }}"></div></div>
+<div class="adv-body">
+<div class="pfl">
+<p class="pl">Lorebook<span class="pi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg></span></p>
+<div class="ghost {{ g0.cls }}">
+<div class="gb">
+<div style="min-width: 0">
+<sc-if value="{{ g0.off }}" hint-placeholder-val="{{ true }}"><p class="gt">The Outer Belt</p><div class="gcs"><span class="gc">Kestrel Station</span><span class="gc">Captain Mara Holt</span><span class="gc">The Belt Wars</span><span class="gc">Drift Pirates</span></div></sc-if>
+<sc-if value="{{ g0.on }}" hint-placeholder-val="{{ false }}"><p class="gt">Rhea&rsquo;s Ice Run</p><div class="gcs"><span class="gc gc-in">Dock Nine</span><span class="gc gc-in">Commander Ilse Varn</span><span class="gc gc-in">The Long Blackout</span><span class="gc gc-in">Ice Haulers</span></div></sc-if>
+</div>
+</div>
+<sc-if value="{{ g0.off }}" hint-placeholder-val="{{ true }}"><span class="pbtn" data-demo="att-0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"></path></svg>Attach</span></sc-if>
+<sc-if value="{{ g0.on }}" hint-placeholder-val="{{ false }}"><span class="rm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></span></sc-if>
+</div>
+<p class="ph">Gives your chatbot facts about its world: places, people and history it can bring up in chat.</p>
+</div>
+<div class="pfl">
+<p class="pl">Rule Set<span class="pi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg></span></p>
+<div class="ghost {{ g1.cls }}">
+<div class="gb">
+<div class="meters">
+<sc-if value="{{ g1.off }}" hint-placeholder-val="{{ true }}">
+<div class="meter"><span>Trust</span><span class="mb"><span style="display: block; height: 100%; width: 62%; border-radius: inherit; background: var(--p-acc)"></span></span><span class="mv"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--p-acc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>62</span></div>
+<div class="meter"><span>Affection</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="mv"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--p-acc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>4</span></div>
+</sc-if>
+<sc-if value="{{ g1.on }}" hint-placeholder-val="{{ false }}">
+<div class="meter"><span>Loyalty</span><span class="mb"><span class="bar-in"></span></span><span class="mv"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--p-acc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg><span class="cnt cnt-81"></span></span></div>
+<div class="meter"><span>Rivalry</span><span class="pips pips-in"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="mv"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--p-acc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg><span class="cnt cnt-7"></span></span></div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{ g1.off }}" hint-placeholder-val="{{ true }}"><span class="pbtn" data-demo="att-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"></path></svg>Attach</span></sc-if>
+<sc-if value="{{ g1.on }}" hint-placeholder-val="{{ false }}"><span class="rm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></span></sc-if>
+</div>
+<p class="ph">Adds meters that change as users chat and shape how your chatbot responds.</p>
+</div>
+<div class="pfl">
+<p class="pl">Voice</p>
+<div class="ghost {{ g2.cls }}">
+<div class="gb">
+<span class="play"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"></path></svg></span>
+<span class="wave"><sc-for list="{{ waveNow }}" as="w" hint-placeholder-count="60"><i style="height: {{ w.h }}; animation-delay: {{ w.dl }}"></i></sc-for></span>
+</div>
+<sc-if value="{{ g2.off }}" hint-placeholder-val="{{ true }}"><span class="pbtn" data-demo="att-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"></path></svg>Attach</span></sc-if>
+<sc-if value="{{ g2.on }}" hint-placeholder-val="{{ false }}"><span class="rm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></span></sc-if>
+</div>
+<p class="ph">Lets users hear your chatbot’s replies out loud.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
 
-      <a href="discover.html" class="card">
-        <div class="thumb has-img"><img src="img/discover-hero.png" alt="The Discover page: a feature banner, then rows of bots by genre and topic." style="object-position: 50% 0%"></div>
-        <div class="body">
-          <div class="company">AI chat platform · Discover page</div>
-          <h3>Designed a way to browse for people who don't know what they want yet</h3>
-          <p>New users left the homepage without a click. One trending list made the site look like one kind of bot. Rows by genre and topic, with groups and lorebooks next to chatbots, let people sample before they commit.</p>
-          <p class="proofline"><b>Shipped · No major changes needed after beta testing · 5,000+ lorebooks and groups made by users</b></p>
-          <div class="tags"><span>Information Architecture</span><span>New-User Experience</span><span>Shipped</span></div>
-          <span class="cta">Read case study →</span>
-        </div>
-      </a>
+<article class="proj" aria-labelledby="p6">
+<div class="left">
+<div class="sticky" tabindex="0" role="region" aria-labelledby="p6">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p class="kicker">Lifting tracker · Own concept</p>
+<h2 id="p6" class="ptitle">1 tap instead of 5</h2>
+</div>
+<div class="sec"><h3>Problem</h3><p class="copy">Between sets, a lifter wants to log what they did and get back to resting. In many trackers, any change means tapping the number and typing a new one.</p></div>
+<div class="sec"><h3>Approach</h3>
+<ul class="prin">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg><div><b>Start from last time</b><span>Each set opens with last time’s numbers filled in.</span></div></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8M12 8v8"></path></svg><div><b>Tap, don’t type</b><span>Small changes are one tap on + or −.</span></div></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg><div><b>One set at a time</b><span>Only the set you’re on shows its controls.</span></div></li>
+</ul></div>
+<div class="sec"><h3>Result</h3><p class="copy">A working prototype. <b>1 tap</b> for a repeat set, 2 for a step up (vs 5 with tap-and-type). Not tested with users yet.</p></div>
+</div>
+</div>
+<div class="right">
+<div class="tk-pair" data-tk-hold style="min-height: {{ tkMin }}">
+<div class="tile">
+<h3 class="tag">Log</h3>
+<div class="tk" data-card="tk" role="img" aria-label="The log screen for Push A. Each set starts filled in from last time. A cursor taps the check on set 2, a repeat set, in one tap; then on set 3 it taps plus once on reps and the check, a step up in two taps.">
+<div class="cursor {{ cur.tk.cls }}" style="{{ cur.tk.pos }}" aria-hidden="true"><span class="dot"></span><span class="ring"></span></div>
+<div class="tk-in" aria-hidden="true">
+<div class="tk-top">
+<span class="tk-circ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></span>
+<span style="text-align: center"><span style="display: block; font-size: 13px; font-weight: 600">Push A · 18:42</span><span class="tk-mut" style="display: block; font-size: 11px; margin-top: 2px">{{ tkSets }} of 15 sets</span></span>
+<span class="tk-pill">Finish</span>
+</div>
+<div class="tk-ex">
+<span class="tk-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 8.5C5 6.5 9 6.2 11.2 7.2V13C8.6 14.8 5.4 14.6 3.5 12.6Z M20.5 8.5C19 6.5 15 6.2 12.8 7.2V13C15.4 14.8 18.6 14.6 20.5 12.6Z"></path></svg></span>
+<span style="min-width: 0"><span class="tk-exn">Bench Press</span><span class="tk-exs">175×8 <b class="tk-up">VOL +175lb</b></span></span>
+<span class="tk-up" style="margin-left: auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+</div>
+<div class="tk-block">
+<div class="tk-ex" style="border: 0">
+<span class="tk-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 15C2.5 9.5 5 6.5 8.5 6.5C9.6 6.5 10.1 7.6 9.6 9C8.6 12 8.1 14 8.1 16.5Z M21.5 15C21.5 9.5 19 6.5 15.5 6.5C14.4 6.5 13.9 7.6 14.4 9C15.4 12 15.9 14 15.9 16.5Z M10.6 7.2H13.4V8.6H10.6Z"></path></svg></span>
+<span style="min-width: 0"><span class="tk-exn">Overhead Press</span><span class="tk-exs">Last best 105×8</span></span>
+<span class="tk-mut" style="margin-left: auto; font-size: 11px">{{ tkCount }}/3</span>
+</div>
+<div class="tk-g5 tk-colh"><span>SET</span><span>LAST</span><span style="text-align: center">LB</span><span style="text-align: center">REPS</span><span></span></div>
+<sc-for list="{{ tkRows }}" as="r" hint-placeholder-count="3">
+<div class="{{ r.wrap }}">
+<div class="tk-g5 tk-row">
+<span class="tk-mut">{{ r.n }}</span>
+<span class="tk-last">{{ r.last }}</span>
+<span class="tk-v">105</span>
+<span class="tk-v">{{ r.reps }}</span>
+<span class="{{ r.chk }}" data-demo="{{ r.demo }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ r.tick }}"><path d="M5 12l5 5 9-10"></path></svg></span>
+</div>
+<div class="{{ r.stpCls }}"><div class="tk-g5 tk-stp"><span></span><span></span><span class="tk-pm"><i>−</i><i>+</i></span><span class="tk-pm"><i>−</i><i data-demo="{{ r.rpDemo }}">+</i></span><span></span></div></div>
+</div>
+</sc-for>
+</div>
+<div class="tk-ex">
+<span class="tk-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 8.5C5 6.5 9 6.2 11.2 7.2V13C8.6 14.8 5.4 14.6 3.5 12.6Z M20.5 8.5C19 6.5 15 6.2 12.8 7.2V13C15.4 14.8 18.6 14.6 20.5 12.6Z"></path></svg></span>
+<span style="min-width: 0"><span class="tk-exn">Incline DB Press</span><span class="tk-exs">Last best 55×10</span></span>
+<span class="tk-mut" style="margin-left: auto; font-size: 11px">0/3</span>
+</div>
+<div class="tk-ex" style="border: 0">
+<span class="tk-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 8.5C5 6.5 9 6.2 11.2 7.2V13C8.6 14.8 5.4 14.6 3.5 12.6Z M20.5 8.5C19 6.5 15 6.2 12.8 7.2V13C15.4 14.8 18.6 14.6 20.5 12.6Z"></path></svg></span>
+<span style="min-width: 0"><span class="tk-exn">Cable Fly</span><span class="tk-exs">Last best 35×12</span></span>
+<span class="tk-mut" style="margin-left: auto; font-size: 11px">0/3</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
 
-      <a href="tracker.html" class="card">
-        <div class="thumb has-img"><img src="img/tracker-hero.png" alt="Lifting tracker: start screen, logging screen with last time's numbers filled in, and the workout review." style="object-position: 50% 40%"></div>
-        <div class="body">
-          <div class="company">Self-initiated project · Lifting tracker app</div>
-          <h3>A lifting log where a repeat set is one tap, and progress shows right away</h3>
-          <p>Each set starts filled in from last time, so a repeat set is one tap. The review shows what went up, what stayed the same, and what went down.</p>
-          <p class="proofline"><b>1 tap for a repeat set, 2 for a step up (vs 5 with tap-and-type) · Working prototype · not yet user-tested</b></p>
-          <div class="tags"><span>Mobile</span><span>Logging UX</span><span>Interaction Design</span><span>Working Prototype</span></div>
-          <span class="cta">Read case study →</span>
-        </div>
-      </a>
 
-      <!-- OPTIONAL THIRD CARD — only add if it's as strong as the first two
-      <a href="case-study.html" class="card">
-        <div class="thumb">Hero image</div>
-        <div class="body">
-          <div class="company">Company · Feature</div>
-          <h3>Outcome-led title</h3>
-          <p>Problem → what you did → result.</p>
-          <div class="tags"><span>Role</span><span>Platform</span><span>Scope</span></div>
-          <span class="cta">Read case study →</span>
-        </div>
-      </a>
-      -->
-    </div>
-  </div>
+<section id="about" style="padding: 72px 0; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 24px 64px">
+<h2 style="flex: 1 1 280px; margin: 0; font-size: 24px; font-weight: 600">About</h2>
+<p style="flex: 999 1 560px; margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted)">I design around what users assume, where they hesitate and what slows them down. I test with real users and share clickable prototypes instead of rounds of wireframes.</p>
 </section>
 
-<!-- ================= HOW I WORK ================= -->
-<section>
-  <div class="wrap">
-    <h2>How I work</h2>
-    <div class="steps">
-      <div class="step"><div class="n">01</div><h3>Frame</h3><p>What is the user trying to do, and what are they assuming?</p></div>
-      <div class="step"><div class="n">02</div><h3>Map</h3><p>Lay out the current flow to see exactly where it breaks.</p></div>
-      <div class="step"><div class="n">03</div><h3>Target</h3><p>Pick the one break worth fixing first.</p></div>
-      <div class="step"><div class="n">04</div><h3>Prototype</h3><p>Build a clickable prototype with AI, test it with real users, drop what doesn't work.</p></div>
-      <div class="step"><div class="n">05</div><h3>Finalize</h3><p>Specify every state and edge case, so engineers build it without surprises.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ABOUT ================= -->
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <h2>About</h2>
-      <p>Whether it's a feature on the roadmap or friction nobody has flagged yet, the starting point is the same: what the user is actually trying to do. Their intent, the assumptions they bring, the moments they hesitate. The design comes from removing the friction and pain points in their way.</p>
-      <p>2024–2026: sole designer on a consumer AI chat platform, owning UX end to end alongside a PM and leadership. 6 features shipped.</p>
-      <p>2021–2024: three years at an influencer marketing platform, designing tools for creators and brands. That work included:</p>
-      <ul style="margin: 16px 0 16px 20px; line-height: 1.6;">
-        <li>4 tools for creators and brands, across web and native iOS and Android</li>
-        <li>A performance analytics dashboard (reach, impressions, engagement)</li>
-        <li>The platform's Figma design system and component library, shared by all 4 tools</li>
-      </ul>
-      <p>AI is part of my daily work: Claude Design for clickable prototypes, and Honne for AI-moderated user interviews. More ideas get tested with real users before engineering builds anything.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section id="contact" class="contact">
-  <div class="wrap">
-    <h3>Hiring a product designer? Let's talk.</h3>
-    <p>Available now. Want to see how I'd approach your product first? I'm happy to do a design challenge of up to a day.</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:nhanle.ux@gmail.com">nhanle.ux@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/thenhanle/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">© 2026 Nhan Le · Oakville, Ontario</div>
+<footer id="contact" style="padding: 72px 0 112px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 300; letter-spacing: -0.02em">Open to Product Designer and UX Designer roles. Toronto or remote.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn2" href="mailto:nhant.le@hotmail.com" style="background: var(--primary); color: var(--on-primary) !important; border: 0 !important; font-weight: 600">nhant.le@hotmail.com</a>
+<a class="btn2" href="https://linkedin.com/in/thenhanle">LinkedIn</a>
+</div>
 </footer>
 
-<script src="art.js"></script>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;background&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;snow&quot;,&quot;water&quot;],&quot;default&quot;:&quot;snow&quot;,&quot;section&quot;:&quot;Background&quot;},&quot;snowAmount&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:100,&quot;min&quot;:20,&quot;max&quot;:300,&quot;step&quot;:10,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Snow&quot;},&quot;snowSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:45,&quot;min&quot;:10,&quot;max&quot;:150,&quot;step&quot;:5,&quot;unit&quot;:&quot;px/s&quot;,&quot;section&quot;:&quot;Snow&quot;},&quot;snowPile&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:24,&quot;min&quot;:0,&quot;max&quot;:50,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Snow&quot;},&quot;snowPush&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:100,&quot;min&quot;:0,&quot;max&quot;:300,&quot;step&quot;:10,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Snow&quot;},&quot;trailSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:210,&quot;min&quot;:40,&quot;max&quot;:240,&quot;step&quot;:5,&quot;unit&quot;:&quot;px&quot;,&quot;section&quot;:&quot;Mouse trail&quot;},&quot;trailLength&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:400,&quot;min&quot;:100,&quot;max&quot;:2000,&quot;step&quot;:20,&quot;unit&quot;:&quot;ms&quot;,&quot;section&quot;:&quot;Mouse trail&quot;},&quot;trailDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:45,&quot;min&quot;:0,&quot;max&quot;:300,&quot;step&quot;:5,&quot;unit&quot;:&quot;ms&quot;,&quot;section&quot;:&quot;Mouse trail&quot;},&quot;trailDotSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:4.1,&quot;min&quot;:2,&quot;max&quot;:8,&quot;step&quot;:0.1,&quot;unit&quot;:&quot;px&quot;,&quot;section&quot;:&quot;Mouse trail&quot;},&quot;trailDarkness&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:50,&quot;min&quot;:10,&quot;max&quot;:100,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Mouse trail&quot;},&quot;rippleStrength&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:100,&quot;min&quot;:0,&quot;max&quot;:300,&quot;step&quot;:10,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Water ripple&quot;},&quot;rippleSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:200,&quot;min&quot;:60,&quot;max&quot;:450,&quot;step&quot;:10,&quot;unit&quot;:&quot;px/s&quot;,&quot;section&quot;:&quot;Water ripple&quot;},&quot;rippleDuration&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1.1,&quot;min&quot;:0.3,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;unit&quot;:&quot;s&quot;,&quot;section&quot;:&quot;Water ripple&quot;},&quot;rippleDotSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1.6,&quot;min&quot;:0,&quot;max&quot;:4,&quot;step&quot;:0.1,&quot;unit&quot;:&quot;px&quot;,&quot;section&quot;:&quot;Water ripple&quot;},&quot;rippleDarkness&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:24,&quot;min&quot;:5,&quot;max&quot;:100,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Water ripple&quot;},&quot;clickRipple&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:200,&quot;min&quot;:0,&quot;max&quot;:300,&quot;step&quot;:10,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Water ripple&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:3358}}">
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.setRoot = (el) => { this.root = el; };
+this.setDots = (el) => { this.dotsEl = el; };
+this.openMood = {};
+[1, 2, 3, 4, 5, 6, 7].forEach((n) => { this.openMood['m' + n] = () => this.setMood(true, false, n); });
+this.moodBack = () => this.setMood(false);
+this.planTrip = {};
+[0, 1, 2, 3].forEach((n) => { this.planTrip['t' + n] = () => this.setQuote(n); });
+this.quoteBack = () => this.setQuote(null);
+this.sendQuote = () => this.setState((s) => (s.when === null ? {} : { sent: true }), () => {
+const t = this.state.sent && this.root.querySelector('.mg-end .mag-h');
+if (t) t.focus({ preventScroll: true });
+});
+this.goFull = () => this.openFull();
+this.exitFull = () => this.closeFull();
+this.state = {
+dark: null,
+att: [false, false, false], batt: [false, false], slotH: null,
+tk: { d: [true, false, false], r3: 6 },
+chat: 40,
+steps: [true, true, false, false, false],
+tasks: [true, true, true, false],
+cur: {}, mood: false, moodAt: 1, quote: null, when: null, sent: false, full: null
+};
+this.demos = {
+after: { steps: ['att-0', 'att-1', 'att-2'], key: 'att' },
+before: { steps: ['b-0', 'b-1'], key: 'batt' }
+};
+this.t = {};
+}
+componentDidMount() {
+const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+this.reduced = reduced;
+this.measure();
+this.onResize = () => { clearTimeout(this.rt); this.rt = setTimeout(() => this.measure(), 200); };
+window.addEventListener('resize', this.onResize);
+this.startBg();
+if (reduced) { this.setState({ att: [true, false, false] }); return; }
+this.watchMood();
+this.later('after', () => this.run('after', 0), 1500);
+this.scripts = {
+tk: () => {
+const k = this.state.tk;
+if (!k.d[1]) return ['tk-c1', () => this.setTk({ d: [true, true, false] })];
+if (k.r3 === 6) return ['tk-rp', () => this.setTk({ r3: 7 })];
+if (!k.d[2]) return ['tk-c2', () => this.setTk({ d: [true, true, true] })];
+return ['tk-none', () => { this.setTk({ d: [true, false, false], r3: 6 }); this.setCur('tk', (c) => (c ? Object.assign({}, c, { show: false }) : c)); }];
+}
+};
+const starts = { tk: 2 };
+this.demo = {};
+Object.keys(this.scripts).forEach((id) => { this.demo[id] = { phase: 0, wait: starts[id] }; });
+this.timer = setInterval(() => this.tick(), 700);
+}
+bgKind() { return this.props.background === 'water' ? 'water' : 'snow'; }
+startBg() {
+if (this.stopDots) { this.stopDots(); this.stopDots = null; }
+this.bgOn = this.bgKind();
+if (this.bgOn === 'snow') this.startSnow();
+else if (!this.reduced) this.startDots();
+}
+componentDidUpdate() { if (this.bgOn && this.bgOn !== this.bgKind()) this.startBg(); }
+startSnow() {
+const cv = this.dotsEl, root = this.root;
+const g = cv && cv.getContext && cv.getContext('2d');
+if (!g || !root) return;
+const CELL = 8, REACH = 260, BEAT = 24, SIZE = 1.4, SHADE = 0.4; // BEAT = game steps a second
+const num = (k, d, lo, hi) => { const x = Number(this.props[k] ?? d); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : d; };
+let AMOUNT, FALL, DEEP, PUSH;
+const tune = () => {
+AMOUNT = num('snowAmount', 100, 20, 300) / 100; FALL = num('snowSpeed', 45, 10, 150);
+DEEP = num('snowPile', 24, 0, 50) / 100; PUSH = num('snowPush', 100, 0, 300) / 100;
+};
+tune();
+const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+let W = 0, H = 0, ratio = 1, cols = 0, pile = new Float32Array(0), shape = new Float32Array(0);
+let flakes = [], mouse = null, words = [], wordsAt = 0, raf = 0, last = 0;
+const peaks = [], many = 3 + Math.floor(Math.random() * 3), tall = Math.floor(Math.random() * many);
+for (let i = 0; i < many; i++) peaks.push({ at: (i + 0.15 + Math.random() * 0.7) / many, high: i === tall ? 1 : 0.35 + Math.random() * 0.45, wide: 0.045 + Math.random() * 0.04, lean: 0.7 + Math.random() * 0.7 });
+const still = () => !!(calm && calm.matches);
+const top = () => Math.min(H * DEEP, 320) / CELL;
+const flake = (y) => {
+return { x: Math.random() * W, y, f: [0.7, 1, 1.4][Math.floor(Math.random() * 3)], n: Math.floor(Math.random() * 8), side: Math.random() < 0.5 ? -1 : 1, vx: 0, vy: 0, ox: 0, oy: 0, px: null, py: 0, kick: false };
+};
+const fit = () => {
+const w = document.documentElement.clientWidth, h = window.innerHeight;
+if (!w || !h) return;
+const oldW = W, oldPile = pile;
+W = w; H = h;
+ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(8e6 / (W * H)));
+cv.width = Math.round(W * ratio); cv.height = Math.round(H * ratio);
+cv.style.width = W + 'px'; cv.style.height = H + 'px';
+cols = Math.ceil(W / CELL) + 1; pile = new Float32Array(cols); shape = new Float32Array(cols);
+for (let c = 0; c < cols; c++) {
+const t = c / Math.max(1, cols - 1);
+let hill = 0;
+peaks.forEach((k) => { const w = Math.max(k.wide, 9 / cols) * (t < k.at ? k.lean : 1 / k.lean); hill = Math.max(hill, k.high * Math.exp(-Math.pow((t - k.at) / w, 2) / 2)); });
+shape[c] = 0.14 + 0.86 * hill;
+pile[c] = oldW ? oldPile[Math.min(oldPile.length - 1, Math.round(t * (oldPile.length - 1)))] : Math.round(shape[c] * top() * (still() ? 0.8 : 0.7));
+}
+if (!oldW) flakes = [];
+flakes = flakes.filter((q) => q.x < W + 20);
+wordsAt = 0;
+if (still()) wake();
+};
+const findWords = (now) => {
+if (wordsAt && now - wordsAt < 250) return;
+wordsAt = now; words = [];
+root.querySelectorAll('main h1, main h2, main h3, main p, main li, main a').forEach((el) => {
+if (el.closest('.right')) return;
+const b = el.getBoundingClientRect();
+if (b.bottom > 0 && b.top < H && b.width) words.push([b.left - 6, b.top - 4, b.right + 6, b.bottom + 4]);
+});
+};
+const quiet = (x, y) => { for (let i = 0; i < words.length; i++) { const b = words[i]; if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) return true; } return false; };
+const land = (c) => {
+for (let i = 0; i < 12; i++) {
+const a = c > 0 ? pile[c - 1] : 1e9, b = c < cols - 1 ? pile[c + 1] : 1e9;
+if (Math.min(a, b) > pile[c] - 2) break;
+c += a < b || (a === b && Math.random() < 0.5) ? -1 : 1;
+}
+pile[c]++;
+};
+const settle = () => {
+const max = top();
+for (let c = 0; c < cols; c++) {
+if (pile[c] > shape[c] * max && Math.random() < 0.04) pile[c]--;
+const o = c + (Math.random() < 0.5 ? -1 : 1);
+if (o >= 0 && o < cols && pile[c] - pile[o] > 2) { pile[c]--; pile[o]++; }
+}
+};
+const scoop = () => {
+const go = Math.hypot(mouse.vx, mouse.vy);
+if (go < 40 || !PUSH) return;
+const R = 46, c0 = Math.max(0, Math.ceil((mouse.x - R) / CELL)), c1 = Math.min(cols - 1, Math.floor((mouse.x + R) / CELL));
+for (let c = c0; c <= c1; c++) {
+const dx = c * CELL - mouse.x, floor = Math.max(0, (H - mouse.y - Math.sqrt(R * R - dx * dx)) / CELL);
+const loose = Math.max(0, pile[c] - Math.ceil(floor));
+for (let i = 0; i < loose && flakes.length < 1600; i++) {
+if (Math.random() > Math.min(0.8, go / 1000 * PUSH)) continue;
+const q = flake(H - 4 - pile[c] * CELL);
+pile[c]--;
+q.x = c * CELL; q.kick = true;
+q.vx = mouse.vx * 0.4 * PUSH + (Math.random() - 0.5) * 240; q.vy = -200 - Math.random() * 400 * Math.min(1.5, PUSH);
+flakes.push(q);
+}
+}
+};
+const move1 = (q, s) => {
+if (mouse && (mouse.vx || mouse.vy)) {
+const dx = q.x - mouse.x, dy = q.y - mouse.y, d = Math.hypot(dx, dy);
+if (d < REACH) {
+const f = Math.pow(1 - d / REACH, 1.4) * PUSH, n = Math.max(d, 1), out = 2200 * Math.min(1, Math.hypot(mouse.vx, mouse.vy) / 500);
+q.vx += (dx / n * out + mouse.vx * 7) * f * s; const up = dy / n * out + mouse.vy * 7; q.vy += (up > 0 ? up * 0.3 : up) * f * s;
+const v = Math.hypot(q.vx, q.vy); if (v > 1100) { q.vx *= 1100 / v; q.vy *= 1100 / v; }
+}
+}
+const slow = Math.exp(-s * 4);
+q.vx *= slow; q.vy *= slow;
+q.x += q.vx * s; q.y += q.vy * s;
+if (!q.kick) { q.ox += q.vx * s; q.oy = Math.min(0, q.oy + q.vy * s); }
+if (Math.hypot(q.vx, q.vy) < 90) {
+if (q.oy <= -CELL) { q.y += CELL; q.oy += CELL; }
+if (Math.abs(q.ox) >= CELL) { const h = CELL * Math.sign(q.ox); q.x -= h; q.ox -= h; }
+}
+if (--q.n <= 0) {
+q.n = Math.max(1, Math.round(BEAT * CELL / (FALL * q.f)));
+q.y += CELL;
+if (Math.random() < 0.16) { q.x += CELL * q.side; q.side = -q.side; }
+}
+if (q.x < -10) q.x = W + 9; else if (q.x > W + 10) q.x = -9;
+};
+const snapX = (x) => Math.round(x / CELL) * CELL, snapY = (y) => H - 4 - Math.round((H - 4 - y) / CELL) * CELL;
+const dot = (x, y, r) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832); };
+const draw = (now) => {
+raf = 0;
+const frozen = still(), s = 1 / BEAT;
+if (!frozen && last && now - last < 1000 / BEAT - 2) { raf = requestAnimationFrame(draw); return; }
+last = last && now - last < 120 ? last + 1000 / BEAT : now;
+tune();
+const want = Math.min(900, Math.round(W * H / 3500 * AMOUNT));
+while (flakes.length < want) flakes.push(flake(Math.random() * H));
+if (mouse && performance.now() - mouse.t > 70) mouse.vx = mouse.vy = 0;
+if (mouse && !frozen) scoop();
+if (!frozen) settle();
+findWords(now);
+g.setTransform(ratio, 0, 0, ratio, 0, 0);
+g.clearRect(0, 0, W, H);
+g.fillStyle = getComputedStyle(root).color;
+let extra = flakes.length - want;
+const keep = [], taken = new Set(); // One dot per square, so crowded snow never turns darker than the pile.
+const once = (x, y, a) => { const k = x * 1e5 + y; if (taken.has(k)) return; taken.add(k); g.beginPath(); g.globalAlpha = a; dot(x, y, SIZE); g.fill(); };
+for (let i = 0; i < flakes.length; i++) {
+const q = flakes[i];
+if (!frozen) move1(q, s);
+const c = Math.max(0, Math.min(cols - 1, Math.round(q.x / CELL)));
+if (snapY(q.y) >= H - 4 - pile[c] * CELL && q.vy > -20) {
+if (!frozen) land(c);
+if (q.kick || extra > 0) { extra--; continue; }
+Object.assign(q, flake(-10 - Math.random() * 60));
+}
+keep.push(q);
+const x = snapX(q.x), y = snapY(q.y), a = SHADE * (quiet(x, y) ? 0.35 : 1);
+const far = q.px !== null && Math.abs(x - q.px) < W / 2 ? Math.max(Math.abs(x - q.px), Math.abs(y - q.py)) : 0;
+if (far > CELL) {
+once(q.px, q.py, a * 0.2);
+once(snapX((x + q.px) / 2), snapY((y + q.py) / 2), a * 0.45);
+}
+q.px = x; q.py = y;
+once(x, y, a);
+}
+flakes = keep;
+const loud = [], soft = [];
+for (let c = 0; c < cols; c++) for (let r = 0; r < pile[c]; r++) {
+const x = c * CELL, y = H - r * CELL - 4;
+(quiet(x, y) ? soft : loud).push(x, y);
+}
+[[loud, SHADE], [soft, SHADE * 0.35]].forEach((a) => {
+g.globalAlpha = a[1]; g.beginPath();
+for (let i = 0; i < a[0].length; i += 2) dot(a[0][i], a[0][i + 1], SIZE);
+g.fill();
+});
+g.globalAlpha = 1;
+if (!frozen) raf = requestAnimationFrame(draw);
+};
+const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(draw); } };
+const move = (e) => {
+const now = performance.now();
+if (!mouse) mouse = { x: e.clientX, y: e.clientY, vx: 0, vy: 0, t: now };
+const ms = Math.max(8, now - mouse.t), lim = (v) => Math.max(-1500, Math.min(1500, v));
+mouse.vx = mouse.vx * 0.5 + lim((e.clientX - mouse.x) / ms * 1000) * 0.5; mouse.vy = mouse.vy * 0.5 + lim((e.clientY - mouse.y) / ms * 1000) * 0.5;
+mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = now;
+};
+const leave = () => { mouse = null; };
+const up = (e) => { if (e.pointerType !== 'mouse') leave(); };
+const scrolled = () => { wordsAt = 0; if (still()) wake(); };
+const on = [[window, 'pointermove', move], [window, 'pointerup', up], [window, 'pointercancel', leave], [document.documentElement, 'pointerleave', leave], [window, 'blur', leave], [window, 'scroll', scrolled], [window, 'resize', fit]];
+on.forEach((a) => a[0].addEventListener(a[1], a[2], { passive: true }));
+if (calm && calm.addEventListener) calm.addEventListener('change', wake);
+fit(); wake();
+this.stopDots = () => { cancelAnimationFrame(raf); if (calm && calm.removeEventListener) calm.removeEventListener('change', wake); on.forEach((a) => a[0].removeEventListener(a[1], a[2])); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); };
+}
+startDots() {
+const cv = this.dotsEl, root = this.root;
+const g = cv && cv.getContext && cv.getContext('2d');
+if (!g || !root) return;
+const CELL = 10;
+const GROW = 90, SHRINK = 150;
+let HEAD, TAIL, LAG, BIG, DARK;
+const SHOW = 16;
+let SPEED, CALM, PUSH, TAP, INK, SWELL;
+const num = (k, d, lo, hi) => { const x = Number(this.props[k] ?? d); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : d; };
+const tune = () => {
+HEAD = num('trailSize', 105, 40, 240); TAIL = num('trailLength', 620, 100, 2000); LAG = Math.max(1, num('trailDelay', 45, 0, 300));
+BIG = num('trailDotSize', 4.1, 2, 8); DARK = num('trailDarkness', 50, 10, 100) / 100;
+PUSH = 0.12 * num('rippleStrength', 100, 0, 300) / 100; TAP = 0.8 * num('clickRipple', 100, 0, 300) / 100;
+SPEED = num('rippleSpeed', 270, 60, 450); CALM = num('rippleDuration', 1.1, 0.3, 3);
+SWELL = num('rippleDotSize', 1.6, 0, 4); INK = num('rippleDarkness', 36, 5, 100) / 100;
+};
+tune();
+const STEP = [0, 0.34, 0.54, 0.76, 1];
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const ease = (dt, ms) => 1 - Math.exp(-dt / ms);
+let cols = 0, rows = 0, size, goal, quiet, u, v;
+let mouse = null, spot = null, power = 0, trail = [], waves = false, owed = 0;
+let raf = 0, last = 0, wordsAt = 0, W = 0, H = 0, ratio = 1;
+const fit = () => {
+W = document.documentElement.clientWidth; H = window.innerHeight;
+ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(8e6 / Math.max(1, W * H)));
+cv.width = Math.round(W * ratio); cv.height = Math.round(H * ratio);
+cv.style.width = W + 'px'; cv.style.height = H + 'px';
+cols = Math.ceil(root.offsetWidth / CELL) + 1; rows = Math.ceil(root.offsetHeight / CELL) + 1;
+const n = cols * rows;
+size = new Float32Array(n); goal = new Float32Array(n); quiet = new Uint8Array(n); u = new Float32Array(n); v = new Float32Array(n);
+waves = false; wordsAt = 0;
+};
+const findWords = (now, rr) => {
+if (wordsAt && now - wordsAt < 400) return;
+wordsAt = now; quiet.fill(0);
+root.querySelectorAll('main h1, main h2, main h3, main p, main li, main a').forEach((el) => {
+if (el.closest('.right')) return;
+const b = el.getBoundingClientRect();
+if (b.bottom < -50 || b.top > H + 50) return;
+const c0 = Math.max(0, Math.ceil((b.left - rr.left - 6) / CELL)), c1 = Math.min(cols - 1, Math.floor((b.right - rr.left + 6) / CELL));
+const r0 = Math.max(0, Math.ceil((b.top - rr.top - 4) / CELL)), r1 = Math.min(rows - 1, Math.floor((b.bottom - rr.top + 4) / CELL));
+for (let r = r0; r <= r1; r++) quiet.fill(1, r * cols + c0, r * cols + c1 + 1);
+});
+};
+const press = (x, y, force) => {
+const R = 38, c0 = Math.max(1, Math.floor((x - 95) / CELL)), c1 = Math.min(cols - 2, Math.ceil((x + 95) / CELL));
+const r0 = Math.max(1, Math.floor((y - 95) / CELL)), r1 = Math.min(rows - 2, Math.ceil((y + 95) / CELL));
+for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+const dx = c * CELL - x, dy = r * CELL - y, q = (dx * dx + dy * dy) / (R * R);
+u[r * cols + c] -= force * (1 - q) * Math.exp(-q);
+}
+waves = true;
+};
+const flow = () => {
+const k = Math.pow(SPEED / 60 / CELL, 2), keep = Math.exp(-1 / 60 / CALM);
+let top = 0;
+for (let r = 1; r < rows - 1; r++) for (let i = r * cols + 1, e = r * cols + cols - 1; i < e; i++) {
+v[i] += k * ((u[i - 1] + u[i + 1] + u[i - cols] + u[i + cols]) * 0.6667 + (u[i - cols - 1] + u[i - cols + 1] + u[i + cols - 1] + u[i + cols + 1]) * 0.1667 - u[i] * 3.3336);
+}
+for (let i = 0; i < u.length; i++) {
+v[i] *= keep; u[i] += v[i];
+const z = u[i] < 0 ? -u[i] : u[i]; if (z > top) top = z;
+}
+for (let r = 0; r < rows; r++) for (let j = 0; j < 5; j++) { const f = 0.8 + j * 0.04, a = r * cols + j, b = r * cols + cols - 1 - j; u[a] *= f; v[a] *= f; u[b] *= f; v[b] *= f; }
+if (top < 0.005) { u.fill(0); v.fill(0); waves = false; }
+};
+const drop = (now, rr) => {
+goal.fill(0);
+const gap = Math.max(1, Math.ceil(trail.length / 45));
+for (let i = trail.length - 1; i >= 0; i -= gap) {
+const q = trail[i], left = 1 - (now - q.t) / TAIL;
+if (left <= 0) break;
+const R = HEAD * left, pow = power * Math.pow(left, 0.7);
+const c0 = Math.max(0, Math.ceil((q.x - R) / CELL)), c1 = Math.min(cols - 1, Math.floor((q.x + R) / CELL));
+const r0 = Math.max(0, Math.ceil((q.y - R) / CELL)), r1 = Math.min(rows - 1, Math.floor((q.y + R) / CELL));
+for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+const dx = c * CELL - q.x, dy = r * CELL - q.y, d = Math.sqrt(dx * dx + dy * dy) / R;
+if (d >= 1) continue;
+const f = (1 - d) * (1 - d * 0.35) * pow, n = r * cols + c;
+if (f > goal[n]) goal[n] = f;
+}
+}
+};
+const draw = (now) => {
+raf = 0; tune();
+const dt = last ? Math.min(50, now - last) : 16; last = now;
+const rr = root.getBoundingClientRect();
+let busy = false;
+const want = mouse ? 1 : 0;
+power += (want - power) * ease(dt, want ? LAG : SHRINK);
+if (Math.abs(want - power) > 0.01) busy = true; else power = want;
+if (spot) {
+if (mouse) {
+const f = ease(dt, LAG), mx = mouse.x - rr.left, my = mouse.y - rr.top, ox = spot.x, oy = spot.y;
+spot.x += (mx - ox) * f; spot.y += (my - oy) * f;
+const go = Math.hypot(spot.x - ox, spot.y - oy), n = Math.min(12, Math.ceil(go / 12));
+for (let i = 1; i <= n; i++) {
+const x = ox + (spot.x - ox) * i / n, y = oy + (spot.y - oy) * i / n;
+trail.push({ x, y, t: now - dt * (1 - i / n) });
+if (go > 0.6) press(x, y, PUSH * Math.min(1.5, go / n / 8));
+}
+if (go > 0.3) busy = true;
+}
+while (trail.length > 1 && now - trail[0].t > TAIL) trail.shift();
+if (trail.length > 1) busy = true;
+if (trail.length) { const h = trail[trail.length - 1]; if (trail.length === 1 || now - h.t > 30) { trail.push({ x: spot.x, y: spot.y, t: now }); if (Math.hypot(h.x - spot.x, h.y - spot.y) < 0.5) trail.splice(trail.length - 2, 1); } }
+}
+if (waves) {
+owed = Math.min(owed + dt, 50);
+while (owed >= 16.6 && waves) { flow(); owed -= 16.667; }
+busy = true;
+}
+findWords(now, rr);
+drop(now, rr);
+g.setTransform(ratio, 0, 0, ratio, 0, 0);
+g.clearRect(0, 0, W, H);
+g.fillStyle = getComputedStyle(root).color;
+const up = ease(dt, GROW), down = ease(dt, SHRINK);
+const r0 = Math.max(0, Math.floor(-rr.top / CELL)), r1 = Math.min(rows - 1, Math.ceil((H - rr.top) / CELL));
+for (let r = 0; r < rows; r++) {
+const seen = r >= r0 && r <= r1;
+for (let c = 0; c < cols; c++) {
+const i = r * cols + c;
+if (!goal[i] && !size[i] && !waves) continue;
+const t = (BAYER[(r & 3) * 4 + (c & 3)] + 0.5) / 16;
+let n = Math.max(0, Math.min(4, Math.floor(goal[i] * 4 + t * 1.3 - 0.3)));
+if (n > 1 && quiet[i]) n = 1;
+const to = STEP[n];
+let d = size[i] + (to - size[i]) * (to > size[i] ? up : down);
+if (Math.abs(to - d) > 0.01) busy = true; else d = to;
+size[i] = d;
+if (!seen) continue;
+let rad = BIG * d, ink = DARK * d;
+if (waves && u[i] > 0) {
+let w = 1 - Math.exp(-u[i] * SHOW);
+if (quiet[i]) w *= 0.5;
+const own = (r & 1) && (c & 1);
+if (!own) w = Math.max(0, w - 0.12 - t * 0.3);
+if (w > 0.03) { const wr = (own ? 1 : 0.6) + SWELL * w; if (wr > rad) { rad = wr; ink = Math.max(ink, INK * w); } }
+}
+if (ink < 0.01) continue;
+g.globalAlpha = ink;
+g.beginPath(); g.arc(c * CELL + rr.left, r * CELL + rr.top, rad, 0, 6.2832); g.fill();
+}
+}
+g.globalAlpha = 1;
+if (!mouse && !power) { spot = null; trail = []; }
+if (busy) raf = requestAnimationFrame(draw); else last = 0;
+};
+const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(draw); } };
+const move = (e) => {
+const rr = root.getBoundingClientRect(), x = e.clientX - rr.left, y = e.clientY - rr.top;
+mouse = { x: e.clientX, y: e.clientY };
+if (!spot) { spot = { x, y }; trail = [{ x, y, t: performance.now() }]; }
+if (e.type === 'pointerdown') press(x, y, TAP);
+wake();
+};
+const leave = () => { mouse = null; wake(); };
+const up = (e) => { if (e.pointerType !== 'mouse') leave(); };
+const on = [[window, 'pointermove', move], [window, 'pointerdown', move], [window, 'pointerup', up], [window, 'pointercancel', leave], [document.documentElement, 'pointerleave', leave], [window, 'blur', leave], [window, 'scroll', wake], [window, 'resize', fit]];
+on.forEach((a) => a[0].addEventListener(a[1], a[2], { passive: true }));
+fit();
+const tall = window.ResizeObserver ? new ResizeObserver(() => { if (Math.ceil(root.offsetHeight / CELL) + 1 !== rows || Math.ceil(root.offsetWidth / CELL) + 1 !== cols) fit(); }) : null;
+if (tall) tall.observe(root);
+this.stopDots = () => { cancelAnimationFrame(raf); if (tall) tall.disconnect(); on.forEach((a) => a[0].removeEventListener(a[1], a[2])); };
+}
+componentWillUnmount() {
+if (this.strips) this.strips();
+clearTimeout(this.fullTimer);
+window.removeEventListener('keydown', this.fullKey);
+if (this.state.full) document.documentElement.style.overflow = '';
+if (this.moodIO) this.moodIO.disconnect();
+if (this.stopDots) this.stopDots();
+Object.keys(this.t).forEach((k) => clearTimeout(this.t[k]));
+clearTimeout(this.rt);
+if (this.timer) clearInterval(this.timer);
+if (this.onResize) window.removeEventListener('resize', this.onResize);
+}
+measure() {
+this.setState({ tkH: null }, () => {
+requestAnimationFrame(() => {
+const el = this.root && this.root.querySelector('[data-tk-hold] > .tile');
+const h = el ? el.offsetHeight : 0;
+const open = this.state.tk.d.indexOf(false) !== -1;
+this.setState((s) => ({ tkH: open ? (h || null) : (this.lastTkH || null) }));
+if (open && h) this.lastTkH = h;
+});
+});
+}
+later(id, fn, ms) {
+clearTimeout(this.t[id]);
+this.t[id] = setTimeout(fn, ms);
+}
+setCur(id, v) {
+this.setState((s) => {
+const cur = Object.assign({}, s.cur);
+cur[id] = typeof v === 'function' ? v(s.cur[id]) : v;
+return { cur };
+});
+}
+locate(id, sel) {
+const card = this.root && this.root.querySelector('[data-card="' + id + '"]');
+const t = card && card.querySelector('[data-demo="' + sel + '"]');
+if (!t) return null;
+const cr = card.getBoundingClientRect();
+const tr = t.getBoundingClientRect();
+const sc = (cr.width / (card.offsetWidth || cr.width)) || 1;
+return { x: (tr.left - cr.left + tr.width / 2) / sc, y: (tr.top - cr.top + tr.height / 2) / sc };
+}
+run(id, i) {
+const d = this.demos[id];
+if (i >= d.steps.length) {
+this.later(id, () => {
+this.setCur(id, (c) => (c ? Object.assign({}, c, { show: false }) : null));
+this.later(id, () => {
+this.setState({ [d.key]: d.steps.map(() => false) });
+this.later(id, () => this.run(id, 0), 1500);
+}, 2500);
+}, 700);
+return;
+}
+const p = this.locate(id, d.steps[i]);
+if (!p) { this.later(id, () => this.run(id, i + 1), 600); return; }
+this.setCur(id, { x: p.x, y: p.y, show: true, down: false });
+this.later(id, () => {
+this.setState((s) => {
+const a = s[d.key].slice(); a[i] = true;
+const cur = Object.assign({}, s.cur); cur[id] = { x: p.x, y: p.y, show: true, down: true };
+return { [d.key]: a, cur };
+});
+this.later(id, () => {
+this.setCur(id, { x: p.x, y: p.y, show: true, down: false });
+this.later(id, () => this.run(id, i + 1), 1300);
+}, 250);
+}, 800);
+}
+tick() {
+Object.keys(this.scripts).forEach((id) => {
+const d = this.demo[id];
+if (d.wait > 0) { d.wait--; return; }
+if (d.phase === 0) {
+d.step = this.scripts[id]();
+const p = this.locate(id, d.step[0]);
+if (p) this.setCur(id, { x: p.x, y: p.y, show: true, down: false });
+d.phase = 1;
+} else if (d.phase === 1) {
+this.setCur(id, (c) => (c ? Object.assign({}, c, { down: true }) : c));
+d.step[1]();
+d.phase = 2;
+} else {
+this.setCur(id, (c) => (c ? Object.assign({}, c, { down: false }) : c));
+d.phase = 0; d.wait = 1;
+}
+});
+}
+setMood(on, demo, at) {
+if (!demo) this.stopMood();
+if (this.restStrips) this.restStrips();
+this.setState((s) => ({ mood: on, moodAt: at || s.moodAt, quote: null, when: null, sent: false }), () => {
+if (demo) return;
+const t = this.root && this.root.querySelector(on ? '.mg-back' : '.wf-pic:nth-child(' + this.state.moodAt + ') .mg-hit');
+if (t) t.focus({ preventScroll: true });
+});
+}
+setQuote(n) {
+this.stopMood();
+const from = this.state.quote;
+const card = n ? this.root.querySelectorAll('.mg-three.s' + this.state.moodAt + ' .mg-idea')[n - 1] : null;
+const pick = () => {
+const img = card.querySelector('img'), say = (q) => card.querySelector(q).textContent, meta = card.querySelector('.mg-meta');
+return { src: img.getAttribute('src'), pos: 'object-position: ' + (img.style.objectPosition || '50% 50%'), name: say('.mg-t'), feel: say('.mg-feel'), places: meta.firstChild.textContent, facts: meta.lastChild.textContent };
+};
+this.setState((s) => ({ quote: n, quoteAt: n === null ? s.quoteAt : n, qTrip: card ? pick() : n === null ? s.qTrip : null, when: null, sent: false }), () => {
+const set = this.root && this.root.querySelector('.mg-three.s' + this.state.moodAt);
+const t = n !== null ? this.root.querySelector('.mg-quote .mg-back') : from ? set.querySelectorAll('.mg-plan')[from - 1] : this.root.querySelector('.mg-ask .wf-btn');
+if (t) t.focus({ preventScroll: true });
+});
+}
+openFull() {
+const el = this.root && this.root.querySelector('[data-full]');
+if (!el || this.state.full) return;
+this.stopMood();
+const from = el.getBoundingClientRect(), tile = el.parentElement, p = tile.getBoundingClientRect();
+this.fullFrom = { x: from.left - p.left, y: from.top - p.top, w: from.width - p.width, h: from.height };
+tile.style.minHeight = p.height + 'px';
+const tall = window.innerHeight > 1400 && window.innerHeight > this.root.offsetHeight * 0.9;
+const fit = tall ? { top: Math.max(0, Math.round(from.top)) + 'px', h: Math.round(window.innerWidth * 0.58) + 'px' } : { top: '5vh', h: '90vh' };
+if (!tall) document.documentElement.style.overflow = 'hidden';
+this.fullKey = (e) => { if (e.key === 'Escape') this.closeFull(); };
+window.addEventListener('keydown', this.fullKey);
+this.setState({ full: Object.assign(fit, { step: 'moving' }) }, () => {
+this.focusFull('.fs-exit');
+this.growFull(el, from, el.getBoundingClientRect(), 460, (drop) => {
+this.setState({ full: Object.assign({}, this.state.full, { step: '' }) }, drop);
+});
+});
+}
+closeFull() {
+const f = this.state.full, el = this.root && this.root.querySelector('[data-full]');
+if (!f || f.step === 'moving out') return;
+window.removeEventListener('keydown', this.fullKey);
+const from = el.getBoundingClientRect(), tile = el.parentElement, o = this.fullFrom;
+el.scrollTop = 0;
+document.documentElement.style.overflow = '';
+this.setState({ full: Object.assign({}, f, { step: 'moving out' }) }, () => {
+const p = tile.getBoundingClientRect();
+this.growFull(el, from, { left: p.left + o.x, top: p.top + o.y, width: p.width + o.w, height: o.h }, 380, (drop) => {
+tile.style.minHeight = '';
+this.setState({ full: null }, () => { drop(); this.focusFull('.fs-btn'); });
+});
+});
+}
+growFull(el, a, b, ms, done) {
+(this.fullAnims || []).forEach((x) => { x.onfinish = null; x.cancel(); });
+clearTimeout(this.fullTimer);
+let over = false;
+const end = () => { if (over) return; over = true; clearTimeout(this.fullTimer); done(() => { this.fullAnims.forEach((x) => { x.onfinish = null; x.cancel(); }); this.fullAnims = []; }); };
+this.fullAnims = [];
+if (!el.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { end(); return; }
+const box = (q) => ({ left: q.left + 'px', top: q.top + 'px', width: q.width + 'px', height: q.height + 'px' });
+const how = { duration: ms, easing: 'cubic-bezier(0.2,0,0,1)', fill: 'both' };
+this.fullAnims = [el.animate([box(a), box(b)], how), el.querySelector('.wf-stage').animate([{ minHeight: a.height + 'px' }, { minHeight: b.height + 'px' }], how)];
+this.fullAnims[0].onfinish = end;
+this.fullTimer = setTimeout(end, ms + 800);
+}
+focusFull(sel) {
+const t = this.root && this.root.querySelector(sel);
+if (t) t.focus({ preventScroll: true });
+}
+followStrips() {
+const box = this.root && this.root.querySelector('[data-card="mood"] .wf-strips');
+if (!box || this.strips) return;
+const pics = [...box.querySelectorAll('.wf-pic')], n = pics.length;
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+let w = null, v = null, hot = -1, raf = 0, last = 0;
+const size = () => pics.forEach((p) => { const h = p.querySelector('.wf-hint'); if (h) p.style.setProperty('--hh', h.offsetHeight + 'px'); });
+const mark = (i) => { hot = i; pics.forEach((p, k) => p.toggleAttribute('data-hot', k === i)); };
+const clear = () => { pics.forEach((p) => { p.style.flexGrow = ''; p.style.transition = ''; }); w = null; };
+const step = (now) => {
+const dt = Math.min(0.034, Math.max(0.001, (now - last) / 1000)), K = 15;
+last = now;
+let still = true;
+for (let k = 0; k < n; k++) {
+const to = k === hot ? 2.2 : 1, d = w[k] - to, e = Math.exp(-K * dt), b = v[k] + K * d;
+w[k] = calm.matches ? to : to + (d + b * dt) * e;
+v[k] = calm.matches ? 0 : (v[k] - K * b * dt) * e;
+if (Math.abs(w[k] - to) > 0.0008 || Math.abs(v[k]) > 0.004) still = false;
+}
+pics.forEach((p, k) => { p.style.flexGrow = (still ? (k === hot ? 2.2 : 1) : w[k]).toFixed(4); });
+raf = still ? 0 : requestAnimationFrame(step);
+if (still && hot < 0) clear();
+};
+const go = (i) => {
+if (i === hot || (i >= 0 && this.state.mood)) return;
+if (!w) {
+w = pics.map((p) => parseFloat(getComputedStyle(p).flexGrow) || 1);
+v = pics.map(() => 0);
+pics.forEach((p, k) => { p.style.transition = 'none'; p.style.flexGrow = w[k]; });
+}
+mark(i);
+if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+};
+const move = (e) => {
+if (e.pointerType === 'touch') return;
+const r = box.getBoundingClientRect();
+go(Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n))));
+};
+const leave = () => go(-1);
+const focus = (e) => { const b = e.target.closest('.mg-hit'); if (b && b.matches(':focus-visible')) go(pics.indexOf(b.closest('.wf-pic'))); };
+this.restStrips = () => { cancelAnimationFrame(raf); raf = 0; clear(); mark(-1); };
+const on = { pointermove: move, pointerleave: leave, focusin: focus, focusout: leave };
+Object.keys(on).forEach((k) => box.addEventListener(k, on[k]));
+const ro = window.ResizeObserver ? new ResizeObserver(size) : null;
+if (ro) ro.observe(box);
+size();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+this.strips = () => { this.restStrips(); Object.keys(on).forEach((k) => box.removeEventListener(k, on[k])); if (ro) ro.disconnect(); };
+}
+watchMood() {
+this.followStrips();
+const card = this.root && this.root.querySelector('[data-card="mood"]');
+if (!card || !window.IntersectionObserver) return;
+this.moodCard = card;
+this.moodStop = () => this.stopMood();
+['pointerenter', 'pointerdown', 'focusin'].forEach((e) => card.addEventListener(e, this.moodStop));
+this.moodIO = new IntersectionObserver((es) => {
+if (!es.some((e) => e.intersectionRatio >= 0.6)) return;
+this.moodIO.disconnect();
+this.later('mood', () => this.playMood(), 1200);
+}, { threshold: [0.6] });
+this.moodIO.observe(card);
+}
+playMood() {
+const p = this.locate('mood', 'mood-go');
+if (!p) return;
+const cur = (show, down) => this.setCur('mood', { x: p.x, y: p.y, show, down });
+const seq = [
+[0, () => cur(true, false)],
+[900, () => { cur(true, true); this.setMood(true, true); }],
+[250, () => cur(false, false)],
+[4200, () => this.setMood(false, true)]
+];
+const go = (i) => { if (i < seq.length) this.later('mood', () => { seq[i][1](); go(i + 1); }, seq[i][0]); };
+go(0);
+}
+stopMood() {
+clearTimeout(this.t.mood);
+if (this.moodIO) this.moodIO.disconnect();
+if (this.moodCard) ['pointerenter', 'pointerdown', 'focusin'].forEach((e) => this.moodCard.removeEventListener(e, this.moodStop));
+this.setCur('mood', (c) => (c ? Object.assign({}, c, { show: false, down: false }) : c));
+}
+setTk(v) { this.setState((s) => ({ tk: Object.assign({}, s.tk, v) })); }
+ctxAction() {
+const full = 44 + this.state.chat >= 200;
+this.setState({ chat: full ? 4 : Math.min(156, this.state.chat + 12) });
+}
+renderVals() {
+const s = this.state;
+const dark = s.dark === null ? (this.props.dark ?? true) : s.dark;
+const chkOn = 'background: var(--success); border: 0';
+const chkOff = 'background: transparent; border: 1.5px dashed var(--muted)';
+const W = [320, 180, 60];
+let adv = 0;
+s.att.forEach((on, i) => { if (on) adv += W[i]; });
+const pct = 70 + Math.min(30, adv / 900 * 30);
+const qLabel = pct >= 100 ? 'Complete' : pct >= 85 ? 'Rich' : 'Good';
+const ghost = (i) => ({ cls: s.att[i] ? 'on' : 'off', on: s.att[i], off: !s.att[i] });
+const curFor = (c) => ({
+pos: c ? 'transform: translate(' + (c.x - 14) + 'px, ' + (c.y - 14) + 'px); opacity: ' + (c.show ? 1 : 0) : 'opacity: 0',
+cls: c && c.down ? 'down' : ''
+});
+const hts = [10, 18, 26, 14, 22, 30, 16, 24, 12, 20, 28, 18, 10, 24, 16, 26, 12, 20, 14, 8, 12, 22, 28, 16, 10, 20, 26, 30, 18, 12, 24, 16, 22, 10, 28, 14, 20, 26, 12, 18, 8, 16, 24, 30, 20, 14, 22, 10, 26, 18, 12, 28, 16, 20, 24, 10, 18, 14, 22, 8];
+const tkD = s.tk.d;
+const tkOpenIdx = tkD.indexOf(false);
+const tkOpen = tkOpenIdx !== -1;
+const tkCur = tkOpen ? tkOpenIdx : 2;
+const tkLast = ['105×8', '105×8', '105×6'];
+const tkRows = [0, 1, 2].map((i) => ({
+n: i + 1, last: tkLast[i], reps: i === 2 ? s.tk.r3 : 8, demo: 'tk-c' + i,
+wrap: 'tk-rw' + (i === tkCur && tkOpen ? ' tk-sel' : ''),
+stpCls: 'tk-stpw' + (tkOpen && i === tkCur ? ' open' : ''), rpDemo: i === 2 ? 'tk-rp' : '',
+chk: 'tk-c ' + (tkD[i] ? 'on' : (i === tkCur && tkOpen ? 'cur' : 'off')),
+tick: '', steps: tkOpen && i === tkCur, stpStyle: ''
+}));
+const tkDone = tkD.filter(Boolean).length;
+const segDefs = [
+{ label: 'System', k: 8, color: '#8E8E96' },
+{ label: 'Tools', k: 14, color: 'var(--warning)' },
+{ label: 'Files', k: 22, color: 'var(--accent)' },
+{ label: 'Chat', k: s.chat, color: 'var(--success)' }
+];
+const used = 44 + s.chat;
+const left = 200 - used;
+const ctxFull = left <= 0;
+const stepDefs = [
+{ label: 'Create your workspace', hint: '' },
+{ label: 'Invite a teammate', hint: '' },
+{ label: 'Connect your calendar', hint: 'Takes about a minute' },
+{ label: 'Import contacts', hint: 'From a CSV file or your email' },
+{ label: 'Set up billing', hint: 'You can skip this for now' }
+];
+const firstOpen = s.steps.indexOf(false);
+const steps = stepDefs.map((st, i) => ({
+...st, done: s.steps[i], current: i === firstOpen, demo: 'st-' + i,
+chk: s.steps[i] ? chkOn : chkOff,
+text: s.steps[i] ? 'color: var(--muted); text-decoration: line-through' : '',
+rowStyle: i === firstOpen ? 'background: var(--surface-2)' : ''
+}));
+const obDone = s.steps.filter(Boolean).length;
+const taskLabels = ['Drink 2 L of water', 'Walk 8,000 steps', 'Stretch for 10 minutes', 'No phone after 10 pm'];
+const tasks = taskLabels.map((label, i) => ({
+label, done: s.tasks[i], demo: 'task-' + i,
+chk: s.tasks[i] ? chkOn : chkOff,
+text: s.tasks[i] ? 'color: var(--muted); text-decoration: line-through' : ''
+}));
+const tDone = s.tasks.filter(Boolean).length;
+const allDone = tDone === 4;
+const week = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => ({
+l,
+style: i < 4 ? 'background: var(--success)' : i === 4 ? (allDone ? 'background: var(--success)' : 'border: 2px solid var(--success)') : 'background: var(--surface-2)'
+}));
+
+const barH = [38, 52, 44, 60, 48, 70, 58, 66, 80, 72, 88, 96];
+
+return {
+setRoot: this.setRoot, setDots: this.setDots,
+theme: (dark ? 'dark' : 'light') + (this.bgKind() === 'snow' ? ' snow' : ''),
+toggleTheme: () => this.setState({ dark: !dark }),
+moodCls: (s.mood ? 'on ' : '') + (s.quote !== null ? 'q ' : '') + 'm' + s.moodAt, openMood: this.openMood,
+goFull: this.goFull, exitFull: this.exitFull, isFull: !!s.full, bigPics: !!s.full && s.full.step !== 'moving', fullCls: s.full ? 'full ' + s.full.step : '', dimCls: s.full && s.full.step === 'moving out' ? 'fs-dim out' : 'fs-dim', fullPos: s.full ? 'top: ' + s.full.top + '; --fh: ' + s.full.h : '',
+planTrip: this.planTrip, quoteBack: this.quoteBack, sendQuote: this.sendQuote, sent: s.sent, notSent: !s.sent,
+qBackCls: s.sent ? 'mg-back gone' : 'mg-back', sendCls: s.when === null ? 'wf-btn mg-send' : 'wf-btn mg-send on',
+sentFor: (s.qTrip ? s.qTrip.name : 'Your own idea') + ' · ' + (['This season', 'Later this year', 'Next year'][s.when] || 'Dates still open'),
+quoteFor: ['Slow and warm', 'Still and golden', 'Wild and far away', 'Food and long dinners', 'Quiet and cold', 'Loud and bright', 'Old cities and stories'][s.moodAt - 1] + (s.qTrip ? '' : ' · Your own idea'),
+hasTrip: !!s.qTrip, qTrip: s.qTrip || {}, qCls: s.qTrip ? 'mg-qbox trip' : 'mg-qbox',
+whens: ['This season', 'Later this year', 'Next year', 'I’m not sure yet'].map((label, i) => ({ label, on: s.when === i, cls: s.when === i ? 'on' : '', pick: () => this.setState({ when: i }) })), moodBack: this.moodBack,
+cur: { mood: curFor(s.cur.mood), after: curFor(s.cur.after), before: curFor(s.cur.before), tk: curFor(s.cur.tk), c9: curFor(s.cur.c9), c10: curFor(s.cur.c10), c11: curFor(s.cur.c11) },
+qLabel, qPct: pct + '%',
+g0: ghost(0), g1: ghost(1), g2: ghost(2),
+slotMin: s.slotH ? s.slotH + 'px' : '480px',
+tkMin: s.tkH ? s.tkH + 'px' : 'auto',
+b0: { on: s.batt[0], off: !s.batt[0] },
+b1: { on: s.batt[1], off: !s.batt[1] },
+wave: hts.map((h) => ({ h: Math.round(h * 0.8) + 'px' })),
+waveNow: s.att[2] ? hts.map((h, i) => ({ h: Math.round(hts[(i * 7 + 3) % hts.length] * 0.8) + 'px', dl: (i * 14) + 'ms' })) : hts.map((h) => ({ h: Math.round(h * 0.8) + 'px', dl: '0ms' })),
+tkRows, tkSets: 3 + tkDone, tkCount: tkDone,
+ctxSegs: segDefs.map((c) => ({ ...c, w: (c.k / 200 * 100) + '%' })),
+ctxUsed: Math.min(used, 200), ctxPct: Math.min(100, Math.round(used / 2)), ctxFull,
+ctxLeftText: ctxFull ? 'Start a new chat to keep going' : left + 'k left, about ' + Math.floor(left / 3.14) + ' more turns',
+ctxBtn: ctxFull ? 'New chat' : 'Send',
+steps, obText: obDone + ' of 5 complete', obOffset: (113.1 * (1 - obDone / 5)).toFixed(1),
+tasks, ciText: tDone + ' of 4 done', streakText: (allDone ? 13 : 12) + '-day streak', week,
+bars: barH.map((h, i) => ({ h: h + '%', color: i === barH.length - 1 ? 'var(--accent)' : 'var(--surface-3)' }))
+};
+}
+}
+</script>
 </body>
 </html>
