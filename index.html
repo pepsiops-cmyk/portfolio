@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nhan Le — Product Designer</title>
-<meta name="description" content="Product designer in Toronto, 5+ years in consumer SaaS. Fewer taps, clearer forms, faster decisions.">
-<meta property="og:title" content="Nhan Le — Product Designer">
-<meta property="og:description" content="Product designer in Toronto, 5+ years in consumer SaaS. Fewer taps, clearer forms, faster decisions.">
+<title>Nhan Le — Senior Product Designer</title>
+<meta name="description" content="Senior product designer in Toronto, 5+ years in consumer SaaS. Fewer taps, clearer forms, faster decisions.">
+<meta property="og:title" content="Nhan Le — Senior Product Designer">
+<meta property="og:description" content="Senior product designer in Toronto, 5+ years in consumer SaaS. Fewer taps, clearer forms, faster decisions.">
 <meta property="og:url" content="https://nhanleux.com/">
 <meta name="theme-color" content="#0B0B0D">
 <style>html{background:#0B0B0D;color-scheme:dark}</style>
@@ -135,7 +135,7 @@ main.wrap{position:relative;z-index:1}
 .cursor .ring{position:absolute;inset:0;border-radius:999px;border:2px solid var(--cur-bd);box-sizing:border-box;opacity:0}
 .cursor.down .ring{animation:tap-ring 520ms cubic-bezier(0.2,0,0,1)}
 @keyframes tap-ring{from{transform:scale(0.8);opacity:0.8}to{transform:scale(1.9);opacity:0}}
-.pf{--p-card:#0D0E10;--p-text:#ECEEF1;--p-text2:#A9ADB6;--p-text3:#8A8E97;--p-line:#444851;--p-fill:#26282E;--p-adv:#0D0E10;--p-att:#5A5F6A;--p-acc:#8B7CFF;--p-pip:#C4BBFF;--p-link:#4C8DFF;position:relative;background:var(--p-card);border:0;border-radius:16px;color:var(--p-text);font-size:13px;overflow:hidden;box-shadow:var(--shadow);user-select:none}
+.pf{--p-card:#1D1E22;--p-text:#ECEEF1;--p-text2:#A9ADB6;--p-text3:#8A8E97;--p-line:#535761;--p-fill:#34363D;--p-adv:#1D1E22;--p-att:#6A6F7A;--p-acc:#8B7CFF;--p-pip:#C4BBFF;--p-link:#4C8DFF;position:relative;background:var(--p-card);border:0;border-radius:16px;color:var(--p-text);font-size:13px;overflow:hidden;box-shadow:var(--shadow);user-select:none}
 .root.light .pf{--p-card:#FFFFFF;--p-text:#111113;--p-text2:#505057;--p-text3:#5E5E65;--p-line:#ADADA6;--p-fill:#E3E3DF;--p-adv:#FFFFFF;--p-att:#8E8E96;--p-acc:#5B4BD1;--p-pip:#8B7CFF;--p-link:#1D4ED8}
 .wf{--w-card:#0D0E10;--w-soft:#1A1D1F;--w-fill:#2E3036;--w-line:#5A5F6A;--w-text:#F2F3F0;--w-mut:#A9ADB6;--w-err:#FF8A8E;position:relative;background:var(--w-card);color:var(--w-text);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;user-select:none;font-size:12px;line-height:1.4;min-width:0}
 .root.light .wf{--w-card:#FFFFFF;--w-soft:#F2F2F0;--w-fill:#E3E3DF;--w-line:#C4C4BD;--w-text:#111113;--w-mut:#5E5E65;--w-err:#B42318}
@@ -255,11 +255,28 @@ main.wrap{position:relative;z-index:1}
 .mg-send.on:active{transform:scale(0.98)}
 @media (hover:hover){.mg-send:hover{background:#E8E6E1}}
 .mg-send:focus-visible{outline:2px solid #FFFFFF;outline-offset:4px}
+.mg-bg{position:absolute;inset:0;z-index:2;overflow:hidden;opacity:0;visibility:hidden;transition:opacity 200ms ease-out,visibility 0s 200ms}
+.mg-bg-dim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,10,8,0.55),rgba(12,10,8,0.28) 16%,rgba(12,10,8,0.46) 32%,rgba(12,10,8,0.48) 48%,rgba(12,10,8,0) 72%),rgba(12,10,8,0.46)}
+.mg-bg-pic{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
+.mg-bg-pic .mg-img{position:absolute;inset:0;height:100%}
+.mg-bg-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,8,0.4),rgba(12,10,8,0) 50%),rgba(12,10,8,0.58)}
+.wf-stage.pk .mg-bg{opacity:1;visibility:visible;transition:none}
+.wf-stage.pk .wf-over{z-index:3;background:none;transition:none}
+.mg-qask,.mg-qtrip > div,.mg-qtrip::before,.mg-quote .mg-back{transition:opacity 280ms ease-out}
+.wf-stage.lv .mg-quote{pointer-events:none}
+.wf-stage.lv .mg-qask,.wf-stage.lv .mg-qtrip > div,.wf-stage.lv .mg-qtrip::before,.wf-stage.lv .mg-quote .mg-back{opacity:0}
+@media (prefers-reduced-motion:reduce){.mg-bg,.mg-qask,.mg-qtrip > div,.mg-qtrip::before,.mg-quote .mg-back{transition:none}}
+.wf-stage.end > .mg-quote{padding-top:76px;padding-bottom:76px}
+.mg-endtrip .mg-t{font-size:26px}
+.mg-endtrip .mg-feel{padding-top:4px}
+.mg-endtrip .mg-meta{padding-top:6px}
 .mg-back.gone{visibility:hidden}
-.mg-end > *{animation:mg-rise 480ms cubic-bezier(0.2,0,0,1) backwards}
-.mg-end > :nth-child(2){animation-delay:80ms}.mg-end > :nth-child(3){animation-delay:200ms}.mg-end > :nth-child(4){animation-delay:340ms}
+.mg-end{--d:60ms}
+.wf-stage.pk .mg-end{--d:450ms}
+.mg-end > *{animation:mg-rise 700ms cubic-bezier(0.22,0.61,0.2,1) var(--d) backwards}
+.mg-end > :nth-child(2){animation-delay:calc(var(--d) + 110ms)}.mg-end > :nth-child(3){animation-delay:calc(var(--d) + 220ms)}.mg-end > :nth-child(4){animation-delay:calc(var(--d) + 330ms)}
 .mg-end .mag-h:focus{outline:0}
-@keyframes mg-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes mg-rise{from{opacity:0;transform:translateY(10px)}}
 .mg-next{list-style:none;counter-reset:n;margin:0;padding:0;width:100%;text-align:left}
 .mg-next li{counter-increment:n;display:flex;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid rgba(255,255,255,0.32);font-size:14px;line-height:1.45;font-weight:500}
 .mg-next li:last-child{border-bottom:1px solid rgba(255,255,255,0.32)}
@@ -389,7 +406,7 @@ main.wrap:has(.wf.full){z-index:3}
 @media (hover:hover){.right .pf:hover,.right .tk:hover{transform:scale(1.025)}}
 @media (prefers-reduced-motion:reduce){.right .pf,.right .tk{transition:none}.right .pf:hover,.right .tk:hover{transform:none}}
 .pf-in{pointer-events:none}
-.pf.pf-old::after{content:'';position:absolute;inset:0;border-radius:16px;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%2334373D' stroke-width='3' stroke-dasharray='14 10'/%3E%3C/svg%3E")}
+.pf.pf-old::after{content:'';position:absolute;inset:0;border-radius:16px;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%234A4E56' stroke-width='3' stroke-dasharray='14 10'/%3E%3C/svg%3E")}
 .root.light .pf.pf-old::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%23CFCFC9' stroke-width='3' stroke-dasharray='14 10'/%3E%3C/svg%3E")}
 .pf-old .pf-in{opacity:0.55}
 .pf-body{display:flex;flex-direction:column;gap:14px;padding:16px}
@@ -453,7 +470,7 @@ main.wrap:has(.wf.full){z-index:3}
 .od{margin:2px 0 0;font-size:12px;line-height:1.45;color:var(--p-text2)}
 .orow{display:flex;gap:8px}
 .tk-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 16px;align-items:start}
-.tk{--t-card:#0D0E10;--t-fill:#1A1D1F;--t-fill2:#24282A;--t-line:#2A2E33;--t-stp:#3A3F45;--t-text:#F2F3F0;--t-mut:#9BA1A6;--t-lime:#C8F03C;--t-up:#C8F03C;--t-down:#FFA15C;position:relative;background:var(--t-card);border-radius:16px;box-shadow:var(--shadow);color:var(--t-text);font-size:13px;overflow:hidden;user-select:none}
+.tk{--t-card:#1D1E22;--t-fill:#292B30;--t-fill2:#35383E;--t-line:#363940;--t-stp:#4A4E56;--t-text:#F2F3F0;--t-mut:#9BA1A6;--t-lime:#C8F03C;--t-up:#C8F03C;--t-down:#FFA15C;position:relative;background:var(--t-card);border-radius:16px;box-shadow:var(--shadow);color:var(--t-text);font-size:13px;overflow:hidden;user-select:none}
 .root.light .tk{--t-card:#FFFFFF;--t-fill:#F2F2F0;--t-fill2:#E9E9E5;--t-line:#E0E0DC;--t-stp:#C9C9C3;--t-text:#111113;--t-mut:#6B6B73;--t-up:#4D6B00;--t-down:#B54708}
 .tk-in{pointer-events:none;display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px}
 .tk-mut{color:var(--t-mut)}
@@ -502,7 +519,6 @@ main.wrap:has(.wf.full){z-index:3}
 </helmet>
 <div class="root {{theme}}" ref="{{ setRoot }}">
 <canvas class="dots" ref="{{ setDots }}" aria-hidden="true"></canvas>
-
 <nav aria-label="Main" style="border-bottom: 1px solid var(--border); background: var(--bg); position: relative; z-index: 2">
 <div class="wrap" style="padding-top: 10px; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 16px">
 <a class="brand" href="#top" style="gap: 12px; font-size: 15px; font-weight: 600"><span class="logo" aria-hidden="true">NL</span>Nhan Le</a>
@@ -512,19 +528,16 @@ main.wrap:has(.wf.full){z-index:3}
 </div>
 </div>
 </nav>
-
 <main id="top" class="wrap">
-
 <section class="hero" style="padding: 144px 0 128px; display: flex; flex-direction: column; gap: 16px">
 <span class="mono" aria-hidden="true">NL</span>
 <h1 style="margin: 0; font-size: 44px; line-height: 1.15; font-weight: 300; letter-spacing: -0.03em; max-width: 860px">Fewer taps, clearer forms, faster decisions.</h1>
-<p style="margin: 0; font-size: 16px; color: var(--muted)">Product Designer · 5+ years · consumer SaaS · Toronto</p>
+<p style="margin: 0; font-size: 16px; color: var(--muted)">Senior Product Designer · 5+ years · consumer SaaS · Toronto</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px">
 <a class="cta cta-main" href="mailto:nhant.le@hotmail.com"><span class="pop pop-wave" aria-hidden="true"><span>👋</span></span>Say hello</a>
 <a class="cta cta-alt" href="https://nhanleux.com/Nhan_Le_Resume_Product_Designer.pdf" target="_blank" rel="noopener"><span class="pop pop-eyes" aria-hidden="true"><span>👀</span></span>Peek at my resume</a>
 </div>
 </section>
-
 <article class="proj first" aria-labelledby="p12">
 <div class="left">
 <div class="sticky" tabindex="0" role="region" aria-labelledby="p12">
@@ -532,8 +545,8 @@ main.wrap:has(.wf.full){z-index:3}
 <p class="kicker">Concept · Travel site</p>
 <h2 id="p12" class="ptitle">Start with a feeling, not a destination</h2>
 </div>
-<div class="sec"><h3>Problem</h3><p class="copy">Someone is planning a special trip but doesn’t know where to go yet. It costs too much to guess, and many travel sites ask for a place and dates first.</p></div>
-<div class="sec"><h3>Approach</h3><p class="copy">Pick a mood, and its photo stays behind three trips, each with a line on how it would feel. Plan one like it, or describe your own. A travel expert takes it from there.</p></div>
+<div class="sec"><h3>Problem</h3><p class="copy">Big trips often start as a feeling, but many travel sites open with a place and dates. That asks people to commit before they know what they want.</p></div>
+<div class="sec"><h3>Approach</h3><p class="copy">I moved the first decision from where to go to how it should feel. Each mood narrows to three trips, so choosing stays easy. People who already know can search a place, and a travel expert takes over once there’s an idea to plan around.</p></div>
 </div>
 </div>
 <div class="right">
@@ -558,15 +571,16 @@ main.wrap:has(.wf.full){z-index:3}
 <div class="mg-three mg-s s7"><div class="mg-idea"><img class="mg-img" src="img/travel/old1.jpg" alt="" style="object-position: 50% 45%"><p class="mg-t">Prague on foot</p><p class="mg-feel">Get lost. Every corner has a story.</p><p class="mg-meta">Prague, Czechia<br>6 days · From $7,000</p><button type="button" class="mg-plan" aria-label="Plan one like this: Prague on foot" onClick="{{ planTrip.t1 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/old2.jpg" alt="" style="object-position: 50% 55%"><p class="mg-t">Rome’s quiet side</p><p class="mg-feel">Cobblestones, coffee, a street to yourself.</p><p class="mg-meta">Trastevere, Rome, Italy<br>7 days · From $7,600</p><button type="button" class="mg-plan" aria-label="Plan one like this: Rome’s quiet side" onClick="{{ planTrip.t2 }}">Plan one like this</button></div><div class="mg-idea"><img class="mg-img" src="img/travel/old3.jpg" alt="" style="object-position: 50% 60%"><p class="mg-t">Lisbon by tram</p><p class="mg-feel">Ride to the top, walk all the way down.</p><p class="mg-meta">Lisbon, Portugal<br>7 days · From $7,300</p><button type="button" class="mg-plan" aria-label="Plan one like this: Lisbon by tram" onClick="{{ planTrip.t3 }}">Plan one like this</button></div></div>
 <div class="mg-ask"><div><p class="mg-t">None of these quite right?</p><p class="mg-meta">Tell us what you’re picturing.</p></div><button type="button" class="wf-btn" onClick="{{ planTrip.t0 }}">Request a quote</button></div></div>
 </div>
+<sc-if value="{{ hasTrip }}" hint-placeholder-val="{{ false }}"><div class="mg-bg" aria-hidden="true"><div class="mg-bg-dim"></div><div class="mg-bg-pic"><img class="mg-img" decoding="sync" src="{{ qTrip.src }}" alt="" style="{{ qTrip.pos }}"><div class="mg-bg-shade"></div></div></div></sc-if>
 <div class="mg mg-quote">
 <button type="button" class="{{ qBackCls }}" onClick="{{ quoteBack }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Back to trips</button>
 <div class="{{ qCls }}">
-<sc-if value="{{ hasTrip }}" hint-placeholder-val="{{ false }}"><div class="mg-qtrip"><img class="mg-img" src="{{ qTrip.src }}" alt="" style="{{ qTrip.pos }}"><div><p class="mg-t">{{ qTrip.name }}</p><p class="mg-feel">{{ qTrip.feel }}</p><p class="mg-meta">{{ qTrip.places }}<br>{{ qTrip.facts }} per person</p></div></div></sc-if>
+<sc-if value="{{ showCard }}" hint-placeholder-val="{{ false }}"><div class="mg-qtrip"><img class="mg-img" src="{{ qTrip.src }}" alt="" style="{{ qTrip.pos }}"><div><p class="mg-t">{{ qTrip.name }}</p><p class="mg-feel">{{ qTrip.feel }}</p><p class="mg-meta">{{ qTrip.places }}<br>{{ qTrip.facts }} per person</p></div></div></sc-if>
 <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}"><div class="mg-qask"><p class="mag-p">{{ quoteFor }}</p><p class="mag-h">When are you thinking of <em>going?</em></p>
 <div class="mg-when"><sc-for list="{{ whens }}" as="w" hint-placeholder-count="4"><button type="button" class="{{ w.cls }}" aria-pressed="{{ w.on }}" onClick="{{ w.pick }}">{{ w.label }}</button></sc-for></div>
 <button type="button" class="{{ sendCls }}" onClick="{{ sendQuote }}">Request my quote</button>
 <p class="mag-p">A travel expert plans it with you after this. Nothing is booked yet.</p></div></sc-if>
-<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div class="mg-qask mg-end"><p class="mag-p">{{ sentFor }}</p><p class="mag-h" tabindex="-1">Your trip starts <em>here.</em></p>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div class="mg-qask mg-end"><div class="mg-endtrip"><sc-if value="{{ hasTrip }}" hint-placeholder-val="{{ false }}"><p class="mg-t">{{ qTrip.name }}</p><p class="mg-feel">{{ qTrip.feel }}</p><p class="mg-meta">{{ qTrip.places }} · {{ sentWhen }}<br>{{ qTrip.facts }} per person</p></sc-if><sc-if value="{{ ownIdea }}" hint-placeholder-val="{{ false }}"><p class="mag-p">Your own idea · {{ sentWhen }}</p></sc-if></div><p class="mag-h" tabindex="-1">Your trip starts <em>here.</em></p>
 <ol class="mg-next"><li>We call you to hear what you have in mind.</li><li>You meet your travel expert, who knows the place.</li><li>They plan it around you. Change anything.</li></ol>
 <button type="button" class="wf-btn mg-send on" onClick="{{ moodBack }}">Try another feeling</button></div></sc-if></div>
 </div>
@@ -575,7 +589,6 @@ main.wrap:has(.wf.full){z-index:3}
 </div>
 </div>
 </article>
-
 <article class="proj" aria-labelledby="p1">
 <div class="left">
 <div class="sticky" tabindex="0" role="region" aria-labelledby="p1">
@@ -583,14 +596,14 @@ main.wrap:has(.wf.full){z-index:3}
 <p class="kicker">AI chat platform · Chatbot creation form</p>
 <h2 id="p1" class="ptitle">Boosting motivation to fill out optional fields</h2>
 </div>
-<div class="sec"><h3>Problem</h3><p class="copy">The fields that make a chatbot good were hidden behind a button most creators missed, and the add-ons were blank “Attach” buttons nobody understood.</p></div>
+<div class="sec"><h3>Problem</h3><p class="copy">The fields that shape a chatbot’s quality sat behind a button most creators missed. The add-ons were unexplained “Attach” buttons, so creators couldn’t judge what was worth adding.</p></div>
 <div class="sec"><h3>Approach</h3>
 <ul class="prin">
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 10h18"></path></svg><div><b>Keep the good part in view</b><span>Advanced is an open section, not a button to find.</span></div></li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg><div><b>Show, don’t explain</b><span>A faded preview shows what each add-on does before you attach it.</span></div></li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-5M10 20v-9M16 20V7M22 20V3"></path></svg><div><b>Make every step count</b><span>The Detail bar climbs with each add-on.</span></div></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 10h18"></path></svg><div><b>Surface what drives quality</b><span>Advanced is an open section, so creators see key fields without hunting.</span></div></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg><div><b>Show value before asking for effort</b><span>A preview shows what each add-on does before creators commit to it.</span></div></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-5M10 20v-9M16 20V7M22 20V3"></path></svg><div><b>Make progress visible</b><span>The Detail bar rises with each add-on, giving optional work a clear payoff.</span></div></li>
 </ul></div>
-<div class="sec"><h3>Result</h3><p class="copy"><b>About 60%</b> of 500+ testers said the new form was easier to use. One week from a vague brief to a tested design.</p></div>
+<div class="sec"><h3>Result</h3><p class="copy"><b>About 60%</b> of 500+ testers said the new form was easier to use. As the sole designer, I took it from a vague brief to a tested design in one week.</p></div>
 </div>
 </div>
 <div class="right">
@@ -711,7 +724,6 @@ main.wrap:has(.wf.full){z-index:3}
 </div>
 </div>
 </article>
-
 <article class="proj" aria-labelledby="p6">
 <div class="left">
 <div class="sticky" tabindex="0" role="region" aria-labelledby="p6">
@@ -719,14 +731,14 @@ main.wrap:has(.wf.full){z-index:3}
 <p class="kicker">Lifting tracker · Own concept</p>
 <h2 id="p6" class="ptitle">1 tap instead of 5</h2>
 </div>
-<div class="sec"><h3>Problem</h3><p class="copy">Between sets, a lifter wants to log what they did and get back to resting. In many trackers, any change means tapping the number and typing a new one.</p></div>
+<div class="sec"><h3>Problem</h3><p class="copy">Lifters log between sets, when attention is short and rest matters more than data entry. In many trackers, any change still means retyping a number.</p></div>
 <div class="sec"><h3>Approach</h3>
 <ul class="prin">
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg><div><b>Start from last time</b><span>Each set opens with last time’s numbers filled in.</span></div></li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8M12 8v8"></path></svg><div><b>Tap, don’t type</b><span>Small changes are one tap on + or −.</span></div></li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg><div><b>One set at a time</b><span>Only the set you’re on shows its controls.</span></div></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg><div><b>Default to the likely answer</b><span>Each set opens with last time’s numbers, so a repeat only needs confirming.</span></div></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8M12 8v8"></path></svg><div><b>Optimize for small changes</b><span>+ and − handle a step up without opening the keyboard.</span></div></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg><div><b>Show only the current decision</b><span>Controls appear only on the active set.</span></div></li>
 </ul></div>
-<div class="sec"><h3>Result</h3><p class="copy">A working prototype. <b>1 tap</b> for a repeat set, 2 for a step up (vs 5 with tap-and-type). Not tested with users yet.</p></div>
+<div class="sec"><h3>Result</h3><p class="copy"><b>1 tap</b> for a repeat set and 2 for a step up, compared with 5 for tap-and-type. It’s a working prototype, not yet tested with users.</p></div>
 </div>
 </div>
 <div class="right">
@@ -782,22 +794,18 @@ main.wrap:has(.wf.full){z-index:3}
 </div>
 </div>
 </article>
-
-
 <section id="about" style="padding: 72px 0; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 24px 64px">
 <h2 style="flex: 1 1 280px; margin: 0; font-size: 24px; font-weight: 600">About</h2>
-<p style="flex: 999 1 560px; margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted)">I design around what users assume, where they hesitate and what slows them down. I test with real users and share clickable prototypes instead of rounds of wireframes.</p>
+<p style="flex: 999 1 560px; margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted)">I own product design end to end, most recently as the sole designer on a 4-person product team. I start with what users assume and where they hesitate, then settle decisions with clickable prototypes instead of rounds of wireframes. That cut design reviews from about 1.5 weeks to a few days.</p>
 </section>
-
 <footer id="contact" style="padding: 72px 0 112px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-size: 32px; font-weight: 300; letter-spacing: -0.02em">Open to Product Designer and UX Designer roles. Toronto or remote.</h2>
+<h2 style="margin: 0; font-size: 32px; font-weight: 300; letter-spacing: -0.02em">Open to Senior Product Designer roles. Toronto or remote.</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a class="btn2" href="mailto:nhant.le@hotmail.com" style="background: var(--primary); color: var(--on-primary) !important; border: 0 !important; font-weight: 600">nhant.le@hotmail.com</a>
 <a class="btn2" href="https://linkedin.com/in/thenhanle">LinkedIn</a>
 <a class="btn2" href="https://nhanleux.com/Nhan_Le_Resume_Product_Designer.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
 </div>
 </footer>
-
 </main>
 </div>
 </x-dc>
@@ -813,10 +821,19 @@ this.moodBack = () => this.setMood(false);
 this.planTrip = {};
 [0, 1, 2, 3].forEach((n) => { this.planTrip['t' + n] = () => this.setQuote(n); });
 this.quoteBack = () => this.setQuote(null);
-this.sendQuote = () => this.setState((s) => (s.when === null ? {} : { sent: true }), () => {
-const t = this.state.sent && this.root.querySelector('.mg-end .mag-h');
+this.sendQuote = () => {
+if (this.state.when === null || this.state.sent || this.state.leaving) return;
+this.setState({ leaving: true });
+this.later('send', () => {
+if (!this.state.leaving) return;
+const card = this.root.querySelector('.mg-qtrip'), from = card && card.getBoundingClientRect();
+this.setState({ sent: true, bg: true, leaving: false }, () => {
+if (from) this.growTrip(from);
+const t = this.root.querySelector('.mg-end .mag-h');
 if (t) t.focus({ preventScroll: true });
 });
+}, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280);
+};
 this.goFull = () => this.openFull();
 this.exitFull = () => this.closeFull();
 this.state = {
@@ -826,7 +843,7 @@ tk: { d: [true, false, false], r3: 6 },
 chat: 40,
 steps: [true, true, false, false, false],
 tasks: [true, true, true, false],
-cur: {}, mood: false, moodAt: 1, quote: null, when: null, sent: false, full: null
+cur: {}, mood: false, moodAt: 1, quote: null, when: null, bg: false, leaving: false, sent: false, full: null
 };
 this.demos = {
 after: { steps: ['att-0', 'att-1', 'att-2'], key: 'att' },
@@ -1306,7 +1323,7 @@ d.phase = 0; d.wait = 1;
 setMood(on, demo, at) {
 if (!demo) this.stopMood();
 if (this.restStrips) this.restStrips();
-this.setState((s) => ({ mood: on, moodAt: at || s.moodAt, quote: null, when: null, sent: false }), () => {
+this.setState((s) => ({ mood: on, moodAt: at || s.moodAt, quote: null, when: on ? null : s.when, leaving: false, sent: !on && s.sent }), () => {
 if (demo) return;
 const t = this.root && this.root.querySelector(on ? '.mg-back' : '.wf-pic:nth-child(' + this.state.moodAt + ') .mg-hit');
 if (t) t.focus({ preventScroll: true });
@@ -1320,11 +1337,27 @@ const pick = () => {
 const img = card.querySelector('img'), say = (q) => card.querySelector(q).textContent, meta = card.querySelector('.mg-meta');
 return { src: img.getAttribute('src'), pos: 'object-position: ' + (img.style.objectPosition || '50% 50%'), name: say('.mg-t'), feel: say('.mg-feel'), places: meta.firstChild.textContent, facts: meta.lastChild.textContent };
 };
-this.setState((s) => ({ quote: n, quoteAt: n === null ? s.quoteAt : n, qTrip: card ? pick() : n === null ? s.qTrip : null, when: null, sent: false }), () => {
+this.setState((s) => ({ quote: n, quoteAt: n === null ? s.quoteAt : n, qTrip: card ? pick() : n === null ? s.qTrip : null, when: null, bg: n === null && s.bg, leaving: false, sent: false }), () => {
 const set = this.root && this.root.querySelector('.mg-three.s' + this.state.moodAt);
 const t = n !== null ? this.root.querySelector('.mg-quote .mg-back') : from ? set.querySelectorAll('.mg-plan')[from - 1] : this.root.querySelector('.mg-ask .wf-btn');
 if (t) t.focus({ preventScroll: true });
 });
+}
+growTrip(from) {
+const pic = this.root.querySelector('.mg-bg-pic'), img = pic && pic.querySelector('img');
+if (!img || !pic.animate || !img.naturalWidth || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const to = pic.getBoundingClientRect(), x = from.left - to.left, y = from.top - to.top;
+const at = (img.style.objectPosition || '50% 50%').split(' ').map((v) => parseFloat(v) / 100), nw = img.naturalWidth, nh = img.naturalHeight;
+const cover = (l, t, w, h) => { const k = Math.max(w / nw, h / nh); return { k, x: l + (w - nw * k) * at[0], y: t + (h - nh * k) * at[1] }; };
+const a = cover(x, y, from.width, from.height), b = cover(0, 0, to.width, to.height);
+const how = { duration: 1000, easing: 'cubic-bezier(0.55,0,0.15,1)' };
+const put = (c) => ({ inset: 'auto', left: '0px', top: '0px', width: nw * b.k + 'px', height: nh * b.k + 'px', transformOrigin: '0 0', transform: 'translate(' + c.x + 'px, ' + c.y + 'px) scale(' + c.k / b.k + ')' });
+img.animate([put(a), put(b)], how);
+pic.animate([
+{ clipPath: 'inset(' + [y, to.width - x - from.width, to.height - y - from.height, x].map((v) => v + 'px').join(' ') + ')' },
+{ clipPath: 'inset(0px 0px 0px 0px)' }
+], how);
+pic.querySelector('.mg-bg-shade').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-in-out' });
 }
 openFull() {
 const el = this.root && this.root.querySelector('[data-full]');
@@ -1529,20 +1562,18 @@ const week = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => ({
 l,
 style: i < 4 ? 'background: var(--success)' : i === 4 ? (allDone ? 'background: var(--success)' : 'border: 2px solid var(--success)') : 'background: var(--surface-2)'
 }));
-
 const barH = [38, 52, 44, 60, 48, 70, 58, 66, 80, 72, 88, 96];
-
 return {
 setRoot: this.setRoot, setDots: this.setDots,
 theme: (dark ? 'dark' : 'light') + (this.bgKind() === 'snow' ? ' snow' : ''),
 toggleTheme: () => this.setState({ dark: !dark }),
-moodCls: (s.mood ? 'on ' : '') + (s.quote !== null ? 'q ' : '') + 'm' + s.moodAt, openMood: this.openMood,
+moodCls: (s.mood ? 'on ' : '') + (s.quote !== null ? 'q ' : '') + (s.bg && s.qTrip && s.quote !== null ? 'pk ' : '') + (s.sent ? 'end ' : '') + (s.leaving ? 'lv ' : '') + 'm' + s.moodAt, openMood: this.openMood,
 goFull: this.goFull, exitFull: this.exitFull, isFull: !!s.full, bigPics: !!s.full && s.full.step !== 'moving', fullCls: s.full ? 'full ' + s.full.step : '', dimCls: s.full && s.full.step === 'moving out' ? 'fs-dim out' : 'fs-dim', fullPos: s.full ? 'top: ' + s.full.top + '; --fh: ' + s.full.h : '',
 planTrip: this.planTrip, quoteBack: this.quoteBack, sendQuote: this.sendQuote, sent: s.sent, notSent: !s.sent,
 qBackCls: s.sent ? 'mg-back gone' : 'mg-back', sendCls: s.when === null ? 'wf-btn mg-send' : 'wf-btn mg-send on',
-sentFor: (s.qTrip ? s.qTrip.name : 'Your own idea') + ' · ' + (['This season', 'Later this year', 'Next year'][s.when] || 'Dates still open'),
+sentWhen: (['This season', 'Later this year', 'Next year'][s.when] || 'Dates still open'),
 quoteFor: ['Slow and warm', 'Still and golden', 'Wild and far away', 'Food and long dinners', 'Quiet and cold', 'Loud and bright', 'Old cities and stories'][s.moodAt - 1] + (s.qTrip ? '' : ' · Your own idea'),
-hasTrip: !!s.qTrip, qTrip: s.qTrip || {}, qCls: s.qTrip ? 'mg-qbox trip' : 'mg-qbox',
+hasTrip: !!s.qTrip, ownIdea: !s.qTrip, showCard: !!s.qTrip && !s.sent, qTrip: s.qTrip || {}, qCls: s.qTrip && !s.sent ? 'mg-qbox trip' : 'mg-qbox',
 whens: ['This season', 'Later this year', 'Next year', 'I’m not sure yet'].map((label, i) => ({ label, on: s.when === i, cls: s.when === i ? 'on' : '', pick: () => this.setState({ when: i }) })), moodBack: this.moodBack,
 cur: { mood: curFor(s.cur.mood), after: curFor(s.cur.after), before: curFor(s.cur.before), tk: curFor(s.cur.tk), c9: curFor(s.cur.c9), c10: curFor(s.cur.c10), c11: curFor(s.cur.c11) },
 qLabel, qPct: pct + '%',
